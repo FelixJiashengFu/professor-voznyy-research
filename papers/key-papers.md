@@ -125,7 +125,7 @@
 35. **Voznyy, *J. Phys. Chem. C* 2011** — [Mobile surface traps in CdSe with carboxylic acid ligands](https://doi.org/10.1021/jp205784g) ✅
     悬挂键不必然成陷阱；配体可产生近价带顶陷阱；配体迁移 → 光谱扩散 → 闪烁的原子图像。
 
-36. Voznyy 会议报告：[III–V QD 单分散与去氧化 (MATSUS 2025)](https://doi.org/10.29363/nanoge.matsusspring.2025.523)；[CsPbBr₃ QD 激子精细结构 (nanoGe 2021)](https://doi.org/10.29363/nanoge.nfm.2021.168)；[纳米晶表面化学与激子精细结构 (nanoGe 2019)](https://doi.org/10.29363/nanoge.nfm.2019.231)；[带电 PbS/CdSe QD 深陷阱消除 (APS 2013)]
+36. Voznyy 会议报告：[III–V QD 单分散与去氧化 (MATSUS 2025)](https://doi.org/10.29363/nanoge.matsusspring.2025.523)；[CsPbBr₃ QD 激子精细结构 (nanoGe 2021)](https://doi.org/10.29363/nanoge.nfm.2021.168)；[纳米晶表面化学与激子精细结构 (nanoGe 2019)](https://doi.org/10.29363/nanoge.nfm.2019.231)；带电 PbS/CdSe QD 深陷阱消除（APS March Meeting 2013 摘要，无 DOI）
 
 ### 早期（→ [docs/06](../docs/06-early-work.md)）
 

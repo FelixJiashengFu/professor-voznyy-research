@@ -1,8 +1,10 @@
-# Oleksandr (Alex) Voznyy 研究图谱 · Research Atlas
+# 光与晶格 · Lumen & Lattice
+
+**Oleksandr (Alex) Voznyy 教授研究全景 · The research of Prof. Oleksandr (Alex) Voznyy**
 
 > 一个系统整理多伦多大学士嘉堡校区（UTSC）**Oleksandr (Alex) Voznyy** 教授全部可查研究的知识库：论文全集索引、按方向的深度解析、背后的化学原理、器件/技术原理，以及底层数学推导。
 >
-> A structured knowledge base of Prof. Oleksandr (Alex) Voznyy's research (University of Toronto Scarborough): a complete publication index, per-topic deep dives, and the chemistry, device physics and mathematics underneath. **Chinese first, English alongside.**
+> *Lumen & Lattice* is a structured knowledge base of Prof. Oleksandr (Alex) Voznyy's research (University of Toronto Scarborough): a complete publication index, per-topic deep dives, and the chemistry, device physics and mathematics underneath. **Chinese first, English alongside.**
 
 ---
 

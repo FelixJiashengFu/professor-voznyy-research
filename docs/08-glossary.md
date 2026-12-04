@@ -27,7 +27,7 @@
 | 缺陷容忍 | Defect tolerance | 缺陷能级倾向于浅能级 | 02 |
 | 反位缺陷 | Antisite defect | 原子占据了另一种原子的格点（如 I_Pb） | 02 |
 | 化学势 | Chemical potential (μ) | 生长条件的热力学描述（富碘/贫碘） | 02, 07 |
-| 准二维 / 降维钙钛矿 | Quasi-2D / reduced-dimensional perovskite | 有机间隔阳离子分隔的层状结构 $\mathrm{L_2A_{n-1}B_nX_{3n+1}}$ | 02 |
+| 准二维 / 降维钙钛矿 | Quasi-2D / reduced-dimensional perovskite | 有机间隔阳离子分隔的层状结构 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n\mathrm{X}_{3n+1}$ | 02 |
 | 能量漏斗 | Energy funnel | 激发能从高带隙域流向低带隙域 | 02 |
 | 卤素分相 | Halide segregation (Hoke effect) | 混合卤素在光/电场下分成富 I/富 Br 区 | 02 |
 | 黑相 / 黄相 | Black (α) / yellow (δ) phase | CsPbI₃ 的钙钛矿相 / 非钙钛矿相 | 02 |

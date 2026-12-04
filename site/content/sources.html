@@ -1,0 +1,57 @@
+<h2 id="sources-s1">1. 数据来源 · Sources</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>用途</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAlex</strong> 作者 A5051815230（ORCID 0000-0002-8656-5074）</td>
+<td>全部论文元数据（标题、年份、期刊、DOI、作者位次、引用数）及可获取的摘要；快照 2026-12-04</td>
+<td><code>https://api.openalex.org/works?filter=author.id:A5051815230</code></td>
+</tr>
+<tr>
+<td>Voznyy CV（乌克兰科学侨民平台公开 PDF，标注 2025）</td>
+<td>学历、任职、研究概述、奖项、教学、服务</td>
+<td><a href="https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U of T News（2023-02-07）</td>
+<td>Clean Energy Lab、ML 加速 1000 倍、Niagara 超算、NSERC 资助</td>
+<td><a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">链接</a></td>
+</tr>
+<tr>
+<td>Lawson Climate Institute 项目页</td>
+<td>博士生项目（ML 预测 PDOS 加速电池材料发现）</td>
+<td><a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">链接</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>其他检索到但未深入使用的公开页面：<a href="https://utsc.utoronto.ca/physsci/node/700" target="_blank" rel="noopener">UTSC 个人页</a>、<a href="https://discover.research.utoronto.ca/24655-oleksandr-voznyy" target="_blank" rel="noopener">U of T Discover Research</a>、<a href="https://acceleration.utoronto.ca/researcher/oleksandr-voznyy" target="_blank" rel="noopener">Acceleration Consortium 研究者页</a>、<a href="https://lci.utoronto.ca/member/alex-voznyy/" target="_blank" rel="noopener">LCI 成员页</a>。</p>
+<h2 id="sources-s2">2. 处理流程 · Pipeline</h2>
+<ol>
+<li>从 OpenAlex 拉取该作者全部 293 条作品，去掉 erratum 与 paratext，得到 <strong>284 条</strong>，保存为 <a href="#papers"><code>data/openalex_works.psv</code></a>；</li>
+<li><code>scripts/build_index.py</code> 去重（同题不同版本、Angewandte 德文版、预印本多版本），把 article/review/letter 作为期刊条目（<strong>234 篇</strong>），其余归入预印本/会议/数据集；</li>
+<li>按<strong>标题关键词规则</strong>多标签分类（QD、PVK、CAT、BAT、ML、SURF、THEORY、OTHER），规则可在脚本中查看和修改；</li>
+<li>对 Voznyy 一作/末位论文及引用 ≥400 的论文，读取 OpenAlex 的摘要（共 55 篇有摘要），据此撰写深度解析与 <a href="#key-papers">关键论文</a>；</li>
+<li>原理与数学部分为教科书级背景（<span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span>），独立于具体论文。</li>
+</ol>
+<h2 id="sources-s3">3. 局限 · Limitations（务必阅读）</h2>
+<ul>
+<li><strong>作者消歧</strong>：OpenAlex 的自动消歧可能漏收或误收个别论文。Google Scholar 显示的规模更大（CV：h-index 102、约 47,500 引用，2025-04），差异部分来自统计口径。发现遗漏可直接在 <code>data/openalex_works.psv</code> 追加一行后重跑脚本。</li>
+<li><strong>摘要缺失</strong>：部分 Nature 系期刊论文在 OpenAlex 中没有摘要（如 Zhong 2020 <em>Nature</em>、Dong 2020 <em>Nat. Nanotechnol.</em>），这些条目标为 <span class="ev wa" title="推断，或未能对照原文核实">待核实</span>，只给出标题级信息与领域背景，<strong>不编造数据</strong>。</li>
+<li><strong>"末位作者"≠"通讯作者"</strong>：位次只是统计事实，未逐篇核对通讯作者。</li>
+<li><strong>主题分类为启发式</strong>：基于标题关键词，可能有误标；跨方向论文会出现在多个主题下。</li>
+<li><strong>引用数会变</strong>：引用为 2026-12-04 快照。</li>
+<li><strong>未包含</strong>：专利、基金、学生名单、邀请报告（CV 中注明"见 PTR 表"，未公开）。</li>
+</ul>
+<h2 id="sources-s4">4. 更新方法 · How to update</h2>
+<pre><code class="language-bash"># 1) 用 OpenAlex API 重新导出（浏览器或 curl 均可）
+#    https://api.openalex.org/works?filter=author.id:A5051815230&amp;per_page=200&amp;page=1
+# 2) 按 data/openalex_works.psv 的列格式更新
+# 3) 重新生成索引
+python3 scripts/build_index.py
+</code></pre>

@@ -1,7 +1,7 @@
 # 数学推导 · Mathematical Derivations
 
 > 📘 本文件是教科书级推导，服务于理解各深度解析中的公式。每节注明在哪些章节/论文中用到。
-> These are textbook derivations supporting the formulas used throughout the atlas.
+> These are textbook derivations supporting the formulas used throughout Lumen & Lattice.
 
 目录：
 1. [Brus 方程（量子限域）](#brus)

@@ -92,7 +92,7 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 
 ### 3.1 结构 📘
 
-Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L_2A_{n-1}B_nX_{3n+1}}$：大体积有机间隔阳离子 L（如苯乙铵 PEA⁺、丁铵 BA⁺）把 $n$ 层八面体切成"量子阱"。
+Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n\mathrm{X}_{3n+1}$：大体积有机间隔阳离子 L（如苯乙铵 PEA⁺、丁铵 BA⁺）把 $n$ 层八面体切成"量子阱"。
 
 - **量子限域**：阱宽约 $n\times 0.63$ nm，带隙随 $n$ 减小而增大（$n=1$ 的 PEA₂PbI₄ ≈ 2.4 eV，$n=\infty$ 的 MAPbI₃ ≈ 1.6 eV）；
 - **介电限域**：有机层介电常数低，屏蔽弱，激子结合能可达数百 meV（$n=1$）；
