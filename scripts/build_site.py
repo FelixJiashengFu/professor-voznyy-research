@@ -59,32 +59,32 @@ NAV = {
            "sources": "Sources"},
     "uk": {"bio": "Біографія", "qd": "Квантові точки", "perovskite": "Перовскіти", "catalysis": "Електрокаталіз",
            "ml": "Машинне навчання", "batteries": "Акумулятори", "early": "Ранні роботи", "methods": "Методи DFT",
-           "math": "Виведення", "key-papers": "Ключові статті", "stats": "Статистика", "glossary": "Глосарій",
+           "math": "Математика", "key-papers": "Ключові статті", "stats": "Статистика", "glossary": "Глосарій",
            "sources": "Джерела"},
 }
 PAGES = {"zh": {"home": "首页", "papers": "论文库"}, "en": {"home": "Home", "papers": "Papers"},
-         "uk": {"home": "Головна", "papers": "Статті"}}
+         "uk": {"home": "Головна", "papers": "Публікації"}}
 RELATED = {"zh": "相关章节", "en": "related chapter", "uk": "пов’язаний розділ"}
 LIST_SEP = {"zh": "、", "en": ", ", "uk": ", "}
-PSV_NOTE = {"zh": "（即本站{papers}的数据）", "en": " (the data behind this site’s {papers} page)",
+PSV_NOTE = {"zh": "（即本站{papers}的数据）", "en": " (the data behind this site's {papers} page)",
             "uk": " (дані сторінки «{papers}» цього сайту)"}
 # Evidence badges: label, tooltip
 EVIDENCE_TEXT = {
     "zh": {"ok": ("已核实", "已对照原文摘要或官方页面核实"), "bg": ("背景", "教科书级背景知识，不是对该论文的断言"),
            "wa": ("待核实", "推断，或未能对照原文核实")},
-    "en": {"ok": ("Verified", "Checked against the paper’s abstract or an official page"),
+    "en": {"ok": ("Verified", "Checked against the paper's abstract or an official page"),
            "bg": ("Background", "Textbook background, not a claim about this paper"),
-           "wa": ("Unverified", "An inference, or not checked against the original")},
+           "wa": ("Unverified", "An inference, or a detail not checked against the original paper")},
     "uk": {"ok": ("Перевірено", "Звірено з анотацією статті або з офіційною сторінкою"),
-           "bg": ("Довідка", "Підручникові знання, а не твердження про цю статтю"),
-           "wa": ("Не перевірено", "Припущення або не звірено з першоджерелом")},
+           "bg": ("Довідка", "Знання рівня підручника, а не твердження про цю статтю"),
+           "wa": ("Не перевірено", "Припущення або деталь, не звірена з оригінальною статтею")},
 }
 # Ukrainian names of the topic tags (Chinese and English ones live in build_index.TAGS)
 TAG_UK = {
-    "QD": "Колоїдні квантові точки й нанокристали", "PVK": "Металогалогенідні перовскіти",
-    "CAT": "Електрокаталіз і вловлювання вуглецю", "BAT": "Акумулятори та накопичення енергії",
-    "ML": "Машинне навчання й обчислювальний пошук матеріалів", "SURF": "Фізика поверхні та самоорганізовані моношари",
-    "THEORY": "Теорія електронної структури: квантові точки, графен, сплави", "OTHER": "Інші співпраці",
+    "QD": "Колоїдні квантові точки та нанокристали", "PVK": "Металогалогенідні перовскіти",
+    "CAT": "Електрокаталіз та уловлювання вуглецю", "BAT": "Акумулятори та накопичення енергії",
+    "ML": "Машинне навчання та обчислювальний пошук матеріалів", "SURF": "Наука про поверхню та самоорганізовані моношари",
+    "THEORY": "Теорія електронної структури: квантові точки, графен, тверді розчини", "OTHER": "Інші спільні роботи",
 }
 
 # OpenAlex titles lose sub/superscript markup ("CO 2"); restore the ones in this data set.

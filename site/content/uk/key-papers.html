@@ -1,374 +1,362 @@
 <blockquote>
-<p>入选标准：Voznyy 为<strong>第一/末位作者</strong>的全部研究论文，加上引用量最高的合作论文。<br>
-<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> = 要点取自原文摘要（经 OpenAlex 获取）；<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> = 本次未取得摘要，仅据标题/领域背景，细节请读原文。<br>
-每条格式：<strong>中文要点</strong> / <em>English key result</em>。更完整的原理和公式见各深度解析章节。</p>
+<p>Критерії відбору: усі дослідницькі статті, де Voznyy — <strong>перший або останній автор</strong>, а також найцитованіші спільні статті.<br>
+<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> = основні результати взято з анотації статті (через OpenAlex); <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> = анотацію цього разу отримати не вдалося, опис складено лише за назвою та загальними знаннями про галузь; подробиці див. в оригінальній статті.<br>
+Формат запису: посилання, далі основні результати одним абзацом. Повніший виклад принципів і формул — у відповідних розділах із докладним розбором.</p>
 </blockquote>
 <hr>
-<h2 id="key-papers-s1">A. Voznyy 一作 / 末位（通讯）论文 · First- or last-author papers</h2>
-<h3 id="key-papers-s2">机器学习与计算发现（→ <a href="#ml">章节详解</a>）</h3>
+<h2 id="key-papers-s1">A. Статті, де Voznyy — перший або останній автор (автор для листування)</h2>
+<h3 id="key-papers-s2">Машинне навчання та обчислювальний пошук матеріалів (→ <a href="#ml">докладніше в розділі</a>)</h3>
 <ol>
 <li>
 <p><strong>Neporozhnii … Voznyy, <em>PRX Intelligence</em> 2026</strong> — <a href="https://doi.org/10.1103/g86f-dn26" target="_blank" rel="noopener">ML-Generated Electronic Fingerprints</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   ProDosNet 图卷积网络预测原子/轨道分辨 PDOS，为 Materials Project 全库生成电子指纹并聚类，找到电子相似而结构迥异的材料。<br>
-<em>A GCN trained on orbital-resolved PDOS produces electronic fingerprints for all Materials Project compounds, enabling similarity search across structure types.</em></p>
+   Графова згорткова мережа (GCN) ProDosNet, навчена передбачати проєкційну густину станів (PDOS) з розділенням за атомами та орбіталями, генерує електронні відбитки для всіх сполук бази Materials Project і кластеризує їх; це дає змогу шукати за подібністю серед різних структурних типів і знаходити матеріали зі схожою електронною будовою, але зовсім різною структурою.</p>
 </li>
 <li>
 <p><strong>Neporozhnii, …, Voznyy, arXiv 2026</strong> — <a href="https://doi.org/10.48550/arxiv.2605.24073" target="_blank" rel="noopener">Semiempirical orbital charges → sample-efficient MLIPs</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   以 GFN1-xTB 轨道电荷做多任务辅助：能量 MAE 降 58%、数据需求降 5 倍；较能量+力基线仍降 12%。<br>
-<em>Multitask training on linear-scaling xTB orbital charges cuts energy MAE by 58% (5× data efficiency) at no inference cost.</em></p>
+   Орбітальні заряди, розраховані методом GFN1-xTB з лінійним масштабуванням, слугують цільовими величинами допоміжної задачі в багатозадачному навчанні: середня абсолютна похибка (MAE) енергії зменшується на 58%, а потреба в даних — у 5 разів, без додаткових витрат під час інференсу; навіть порівняно з базовою моделлю, навченою на енергіях і силах, MAE нижча на 12%.</p>
 </li>
 <li>
 <p><strong>Voznyy et al., Research Square 2026</strong> / <strong>Wang … Voznyy, ChemRxiv 2025</strong> — <a href="https://doi.org/10.21203/rs.3.rs-10463738/v1" target="_blank" rel="noopener">Illusion of Chemical Continuity</a> · <a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk" target="_blank" rel="noopener">Discreteness of the Periodic Table</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   带隙预测存在约 0.4 eV 的误差地板；能带交叉造成性质曲面不可微，增加结构多样性反而"负学习"；建议以哈密顿量为描述符。<br>
-<em>Bandgap ML hits a ~0.4 eV floor because the bandgap manifold is topologically disjoint; more diverse data can degrade accuracy.</em></p>
+   Передбачення ширини забороненої зони методами машинного навчання (ML) має нижню межу похибки близько 0.4 еВ, бо многовид значень ширини забороненої зони топологічно незв’язний; перетини зон роблять поверхню властивості недиференційовною, а збільшення структурної різноманітності даних, навпаки, спричиняє «негативне навчання»: різноманітніші дані можуть погіршити точність; як дескриптор рекомендовано використовувати гамільтоніан.</p>
 </li>
 <li>
 <p><strong>Gameel … Voznyy, Research Square 2026</strong> — <a href="https://doi.org/10.21203/rs.3.rs-11733069/v1" target="_blank" rel="noopener">Better baseline makes Δ-learning worse</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   更灵活的基线残差更小却更难学（GemNet-T 误差翻倍以上）；半经验基线更好；提出归一化图 Dirichlet 粗糙度作诊断、"基线互补性"原则。<br>
-<em>Residual scale is a poor guide; baseline complementarity and normalized graph roughness predict Δ-learning success.</em></p>
+   Гнучкіша базова модель (baseline) дає менші залишки, але їх важче вивчити (у GemNet-T похибка зростає більш ніж удвічі), тож величина залишків — поганий орієнтир; напівемпірична базова модель краща; для діагностики запропоновано нормовану шорсткість Діріхле графа, а також принцип «комплементарності базової моделі»: саме ці два чинники передбачають успіх Δ-навчання.</p>
 </li>
 <li>
-<p><strong>Gameel &amp; Voznyy, Zenodo 2026</strong> — <a href="https://doi.org/10.5281/zenodo.24203174" target="_blank" rel="noopener">Psi4 ωB97M-V/def2-SVPD energies of 130,807 QM9 molecules</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（数据集标题即内容）</p>
+<p><strong>Gameel &amp; Voznyy, Zenodo 2026</strong> — <a href="https://doi.org/10.5281/zenodo.24203174" target="_blank" rel="noopener">Psi4 ωB97M-V/def2-SVPD energies of 130,807 QM9 molecules</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (зміст набору даних передає його назва)</p>
 </li>
 <li>
 <p><strong>Davis … Voznyy, ChemRxiv 2026</strong> — <a href="https://doi.org/10.26434/chemrxiv.15003869/v1" target="_blank" rel="noopener">Blue phosphorescent OLED emitters via chemical foundation models</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   MLIP 预测发射波长不逊于经验 ML；用 MLIP 筛选数百万分子找蓝光候选。<br>
-<em>MLIP-based screening matches empirical ML on emission wavelength and scales to millions of Ir-complex candidates.</em></p>
+   Міжатомні потенціали на основі машинного навчання (MLIP) передбачають довжину хвилі випромінювання не гірше за емпіричні моделі ML; скринінг на основі MLIP масштабується до мільйонів молекул (комплексів Ir); його застосовано для пошуку кандидатів у сині емітери.</p>
 </li>
 <li>
 <p><strong>Therrien, …, Voznyy, <em>Nat. Commun.</em> 2025</strong> — <a href="https://doi.org/10.1038/s41467-025-59439-1" target="_blank" rel="noopener">GNN property predictors as molecule generators</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   固定权重、对输入分子图做梯度上升生成目标能隙/logP 分子，严格满足化合价，无需训练生成模型；产出 1617 个新分子 DFT 数据集。<br>
-<em>Gradient ascent on the input graph of a frozen GNN generates valid, diverse molecules with target properties.</em></p>
+   За фіксованих ваг графової нейронної мережі (GNN) градієнтний підйом за вхідним молекулярним графом генерує коректні й різноманітні молекули із заданою енергетичною щілиною або коефіцієнтом розподілу октанол–вода (logP), що строго задовольняють правила валентності, без навчання генеративної моделі; створено набір даних розрахунків теорії функціонала густини (DFT) для 1617 нових молекул.</p>
 </li>
 <li>
 <p><strong>Davis … Voznyy, ChemRxiv 2025</strong> — <a href="https://doi.org/10.26434/chemrxiv-2025-p3wd5" target="_blank" rel="noopener">Atomic charge models via a generalized force</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   扰动电荷并以能量导数（= 概念 DFT 电负性）为标签；两原子晶胞 + 外势显示电负性差与电荷转移近线性，回归得 QEq 参数。<br>
-<em>Charge-perturbation labels equal conceptual-DFT electronegativity and directly parameterize charge equilibration.</em></p>
+   Заряди збурюють, а мітками слугують похідні енергії (= електронегативність у концептуальній DFT); такі мітки безпосередньо параметризують модель зрівноваження зарядів (QEq): двоатомна елементарна комірка в зовнішньому потенціалі показує майже лінійний зв’язок між різницею електронегативностей і перенесенням заряду, а регресія дає параметри QEq.</p>
 </li>
 <li>
 <p><strong>Duangdangchote … Voznyy, <em>Digital Discovery</em> 2024</strong> — <a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Stability &amp; transferability of MLFFs for MD</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-   为 MLFF-MD 引入超越力/能误差的新指标，以锂离子导体为例。<br>
-<em>New benchmark metrics for GNN force fields beyond energy/force error, demonstrated on Li-ion conductors.</em></p>
+   Для молекулярної динаміки (MD) із силовими полями на основі машинного навчання (MLFF) запропоновано нові показники, які виходять за межі похибок сил та енергії, для порівняльного тестування силових полів на основі GNN; їх продемонстровано на прикладі літій-іонних провідників.</p>
 </li>
 <li>
 <p><strong>Dinic … Voznyy, <em>Patterns</em> 2023</strong> — <a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Strain data augmentation → ML geometry optimization</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    用弹性数据增强，学习能量对全局应变的响应，构建 ML 几何优化器，改善扰动结构的形成能预测。<br>
-<em>Elastic-tensor-based strain augmentation lets an ML model relax unknown crystal structures.</em></p>
+    Аугментація даних деформаціями на основі тензора пружності дає змогу моделі навчитися передбачати відгук енергії на глобальну деформацію; на цій основі побудовано ML-оптимізатор геометрії, який релаксує невідомі кристалічні структури й поліпшує передбачення енергії утворення збурених структур.</p>
 </li>
 <li>
 <p><strong>Dinic &amp; Voznyy, <em>Adv. Theory Simul.</em> 2023</strong> — <a href="https://doi.org/10.1002/adts.202300081" target="_blank" rel="noopener">Unconstrained ML cathode screening with class balancing</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    无需锂化结构预测嵌锂电压；补算 Li 结合不利的材料平衡类别；预测 572 种 &gt;3.5 V 候选。<br>
-<em>Predicts lithiation voltage from the delithiated structure alone; 572 candidates above 3.5 V.</em></p>
+    Напругу літіювання передбачено лише за нелітійованою структурою, без літійованої; для балансування класів додатково розраховано матеріали з несприятливим зв’язуванням Li; передбачено 572 кандидати з напругою &gt;3.5 В.</p>
 </li>
 <li>
-<p><strong>Dinic … Voznyy, <em>Comput. Mater. Sci.</em> 2023</strong> — <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">ML for direct-bandgap materials</a> <span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></p>
+<p><strong>Dinic … Voznyy, <em>Comput. Mater. Sci.</em> 2023</strong> — <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">ML for direct-bandgap materials</a> <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></p>
 </li>
-<li><strong>Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</strong> — <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Applied ML for next-generation functional materials</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（综述：光电、电池、电催化中的 ML 方法、挑战与趋势）</li>
+<li><strong>Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</strong> — <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Applied ML for next-generation functional materials</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (огляд: методи ML, виклики й тенденції в оптоелектроніці, акумуляторах та електрокаталізі)</li>
 </ol>
-<h3 id="key-papers-s3">电催化与碳捕集（→ <a href="#catalysis">章节详解</a>）</h3>
+<h3 id="key-papers-s3">Електрокаталіз та уловлювання вуглецю (→ <a href="#catalysis">докладніше в розділі</a>)</h3>
 <ol start="14">
 <li>
 <p><strong>Morozova &amp; Voznyy, <em>JPCL</em> 2026</strong> — <a href="https://doi.org/10.1021/acs.jpclett.6c01786" target="_blank" rel="noopener">High-throughput screening of quinones for electrochemical CO₂ capture</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    DFT 筛 31,000 种醌 → 681 个耐氧候选 → 20 个优先合成；揭示 $K_{\mathrm{CO_2}}$–$E_{\text{red}}$ 权衡与易碎官能团。<br>
-<em>31k quinones screened; 681 oxygen-tolerant candidates; 20 prioritized for synthesis.</em></p>
+    DFT-скринінг 31,000 хінонів → 681 кандидат, стійкий до кисню → 20 кандидатів, пріоритетних для синтезу; виявлено компроміс $K_{\mathrm{CO_2}}$–$E_{\text{red}}$ і функціональні групи, схильні до фрагментації.</p>
 </li>
 <li>
 <p><strong>Yuan &amp; Voznyy, <em>Cell Rep. Phys. Sci.</em> 2023</strong> — <a href="https://doi.org/10.1016/j.xcrp.2023.101521" target="_blank" rel="noopener">Guidelines for reliable urea detection</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    指出常规尿素检测的假阳/假阴性；提出 ¹³C NMR（识别 HCO₃⁻/CO₃²⁻ 干扰、对照、内标）与 LC-MS 协议。<br>
-<em>Rigorous ¹³C-NMR and LC-MS protocols for electrochemical urea quantification.</em></p>
+    Вказано на хибнопозитивні та хибнонегативні результати звичайних методів визначення сечовини; запропоновано строгі протоколи кількісного визначення сечовини в електрохімічних експериментах методами спектроскопії ядерного магнітного резонансу на ядрах ¹³C (¹³C NMR; з виявленням завад від HCO₃⁻/CO₃²⁻, контрольними експериментами та внутрішнім стандартом) і рідинної хроматографії — мас-спектрометрії (LC-MS).</p>
 </li>
 <li>
 <p><strong>Singh &amp; Voznyy, <em>Results Mater.</em> 2022</strong> — <a href="https://doi.org/10.1016/j.rinma.2022.100303" target="_blank" rel="noopener">FeAlCr for acidic OER</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    价格约 IrO₂ 的 1/670；652 mV 达 10 mA/cm²；FE ≈ 70%；pH 1.3 稳定 100 h。</p>
+    Вартість — близько 1/670 вартості IrO₂; 10 мА/см² досягається за перенапруги 652 мВ; вихід за струмом (FE) ≈ 70%; стабільна робота за pH 1.3 протягом 100 год.</p>
 </li>
 <li>
 <p><strong>Hao … Voznyy, <em>ACS Mater. Lett.</em> 2021</strong> — <a href="https://doi.org/10.1021/acsmaterialslett.0c00611" target="_blank" rel="noopener">Low-energy facets in nitrogen electroreduction</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    低能晶面 Ni₃S₄ 的 NRR FE 6.8 ± 3.3%（无序对照 1.9 ± 3.6%）；Lewis 酸碱位分离吸附、抑制 HER。</p>
+    FE реакції відновлення азоту (NRR) на Ni₃S₄ з низькоенергетичними гранями становить 6.8 ± 3.3% (для невпорядкованого контрольного зразка — 1.9 ± 3.6%); кислотні та основні центри Льюїса забезпечують роздільну адсорбцію й пригнічують реакцію виділення водню (HER).</p>
 </li>
 <li>
 <p><strong>Singh … Voznyy, <em>ACS Mater. Lett.</em> 2020</strong> — <a href="https://doi.org/10.1021/acsmaterialslett.0c00123" target="_blank" rel="noopener">Manganese MOF for OER in acid</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    首次在 pH 1.3 展示 Mn-MOF OER；10/50 mA/cm² 过电位 539/764 mV（MnO₂：715/898 mV）。</p>
+    Уперше продемонстровано реакцію виділення кисню (OER) на марганцевому метал-органічному каркасі (Mn-MOF) за pH 1.3; перенапруга за 10/50 мА/см² — 539/764 мВ (MnO₂: 715/898 мВ).</p>
 </li>
 </ol>
-<h3 id="key-papers-s4">电池与储能（→ <a href="#batteries">章节详解</a>）</h3>
+<h3 id="key-papers-s4">Акумулятори та накопичення енергії (→ <a href="#batteries">докладніше в розділі</a>)</h3>
 <ol start="19">
 <li>
 <p><strong>Kim &amp; Voznyy, <em>ACS Appl. Eng. Mater.</em> 2026</strong> — <a href="https://doi.org/10.1021/acsaenm.6c00999" target="_blank" rel="noopener">Cathode vs electrolyte degradation in NMC811</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    LiPF₆/EC/DMC 在惰性电极 ≥4.2 V 即氧化；约 4.3 V 下电解质氧化是主触发；4.5 V 正极表面岩盐化；4.3 V 下 20 圈氧化峰电流损失 68 ± 13%。</p>
+    Електроліт LiPF₆/EC/DMC окиснюється на інертному електроді вже за ≥4.2 В; за напруги близько 4.3 В головний пусковий чинник — окиснення електроліту; за 4.5 В на поверхні катода утворюється фаза зі структурою кам’яної солі; після 20 циклів за 4.3 В струм піка окиснення зменшується на 68 ± 13%.</p>
 </li>
 <li>
 <p><strong>Vahdatkhah … Voznyy, <em>APL Energy</em> 2023</strong> — <a href="https://doi.org/10.1063/5.0150919" target="_blank" rel="noopener">In situ CEI for Co-free Li-rich cathodes</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    一锅多元醇法 Li₂CO₃@LLO；抑制氧释放；0.2 C 下 1000 圈保持 76%。</p>
+    Поліольний однореакторний синтез Li₂CO₃@LLO (LLO — збагачений літієм шаруватий оксид); пригнічено вивільнення кисню; за струму 0.2 C після 1000 циклів зберігається 76% ємності.</p>
 </li>
 <li>
-<p><strong>Vahdatkhah … Voznyy, <em>J. Electroanal. Chem.</em> 2022</strong> — <a href="https://doi.org/10.1016/j.jelechem.2022.116317" target="_blank" rel="noopener">Polypyrrole-modified Co-free Li-rich cathodes</a> <span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></p>
+<p><strong>Vahdatkhah … Voznyy, <em>J. Electroanal. Chem.</em> 2022</strong> — <a href="https://doi.org/10.1016/j.jelechem.2022.116317" target="_blank" rel="noopener">Polypyrrole-modified Co-free Li-rich cathodes</a> <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></p>
 </li>
 <li>
 <p><strong>Khosrozadeh … Voznyy, <em>J. Mater. Chem. A</em> 2022</strong> — <a href="https://doi.org/10.1039/d2ta02345h" target="_blank" rel="noopener">2 V zinc-ion hybrid capacitors via reduced water activity</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    水/乙腈混合电解质：无枝晶 Zn 沉积、减轻水去质子化，实现 2 V 长寿命。</p>
+    Змішаний електроліт вода/ацетонітрил: бездендритне осадження Zn, послаблене депротонування води, довготривала робота за напруги 2 В.</p>
 </li>
 </ol>
-<h3 id="key-papers-s5">钙钛矿（→ <a href="#perovskite">章节详解</a>）</h3>
+<h3 id="key-papers-s5">Перовскіти (→ <a href="#perovskite">докладніше в розділі</a>)</h3>
 <ol start="23">
 <li>
 <p><strong>Pansa-Ngat … Voznyy, <em>Chem. Mater.</em> 2022</strong> — <a href="https://doi.org/10.1021/acs.chemmater.2c03159" target="_blank" rel="noopener">B-site dual dopants stabilize black CsPbI₃</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    Ca²⁺+Mn²⁺ 双掺；DFT 揭示立体电子效应；40–60% RH 室温黑相维持 16 天（对照几秒失效）。</p>
+    Подвійне легування Ca²⁺+Mn²⁺; DFT виявляє стереоелектронний ефект; за кімнатної температури й відносної вологості 40–60% чорна фаза зберігається 16 діб (контрольний зразок деградує за кілька секунд).</p>
 </li>
 <li>
-<p><strong>Voznyy, <em>Rare Metals</em> 2020</strong> — <a href="https://doi.org/10.1007/s12598-020-01402-8" target="_blank" rel="noopener">Ultra-pure red emission with Sn-based lead-free perovskites</a>（亮点评述）<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></p>
+<p><strong>Voznyy, <em>Rare Metals</em> 2020</strong> — <a href="https://doi.org/10.1007/s12598-020-01402-8" target="_blank" rel="noopener">Ultra-pure red emission with Sn-based lead-free perovskites</a> (коротка оглядова замітка, highlight) <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></p>
 </li>
-<li><strong>Voznyy, <em>Joule</em> 2018</strong> — <a href="https://doi.org/10.1016/j.joule.2018.07.001" target="_blank" rel="noopener">Black and Stable: all-inorganic halide perovskite solar cells</a>（独著评论）<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></li>
+<li><strong>Voznyy, <em>Joule</em> 2018</strong> — <a href="https://doi.org/10.1016/j.joule.2018.07.001" target="_blank" rel="noopener">Black and Stable: all-inorganic halide perovskite solar cells</a> (одноосібний коментар) <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></li>
 </ol>
-<h3 id="key-papers-s6">胶体量子点（→ <a href="#qd">章节详解</a>）</h3>
+<h3 id="key-papers-s6">Колоїдні квантові точки (→ <a href="#qd">докладніше в розділі</a>)</h3>
 <ol start="26">
 <li>
 <p><strong>Voznyy et al., <em>ACS Nano</em> 2019</strong> — <a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">ML accelerates optimal CQD synthesis</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    ML 在环指导 PbS 合成；油胺减缓生长使成核占优；611 nm 激子峰（HWHM 145 meV）；950 nm/1500 nm 处 HWHM 55/24 meV（此前最佳 75/26）。</p>
+    Машинне навчання в циклі (ML-in-the-loop) спрямовує синтез PbS; олеїламін сповільнює ріст, тож переважає зародкоутворення; екситонний пік на 611 нм із півшириною на піввисоті (HWHM) 145 меВ; на 950 нм / 1500 нм HWHM становить 55/24 меВ (попередні найкращі значення — 75/26).</p>
 </li>
 <li>
-<p><strong>Singh &amp; Voznyy, <em>Chem</em> 2019</strong> — <a href="https://doi.org/10.1016/j.chempr.2019.06.015" target="_blank" rel="noopener">Fused QDs are undesired defects</a>（评论）<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></p>
+<p><strong>Singh &amp; Voznyy, <em>Chem</em> 2019</strong> — <a href="https://doi.org/10.1016/j.chempr.2019.06.015" target="_blank" rel="noopener">Fused QDs are undesired defects</a> (коментар) <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></p>
 </li>
 <li>
 <p><strong>Voznyy et al., <em>Nano Lett.</em> 2017</strong> — <a href="https://doi.org/10.1021/acs.nanolett.7b01843" target="_blank" rel="noopener">Origins of Stokes shift in PbS nanocrystals</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    多分散系综中因团聚引起的 QD 间能量转移足以解释高达 ~200 meV 的超额 Stokes 位移；稀释/高黏溶剂可消除；关联 Voc 亏损。</p>
+    У полідисперсному ансамблі перенесення енергії між квантовими точками (QD), спричиненого агрегацією, достатньо, щоб пояснити надлишковий стоксів зсув до ~200 меВ; його можна усунути розведенням або розчинниками з високою в’язкістю; ефект пов’язано з дефіцитом напруги холостого ходу (Voc).</p>
 </li>
 <li>
-<p><strong>Voznyy et al., <em>Nat. Rev. Mater.</em> 2017</strong> — <a href="https://doi.org/10.1038/natrevmats.2017.26" target="_blank" rel="noopener">Engineering charge transport by heterostructuring solution-processed semiconductors</a>（综述）<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></p>
+<p><strong>Voznyy et al., <em>Nat. Rev. Mater.</em> 2017</strong> — <a href="https://doi.org/10.1038/natrevmats.2017.26" target="_blank" rel="noopener">Engineering charge transport by heterostructuring solution-processed semiconductors</a> (огляд) <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></p>
 </li>
 <li>
 <p><strong>Voznyy et al., arXiv 2016</strong> — <a href="https://doi.org/10.48550/arxiv.1608.05113" target="_blank" rel="noopener">Passivation-sensitive exciton fine structure → excess Stokes shifts</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    Stokes 位移与钝化程度相关；表面耦合使暗/亮跃迁重排劈裂；归因于宇称禁戒跃迁而非陷阱；预测可由核化学计量比消除。</p>
+    Стоксів зсув корелює зі ступенем пасивації; взаємодія з поверхнею змінює порядок темних і світлих переходів та розщеплення між ними; зсув приписано забороненим за парністю переходам, а не пасткам; передбачено, що його можна усунути підбором стехіометрії ядра.</p>
 </li>
 <li>
 <p><strong>Voznyy et al., <em>J. Phys. Chem. C</em> 2016</strong> — <a href="https://doi.org/10.1021/acs.jpcc.5b10908" target="_blank" rel="noopener">Magic-size CdSe clusters, complementary carboxyl/amine passivation</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    配体覆盖每个悬挂键；Z 型羧酸盐结合依赖过量胺；Cd₃₅Se₂₀ 吸收谱与实验吻合，分辨 0.2 eV SOC 劈裂。</p>
+    Ліганди покривають кожен обірваний зв’язок; зв’язування карбоксилатів Z-типу залежить від надлишку аміну; спектр поглинання Cd₃₅Se₂₀ узгоджується з експериментом, і в ньому розрізняється розщеплення 0.2 еВ, зумовлене спін-орбітальною взаємодією (SOC).</p>
 </li>
 <li>
 <p><strong>Voznyy &amp; Sargent, <em>PRL</em> 2014</strong> — <a href="https://doi.org/10.1103/physrevlett.112.157401" target="_blank" rel="noopener">Atomistic model of fluorescence intermittency</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    表面空位反而提高荧光；空位动态聚集导致"关"态；外来阳离子填充空位抑制闪烁。</p>
+    Поверхневі вакансії, навпаки, посилюють флуоресценцію; динамічна кластеризація вакансій призводить до «вимкненого» стану; заповнення вакансій сторонніми катіонами пригнічує мерехтіння.</p>
 </li>
 <li>
 <p><strong>Voznyy et al., <em>JPCL</em> 2013</strong> — <a href="https://doi.org/10.1021/jz400125r" target="_blank" rel="noopener">Dynamic trap formation and elimination</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    充电/掺杂诱发表面二聚体形成 → 动态陷阱；低电子亲和能阳离子可稳定表面、实现无陷阱掺杂。</p>
+    Заряджання або легування спричиняє утворення поверхневих димерів → динамічні пастки; катіони з низькою спорідненістю до електрона можуть стабілізувати поверхню й забезпечити легування без утворення пасток.</p>
 </li>
 <li>
 <p><strong>Voznyy et al., <em>ACS Nano</em> 2012</strong> — <a href="https://doi.org/10.1021/nn303364d" target="_blank" rel="noopener">Charge-orbital balance picture of doping</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    掺杂类型由所有组分（含配体）氧化态求和预测；实验覆盖 10¹⁶–&gt;10¹⁸ cm⁻³ 并实现 p/n 可逆切换。</p>
+    Тип легування передбачають, підсумовуючи ступені окиснення всіх компонентів (включно з лігандами); експерименти охоплюють діапазон 10¹⁶–&gt;10¹⁸ см⁻³ і демонструють оборотне перемикання між p- та n-типом.</p>
 </li>
 <li>
 <p><strong>Voznyy, <em>J. Phys. Chem. C</em> 2011</strong> — <a href="https://doi.org/10.1021/jp205784g" target="_blank" rel="noopener">Mobile surface traps in CdSe with carboxylic acid ligands</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span><br>
-    悬挂键不必然成陷阱；配体可产生近价带顶陷阱；配体迁移 → 光谱扩散 → 闪烁的原子图像。</p>
+    Обірвані зв’язки не обов’язково стають пастками; ліганди можуть створювати пастки поблизу стелі валентної зони; атомістична картина ланцюжка «міграція лігандів → спектральна дифузія → мерехтіння».</p>
 </li>
 <li>
-<p>Voznyy 会议报告：<a href="https://doi.org/10.29363/nanoge.matsusspring.2025.523" target="_blank" rel="noopener">III–V QD 单分散与去氧化 (MATSUS 2025)</a>；<a href="https://doi.org/10.29363/nanoge.nfm.2021.168" target="_blank" rel="noopener">CsPbBr₃ QD 激子精细结构 (nanoGe 2021)</a>；<a href="https://doi.org/10.29363/nanoge.nfm.2019.231" target="_blank" rel="noopener">纳米晶表面化学与激子精细结构 (nanoGe 2019)</a>；带电 PbS/CdSe QD 深陷阱消除（APS March Meeting 2013 摘要，无 DOI）</p>
+<p>Доповіді Voznyy на конференціях: <a href="https://doi.org/10.29363/nanoge.matsusspring.2025.523" target="_blank" rel="noopener">монодисперсність і видалення оксиду в III–V QD (MATSUS 2025)</a>; <a href="https://doi.org/10.29363/nanoge.nfm.2021.168" target="_blank" rel="noopener">тонка структура екситона в QD CsPbBr₃ (nanoGe 2021)</a>; <a href="https://doi.org/10.29363/nanoge.nfm.2019.231" target="_blank" rel="noopener">хімія поверхні нанокристалів і тонка структура екситона (nanoGe 2019)</a>; усунення глибоких пасток у заряджених QD PbS/CdSe (тези доповіді на APS March Meeting 2013, без DOI)</p>
 </li>
 </ol>
-<h3 id="key-papers-s7">早期（→ <a href="#early">章节详解</a>）</h3>
+<h3 id="key-papers-s7">Ранні роботи (→ <a href="#early">докладніше в розділі</a>)</h3>
 <ol start="37">
-<li><strong>Voznyy et al., <em>PRB</em> 2011</strong> — <a href="https://doi.org/10.1103/physrevb.83.165417" target="_blank" rel="noopener">Edge reconstruction &amp; magnetism in triangular graphene QDs</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（H 钝化锯齿边更稳定；5-7 重构边零能带更宽、净磁化消失）</li>
-<li><strong>Voznyy et al., <em>JACS</em> 2009</strong> — <a href="https://doi.org/10.1021/ja902629y" target="_blank" rel="noopener">Gold adatoms &amp; stereochemistry in methylthiolate SAMs on Au(111)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（RS–Au–SR 为基本单元）</li>
-<li><strong>Voznyy &amp; Dubowski, <em>Langmuir</em> 2009</strong> — <a href="https://doi.org/10.1021/la8043347" target="_blank" rel="noopener">c(4×2) alkanethiol structures on Au(111)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（提出每晶胞 4 个 Au 吸附原子的新模型）</li>
-<li><strong>Voznyy &amp; Dubowski, <em>Langmuir</em> 2008</strong> — <a href="https://doi.org/10.1021/la8010635" target="_blank" rel="noopener">Thiol SAMs commensurate with GaAs(001)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（倾角 19°、扭转 ±45°、覆盖 50% 位点）</li>
-<li><strong>Voznyy &amp; Dubowski, <em>JPCC</em> 2008</strong> — <a href="https://doi.org/10.1021/jp075968x" target="_blank" rel="noopener">H₂S and thiol adsorption kinetics on GaAs(001)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（物理吸附前驱态、S–Ga 偏好）</li>
-<li><strong>Voznyy &amp; Dubowski, <em>JPCB</em> 2006</strong> — <a href="https://doi.org/10.1021/jp064675l" target="_blank" rel="noopener">Alkanethiolate on As-rich GaAs(001), DFT</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（S–As 2.28 Å，结合能 2.1 eV，共价）</li>
-<li><strong>Voznyy &amp; Deibuk, <em>Semiconductors</em> 2004</strong> — <a href="https://doi.org/10.1134/1.1682332" target="_blank" rel="noopener">Alloying effects in III-nitride solid solutions</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（弯曲参数 AlGaN 0.44、InGaN 2.72、InAlN 4.16 eV）</li>
+<li><strong>Voznyy et al., <em>PRB</em> 2011</strong> — <a href="https://doi.org/10.1103/physrevb.83.165417" target="_blank" rel="noopener">Edge reconstruction &amp; magnetism in triangular graphene QDs</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (зигзагоподібні краї, пасивовані H, стабільніші; на краях із реконструкцією 5-7 зона нульової енергії ширша, а сумарна намагніченість зникає)</li>
+<li><strong>Voznyy et al., <em>JACS</em> 2009</strong> — <a href="https://doi.org/10.1021/ja902629y" target="_blank" rel="noopener">Gold adatoms &amp; stereochemistry in methylthiolate SAMs on Au(111)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (основний структурний елемент — RS–Au–SR)</li>
+<li><strong>Voznyy &amp; Dubowski, <em>Langmuir</em> 2009</strong> — <a href="https://doi.org/10.1021/la8043347" target="_blank" rel="noopener">c(4×2) alkanethiol structures on Au(111)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (запропоновано нову модель із 4 адатомами Au на елементарну комірку)</li>
+<li><strong>Voznyy &amp; Dubowski, <em>Langmuir</em> 2008</strong> — <a href="https://doi.org/10.1021/la8010635" target="_blank" rel="noopener">Thiol SAMs commensurate with GaAs(001)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (кут нахилу 19°, кут закручування ±45°, зайнято 50% позицій)</li>
+<li><strong>Voznyy &amp; Dubowski, <em>JPCC</em> 2008</strong> — <a href="https://doi.org/10.1021/jp075968x" target="_blank" rel="noopener">H₂S and thiol adsorption kinetics on GaAs(001)</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (фізично адсорбований стан-прекурсор, переважне утворення зв’язків S–Ga)</li>
+<li><strong>Voznyy &amp; Dubowski, <em>JPCB</em> 2006</strong> — <a href="https://doi.org/10.1021/jp064675l" target="_blank" rel="noopener">Alkanethiolate on As-rich GaAs(001), DFT</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (S–As 2.28 Å, енергія зв’язку 2.1 еВ, ковалентний зв’язок)</li>
+<li><strong>Voznyy &amp; Deibuk, <em>Semiconductors</em> 2004</strong> — <a href="https://doi.org/10.1134/1.1682332" target="_blank" rel="noopener">Alloying effects in III-nitride solid solutions</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (параметри прогину: AlGaN 0.44, InGaN 2.72, InAlN 4.16 еВ)</li>
 <li><strong>Voznyy, <em>SPQEO</em> 2003</strong> — <a href="https://doi.org/10.15407/spqeo6.02.115" target="_blank" rel="noopener">Chemical bonding &amp; optical bowing in III-nitrides</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></li>
 </ol>
 <hr>
-<h2 id="key-papers-s8">B. 高被引合作论文 · Most-cited collaborative papers</h2>
+<h2 id="key-papers-s8">B. Найцитованіші спільні статті</h2>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>#</th>
-<th>论文</th>
-<th>Voznyy 位次</th>
-<th>一句话</th>
-<th>证据</th>
+<th>№</th>
+<th>Стаття</th>
+<th>Позиція Voznyy</th>
+<th>Коротко</th>
+<th>Перевірка</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="#"><span class="lab">#</span>45</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — FeCoW OER</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>3/25</td>
-<td data-l="一句话"><span class="lab">一句话</span>DFT 指导高价 W 调制 3d 氧化物；室温凝胶法；碱性 191 mV @10 mA/cm²，&gt;500 h</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>45</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — FeCoW OER</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>3/25</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Керована розрахунками DFT модуляція оксидів 3d-металів високовалентним W; золь-гель синтез за кімнатної температури; у лужному середовищі 191 мВ за 10 мА/см², &gt;500 год</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>46</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1126/science.aai9081" target="_blank" rel="noopener">Tan et al., <em>Science</em> 2017 — Contact passivation</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>3/18</td>
-<td data-l="一句话"><span class="lab">一句话</span>Cl 封端 TiO₂ 电子层；认证 20.1%/19.5%（0.049/1.1 cm²）；500 h MPP 保持 90%</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>46</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1126/science.aai9081" target="_blank" rel="noopener">Tan et al., <em>Science</em> 2017 — Contact passivation</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>3/18</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Електронно-транспортний шар TiO₂ із хлоридною термінацією; сертифікована ефективність 20.1%/19.5% (0.049/1.1 см²); після 500 год роботи в точці максимальної потужності (MPP) зберігається 90%</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>47</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nnano.2016.110" target="_blank" rel="noopener">Yuan et al., <em>Nat. Nanotechnol.</em> 2016 — Perovskite energy funnels</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>6/13</td>
-<td data-l="一句话"><span class="lab">一句话</span>准二维多 n 相能量漏斗用于高效 LED</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>47</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nnano.2016.110" target="_blank" rel="noopener">Yuan et al., <em>Nat. Nanotechnol.</em> 2016 — Perovskite energy funnels</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>6/13</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Енергетичні лійки з квазідвовимірних фаз із різними n для ефективних світлодіодів (LED)</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>48</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Field-induced reagent concentration</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>5/19</td>
-<td data-l="一句话"><span class="lab">一句话</span>纳米尖端局域强场浓缩阳离子/CO₂ 提升 CO₂RR</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>48</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Field-induced reagent concentration</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>5/19</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Сильне локальне поле на нановістрях концентрує катіони/CO₂ і посилює електровідновлення CO₂ (CO₂RR)</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>49</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Active ML for CO₂ catalysts</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>12/22</td>
-<td data-l="一句话"><span class="lab">一句话</span>DFT + 主动学习筛选 Cu 基金属间化合物</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>49</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Active ML for CO₂ catalysts</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>12/22</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>DFT + активне навчання для скринінгу інтерметалічних сполук на основі Cu</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>50</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/jacs.5b11740" target="_blank" rel="noopener">Quan et al., <em>JACS</em> 2016 — Ligand-stabilized RD perovskites</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>4/12</td>
-<td data-l="一句话"><span class="lab">一句话</span>DFT：PEA 插层范德华作用提高形成能；认证 15.3% 无迟滞</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>50</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/jacs.5b11740" target="_blank" rel="noopener">Quan et al., <em>JACS</em> 2016 — Ligand-stabilized RD perovskites</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>4/12</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>DFT: ван-дер-ваальсова взаємодія інтеркальованого фенілетиламонію (PEA) підвищує енергію утворення; сертифікована ефективність 15.3% без гістерезису</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>51</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nnano.2012.127" target="_blank" rel="noopener">Ip et al., <em>Nat. Nanotechnol.</em> 2012 — Hybrid passivation</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>4/17</td>
-<td data-l="一句话"><span class="lab">一句话</span>卤素 + 有机混合钝化 CQD 固体</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>51</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nnano.2012.127" target="_blank" rel="noopener">Ip et al., <em>Nat. Nanotechnol.</em> 2012 — Hybrid passivation</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>4/17</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Гібридна (галогенідна + органічна) пасивація твердотільних плівок колоїдних квантових точок (CQD)</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>52</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/ncomms8081" target="_blank" rel="noopener">Xu et al., <em>Nat. Commun.</em> 2015 — Perovskite–PCBM hybrids</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>5/18</td>
-<td data-l="一句话"><span class="lab">一句话</span>PCBM 钝化 PbI₃⁻ 反位、抑制离子迁移与迟滞</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>52</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/ncomms8081" target="_blank" rel="noopener">Xu et al., <em>Nat. Commun.</em> 2015 — Perovskite–PCBM hybrids</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>5/18</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>PCBM пасивує антиструктурні дефекти PbI₃⁻, пригнічує міграцію іонів і гістерезис</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>53</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1002/adma.201600784" target="_blank" rel="noopener">Pan et al., <em>Adv. Mater.</em> 2016 — PQD LEDs by surface engineering</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>13/20</td>
-<td data-l="一句话"><span class="lab">一句话</span>卤素离子对配体两步交换</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>53</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1002/adma.201600784" target="_blank" rel="noopener">Pan et al., <em>Adv. Mater.</em> 2016 — PQD LEDs by surface engineering</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>13/20</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Двостадійний обмін на ліганди — галогенідні іонні пари</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>54</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41565-020-0714-5" target="_blank" rel="noopener">Dong et al., <em>Nat. Nanotechnol.</em> 2020 — Bipolar-shell PQDs</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>28/30</td>
-<td data-l="一句话"><span class="lab">一句话</span>强限域钙钛矿 QD 双极壳，蓝光 LED</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>54</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41565-020-0714-5" target="_blank" rel="noopener">Dong et al., <em>Nat. Nanotechnol.</em> 2020 — Bipolar-shell PQDs</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>28/30</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Біполярна оболонка для перовскітних QD із сильним квантовим обмеженням; сині LED</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>55</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/nl502612m" target="_blank" rel="noopener">Buin et al., <em>Nano Lett.</em> 2014 — Trap-free perovskites</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>4/7</td>
-<td data-l="一句话"><span class="lab">一句话</span>富碘 → 深陷阱（$\mathrm{I_{Pb}}$ 反位）；Cl/醋酸铅路线避免；扩散长度 600 ± 40 nm</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>55</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/nl502612m" target="_blank" rel="noopener">Buin et al., <em>Nano Lett.</em> 2014 — Trap-free perovskites</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>4/7</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Умови, збагачені йодом → глибокі пастки (антиструктурний дефект $\mathrm{I_{Pb}}$); маршрути синтезу з Cl або ацетатом свинцю дають змогу їх уникнути; дифузійна довжина 600 ± 40 нм</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>56</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020 — High-valence metals &amp; 3d oxidation cycle</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>12/26</td>
-<td data-l="一句话"><span class="lab">一句话</span>高价金属调制 3d 金属氧化循环能量学</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>56</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020 — High-valence metals &amp; 3d oxidation cycle</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>12/26</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Високовалентні метали модулюють енергетику циклу окиснення 3d-металів</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>57</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu et al., <em>Nat. Mater.</em> 2016 — Hybrid inks flatten energy landscape</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>2/14</td>
-<td data-l="一句话"><span class="lab">一句话</span>有机-无机杂化墨水降低 CQD 固体能量无序</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>57</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu et al., <em>Nat. Mater.</em> 2016 — Hybrid inks flatten energy landscape</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>2/14</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Гібридні органо-неорганічні чорнила зменшують енергетичний безлад у твердотільних плівках CQD</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>58</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41560-018-0192-2" target="_blank" rel="noopener">Saidaminov et al., <em>Nat. Energy</em> 2018 — Isovalent small ions</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>10/11</td>
-<td data-l="一句话"><span class="lab">一句话</span>等价小离子抑制空位、提升空气稳定性</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>58</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41560-018-0192-2" target="_blank" rel="noopener">Saidaminov et al., <em>Nat. Energy</em> 2018 — Isovalent small ions</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>10/11</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Малі ізовалентні іони пригнічують утворення вакансій і підвищують стабільність на повітрі</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>59</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41467-018-05909-8" target="_blank" rel="noopener">Xing et al., <em>Nat. Commun.</em> 2018 — Sky-blue PeLEDs</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>12/16</td>
-<td data-l="一句话"><span class="lab">一句话</span>PLQY 88% @477 nm；2480 cd/m² @490 nm</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>59</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41467-018-05909-8" target="_blank" rel="noopener">Xing et al., <em>Nat. Commun.</em> 2018 — Sky-blue PeLEDs</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>12/16</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Квантовий вихід фотолюмінесценції (PLQY) 88% на 477 нм; 2480 кд/м² на 490 нм</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>60</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site HER</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>10/15</td>
-<td data-l="一句话"><span class="lab">一句话</span>中性介质中去稳定化水分子</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>60</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site HER</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>10/15</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Дестабілізація молекул води в нейтральному середовищі</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>61</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41563-018-0081-x" target="_blank" rel="noopener">Gong et al., <em>Nat. Mater.</em> 2018 — Electron–phonon in blue emitters</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>2/15</td>
-<td data-l="一句话"><span class="lab">一句话</span>电子-声子作用与蓝光效率</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>61</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41563-018-0081-x" target="_blank" rel="noopener">Gong et al., <em>Nat. Mater.</em> 2018 — Electron–phonon in blue emitters</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>2/15</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Електрон-фононна взаємодія та ефективність синього випромінювання</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>62</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017 — High-valence metal sites</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>6/18</td>
-<td data-l="一句话"><span class="lab">一句话</span>理论驱动设计 + 原位软 X 射线吸收</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>62</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017 — High-valence metal sites</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>6/18</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Теоретично кероване проєктування + поглинання м’якого рентгенівського випромінювання in situ</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>63</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41566-018-0220-6" target="_blank" rel="noopener">Long et al., <em>Nat. Photon.</em> 2018 — Chiral RD perovskites</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>19/24</td>
-<td data-l="一句话"><span class="lab">一句话</span>手性准二维钙钛矿自旋控制</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>63</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41566-018-0220-6" target="_blank" rel="noopener">Long et al., <em>Nat. Photon.</em> 2018 — Chiral RD perovskites</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>19/24</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Керування спіном у хіральних квазідвовимірних перовскітах</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>64</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding-site diversity → ethanol</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>13/15</td>
-<td data-l="一句话"><span class="lab">一句话</span>Ag/Cu 多位点；乙醇 FE 41% @250 mA/cm²；半电池 EE 24.7%</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>64</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding-site diversity → ethanol</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>13/15</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Ag/Cu з багатьма типами центрів зв’язування; FE для етанолу 41% за 250 мА/см²; енергетична ефективність (EE) напівелемента 24.7%</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>65</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/nature14563" target="_blank" rel="noopener">Ning et al., <em>Nature</em> 2015 — QD-in-perovskite solids</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>6/10</td>
-<td data-l="一句话"><span class="lab">一句话</span>PbS QD 外延嵌入钙钛矿基质</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>65</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/nature14563" target="_blank" rel="noopener">Ning et al., <em>Nature</em> 2015 — QD-in-perovskite solids</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>6/10</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Квантові точки PbS, епітаксійно вбудовані в перовскітну матрицю</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>66</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/jacs.1c00384" target="_blank" rel="noopener">Wen et al., <em>JACS</em> 2021 — Sr–Ru–Ir acidic OER</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>19/25</td>
-<td data-l="一句话"><span class="lab">一句话</span>190 mV @10 mA/cm²，1500 h 后 &lt;225 mV；抑制 LOM</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>66</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/jacs.1c00384" target="_blank" rel="noopener">Wen et al., <em>JACS</em> 2021 — Sr–Ru–Ir acidic OER</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>19/25</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>190 мВ за 10 мА/см², після 1500 год &lt;225 мВ; пригнічення механізму за участі ґраткового кисню (LOM)</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>67</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — OC22</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>14/17</td>
-<td data-l="一句话"><span class="lab">一句话</span>62,331 次氧化物 DFT 弛豫数据集与 GNN 基准</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>67</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — OC22</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>14/17</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Набір даних DFT-релаксацій оксидів (62,331 релаксація) і порівняльні тести GNN</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>68</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acs.nanolett.7b00976" target="_blank" rel="noopener">Quan et al., <em>Nano Lett.</em> 2017 — Energy landscape in quasi-2D</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>6/16</td>
-<td data-l="一句话"><span class="lab">一句话</span>1.8 mW/cm² 下 PLQY 60%；EQE 7.4%</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>68</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acs.nanolett.7b00976" target="_blank" rel="noopener">Quan et al., <em>Nano Lett.</em> 2017 — Energy landscape in quasi-2D</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>6/16</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>PLQY 60% за 1.8 мВт/см²; зовнішня квантова ефективність (EQE) 7.4%</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>69</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng et al., <em>Joule</em> 2017 — S-modulated Sn → formate</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>11/18</td>
-<td data-l="一句话"><span class="lab">一句话</span>硫调制 Sn 位高选择性甲酸</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>69</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng et al., <em>Joule</em> 2017 — S-modulated Sn → formate</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>11/18</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Висока селективність щодо форміату на центрах Sn, модульованих сіркою</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span></td>
 </tr>
 <tr>
-<td data-l="#"><span class="lab">#</span>70</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1038/s41467-018-04029-7" target="_blank" rel="noopener">Zhao et al., <em>Nat. Commun.</em> 2018 — Perovskite seeding growth</a></td>
-<td data-l="Voznyy 位次"><span class="lab">Voznyy 位次</span>7/14</td>
-<td data-l="一句话"><span class="lab">一句话</span>稳定效率 21.5%、Voc 1.13 V</td>
-<td data-l="证据"><span class="lab">证据</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="№"><span class="lab">№</span>70</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1038/s41467-018-04029-7" target="_blank" rel="noopener">Zhao et al., <em>Nat. Commun.</em> 2018 — Perovskite seeding growth</a></td>
+<td data-l="Позиція Voznyy"><span class="lab">Позиція Voznyy</span>7/14</td>
+<td data-l="Коротко"><span class="lab">Коротко</span>Стабілізована ефективність 21.5%, Voc 1.13 В</td>
+<td data-l="Перевірка"><span class="lab">Перевірка</span><span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>完整列表见 <a href="#papers">Статті</a>。</p>
+<p>Повний список див. у <a href="#papers">Публікації</a>.</p>

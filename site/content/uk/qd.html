@@ -1,194 +1,194 @@
 <blockquote>
-<p>标记 Legend：<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> 已对照摘要核实 · <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 教科书背景 · <span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 推断/待核实。所有论文链接均为 DOI。</p>
+<p>Позначки: <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> перевірено за анотацією · <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> довідка з підручника · <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> припущення / не перевірено. Усі посилання на статті ведуть на DOI.</p>
 </blockquote>
-<p>Voznyy 在 2011–2018 年任职于 Ted Sargent 的 Nanomaterials for Energy 组期间，最核心的贡献是<strong>用第一性原理计算把胶体量子点（CQD）的表面化学和电子结构联系起来</strong>：哪些表面构型产生陷阱态、陷阱如何随充电动态生成、掺杂类型如何由化学计量比决定、Stokes 位移从何而来。这些理论随后指导了一大批 PbS CQD 太阳能电池、LED、激光和红外探测器的实验工作（本仓库索引中 QD 标签下约 118 篇期刊论文）。</p>
+<p>У 2011–2018 роках, коли Voznyy працював у Nanomaterials for Energy Group під керівництвом Ted Sargent, його найважливішим внеском стало те, що він <strong>за допомогою розрахунків із перших принципів пов’язав хімію поверхні колоїдних квантових точок (CQD) з їхньою електронною структурою</strong>: які конфігурації поверхні породжують пасткові стани, як пастки динамічно утворюються під час заряджання, як тип легування визначається стехіометрією і звідки береться стоксів зсув. Згодом ці теоретичні результати стали орієнтиром для великої кількості експериментальних робіт із сонячними елементами, світлодіодами (LED), лазерами та інфрачервоними детекторами на основі CQD PbS (116 журнальних статей із міткою QD в індексі цієї збірки).</p>
 <hr>
-<h2 id="qd-s1">1. 问题背景 · Why it matters</h2>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> CQD 是溶液合成的直径约 2–10 nm 的半导体纳米晶（PbS、CdSe、InAs、InSb、Ag₂Te 等），表面包覆配体。其吸引力在于：</p>
+<h2 id="qd-s1">1. Чому це важливо</h2>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> CQD — це синтезовані в розчині напівпровідникові нанокристали діаметром близько 2–10 нм (PbS, CdSe, InAs, InSb, Ag₂Te тощо), поверхня яких вкрита лігандами. Їхня привабливість полягає в такому:</p>
 <ul>
-<li><strong>带隙可调</strong>：通过尺寸调控吸收/发射，从可见光一直到短波红外（SWIR, 1–2.5 µm），硅无法覆盖的 &gt;1100 nm 区域尤其重要；</li>
-<li><strong>溶液加工</strong>：可旋涂、喷涂、喷墨打印，适合低成本大面积器件，也能与硅 CMOS 读出电路单片集成（红外相机）。</li>
+<li><strong>Регульована ширина забороненої зони</strong>: поглинання / випромінювання налаштовують зміною розміру — від видимого світла аж до короткохвильового інфрачервоного діапазону (SWIR, 1–2.5 мкм); особливо важлива область &gt;1100 нм, недоступна для кремнію;</li>
+<li><strong>Виготовлення з розчину</strong>: їх можна наносити центрифугуванням, розпиленням і струменевим друком, що підходить для дешевих пристроїв великої площі; можлива також монолітна інтеграція з кремнієвими схемами зчитування CMOS (інфрачервоні камери).</li>
 </ul>
-<p>但纳米晶的比表面积巨大（3 nm PbS 中约 1/3 原子在表面），<strong>表面决定一切</strong>：未钝化的悬挂键或错误的表面化学计量会在带隙中产生"陷阱态"，导致非辐射复合、开路电压损失和迁移率下降。</p>
+<p>Проте відношення площі поверхні до об’єму в нанокристалах величезне (у PbS розміром 3 нм на поверхні перебуває близько 1/3 атомів), тож <strong>поверхня визначає все</strong>: непасивовані обірвані зв’язки або неправильна стехіометрія поверхні створюють у забороненій зоні «пасткові стани», які спричиняють безвипромінювальну рекомбінацію, втрати напруги холостого ходу та зниження рухливості.</p>
 <hr>
-<h2 id="qd-s2">2. 化学原理 · Chemistry principles</h2>
-<h3 id="qd-s3">2.1 量子限域 Quantum confinement <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>在有效质量近似下，载流子被限制在半径 $R$ 的球中，最低能级为</p>
+<h2 id="qd-s2">2. Хімічні засади</h2>
+<h3 id="qd-s3">2.1 Квантове обмеження <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>У наближенні ефективної маси носії заряду замкнені в кулі радіуса $R$, і найнижчий енергетичний рівень дорівнює</p>
 <p>$$E_{1s} = \frac{\hbar^2 \pi^2}{2 m^* R^2}$$</p>
-<p>把电子、空穴和二者库仑作用合起来就是 <strong>Brus 方程</strong>（推导见 <a href="#math-brus">Виведення</a>）：</p>
+<p>Якщо врахувати разом електрон, дірку та кулонівську взаємодію між ними, отримаємо <strong>рівняння Brus</strong> (виведення див. <a href="#math-brus">Математика</a>):</p>
 <p>$$E_g(R) \approx E_g^{\text{bulk}} + \frac{\hbar^2\pi^2}{2R^2}\left(\frac{1}{m_e^*}+\frac{1}{m_h^*}\right) - \frac{1.786\,e^2}{4\pi\varepsilon_0\varepsilon_r R} - 0.248\,E^*_{\text{Ry}}$$</p>
-<p>PbS 的激子玻尔半径约 18 nm，远大于常见 QD 尺寸，属于<strong>强限域</strong>，所以带隙对尺寸极敏感：</p>
+<p>Борівський радіус екситона в PbS становить близько 18 нм, що набагато більше за типові розміри квантових точок (QD); це режим <strong>сильного квантового обмеження</strong>, тому ширина забороненої зони надзвичайно чутлива до розміру:</p>
 <p>$$\frac{\partial E_g}{\partial R} \approx -\frac{\hbar^2\pi^2}{\mu R^3} \quad\Rightarrow\quad \sigma_E \approx \left|\frac{\partial E_g}{\partial R}\right|\sigma_R = 2\,\Delta E_{\text{conf}}\,\frac{\sigma_R}{R}$$</p>
-<p>这条式子解释了为什么<strong>单分散性（monodispersity）</strong>如此关键：尺寸 5% 的涨落在小 QD 中会造成几十 meV 的吸收峰展宽（见 §4.5 的机器学习合成工作）。</p>
-<h3 id="qd-s4">2.2 配体的共价键分类 Covalent Bond Classification（L/X/Z）<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<p>Ця формула пояснює, чому <strong>монодисперсність (monodispersity)</strong> настільки важлива: флуктуація розміру на 5% у малих QD спричиняє розширення піка поглинання на кілька десятків меВ (див. роботу з синтезу за допомогою машинного навчання в §4.5).</p>
+<h3 id="qd-s4">2.2 Класифікація ковалентних зв’язків лігандів (L/X/Z) <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>类型</th>
-<th>电子数</th>
-<th>例子</th>
-<th>与 QD 表面的作用</th>
+<th>Тип</th>
+<th>Електрони</th>
+<th>Приклади</th>
+<th>Роль на поверхні QD</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="类型"><span class="lab">类型</span><strong>X 型</strong></td>
-<td data-l="电子数"><span class="lab">电子数</span>1 电子（与表面原子各出一个电子成键，形式上为阴离子）</td>
-<td data-l="例子"><span class="lab">例子</span>羧酸根 RCOO⁻、硫醇盐 RS⁻、卤素 Cl⁻/Br⁻/I⁻</td>
-<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>补偿表面多余金属阳离子的正电荷</td>
+<td data-l="Тип"><span class="lab">Тип</span><strong>X-тип</strong></td>
+<td data-l="Електрони"><span class="lab">Електрони</span>1 електрон (ліганд і поверхневий атом дають по одному електрону на зв’язок; формально аніон)</td>
+<td data-l="Приклади"><span class="lab">Приклади</span>карбоксилат RCOO⁻, тіолят RS⁻, галогенід-іони Cl⁻/Br⁻/I⁻</td>
+<td data-l="Роль на поверхні QD"><span class="lab">Роль на поверхні QD</span>компенсує позитивний заряд надлишкових катіонів металу на поверхні</td>
 </tr>
 <tr>
-<td data-l="类型"><span class="lab">类型</span><strong>L 型</strong></td>
-<td data-l="电子数"><span class="lab">电子数</span>2 电子给体（中性 Lewis 碱）</td>
-<td data-l="例子"><span class="lab">例子</span>胺 RNH₂、膦 R₃P</td>
-<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>配位表面金属空轨道</td>
+<td data-l="Тип"><span class="lab">Тип</span><strong>L-тип</strong></td>
+<td data-l="Електрони"><span class="lab">Електрони</span>2-електронний донор (нейтральна основа Льюїса)</td>
+<td data-l="Приклади"><span class="lab">Приклади</span>амін RNH₂, фосфін R₃P</td>
+<td data-l="Роль на поверхні QD"><span class="lab">Роль на поверхні QD</span>координується до вакантних орбіталей поверхневих атомів металу</td>
 </tr>
 <tr>
-<td data-l="类型"><span class="lab">类型</span><strong>Z 型</strong></td>
-<td data-l="电子数"><span class="lab">电子数</span>2 电子受体（中性 Lewis 酸）</td>
-<td data-l="例子"><span class="lab">例子</span>Pb(OOCR)₂、CdCl₂</td>
-<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>与表面硫族阴离子的孤对作用</td>
+<td data-l="Тип"><span class="lab">Тип</span><strong>Z-тип</strong></td>
+<td data-l="Електрони"><span class="lab">Електрони</span>2-електронний акцептор (нейтральна кислота Льюїса)</td>
+<td data-l="Приклади"><span class="lab">Приклади</span>Pb(OOCR)₂, CdCl₂</td>
+<td data-l="Роль на поверхні QD"><span class="lab">Роль на поверхні QD</span>взаємодіє з неподіленими електронними парами поверхневих халькогенід-аніонів</td>
 </tr>
 </tbody>
 </table></div>
-<p>PbS、CdSe 纳米晶通常是<strong>富金属</strong>的（例如 Pb:S &gt; 1），多出的阳离子电荷由 X 型配体补偿，整体保持电中性。这一"电荷平衡"思想是 Voznyy 掺杂模型（§3.2）的出发点。</p>
-<h3 id="qd-s5">2.3 卤化物钝化与混合钝化 Halide &amp; hybrid passivation</h3>
+<p>Нанокристали PbS і CdSe зазвичай <strong>збагачені металом</strong> (наприклад, Pb:S &gt; 1); надлишковий заряд катіонів компенсують ліганди X-типу, тож загалом нанокристал залишається електронейтральним. Саме ця ідея «балансу зарядів» є відправною точкою моделі легування Voznyy (§3.2).</p>
+<h3 id="qd-s5">2.3 Галогенідна та гібридна пасивація</h3>
 <ul>
-<li><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 卤素离子半径小，能钻进有机长链配体无法到达的表面位点（例如 PbS 的(111)/(100)晶面之间的沟槽），与 Pb 形成稳定 Pb–X 键。</li>
-<li><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 代表工作 <a href="https://doi.org/10.1038/nnano.2012.127" target="_blank" rel="noopener">Ip et al., <em>Nat. Nanotechnol.</em> 2012</a>（Voznyy 第 4 作者，引用 &gt;1400）提出"混合钝化"：先用卤素（Cl⁻）在溶液中钝化，再用短有机配体做固态交换，降低陷阱密度。具体效率数字请查原文。</li>
-<li>同期配套工作：溶液相卤素钝化的全无机 CQD 光伏 <a href="https://doi.org/10.1002/adma.201202942" target="_blank" rel="noopener">Ning et al., <em>Adv. Mater.</em> 2012</a>；空气稳定 n 型 CQD 固体 <a href="https://doi.org/10.1038/nmat4007" target="_blank" rel="noopener">Ning et al., <em>Nat. Mater.</em> 2014</a>；分子卤化物钝化 <a href="https://doi.org/10.1002/adma.201503657" target="_blank" rel="noopener">Lan et al., <em>Adv. Mater.</em> 2015</a>；溶剂极性调控卤素钝化获 10.6% 认证效率 <a href="https://doi.org/10.1021/acs.nanolett.6b01957" target="_blank" rel="noopener">Lan et al., <em>Nano Lett.</em> 2016</a>（<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> 效率数字取自标题）。</li>
+<li><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Галогенід-іони мають малий радіус і можуть проникати до тих ділянок поверхні, яких не досягають довголанцюгові органічні ліганди (наприклад, до канавок між гранями (111)/(100) PbS), утворюючи з Pb стабільні зв’язки Pb–X.</li>
+<li><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Характерна робота <a href="https://doi.org/10.1038/nnano.2012.127" target="_blank" rel="noopener">Ip et al., <em>Nat. Nanotechnol.</em> 2012</a> (Voznyy — 4-й автор, &gt;1400 цитувань) запропонувала «гібридну пасивацію»: поверхню спочатку пасивують галогенідом (Cl⁻) у розчині, а потім виконують твердофазний обмін на короткі органічні ліганди, що знижує густину пасток. Конкретні значення ефективності див. в оригінальній статті.</li>
+<li>Супутні роботи того самого періоду: повністю неорганічна фотовольтаїка на CQD з галогенідною пасивацією в розчині <a href="https://doi.org/10.1002/adma.201202942" target="_blank" rel="noopener">Ning et al., <em>Adv. Mater.</em> 2012</a>; стабільні на повітрі твердотільні плівки CQD n-типу <a href="https://doi.org/10.1038/nmat4007" target="_blank" rel="noopener">Ning et al., <em>Nat. Mater.</em> 2014</a>; пасивація молекулярними галогенідами <a href="https://doi.org/10.1002/adma.201503657" target="_blank" rel="noopener">Lan et al., <em>Adv. Mater.</em> 2015</a>; галогенідна пасивація, керована полярністю розчинника, що дала сертифіковану ефективність 10.6% <a href="https://doi.org/10.1021/acs.nanolett.6b01957" target="_blank" rel="noopener">Lan et al., <em>Nano Lett.</em> 2016</a> (<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> значення ефективності взято з назви).</li>
 </ul>
 <hr>
-<h2 id="qd-s6">3. Voznyy 的理论贡献 · Theory contributions</h2>
-<h3 id="qd-s7">3.1 陷阱态的真正来源：不是"悬挂键"那么简单</h3>
-<p><strong><a href="https://doi.org/10.1021/jp205784g" target="_blank" rel="noopener">Voznyy, <em>J. Phys. Chem. C</em> 2011 — Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands</a></strong>（独著）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="qd-s6">3. Теоретичний внесок Voznyy</h2>
+<h3 id="qd-s7">3.1 Справжнє походження пасткових станів: усе не так просто, як «обірвані зв’язки»</h3>
+<p><strong><a href="https://doi.org/10.1021/jp205784g" target="_blank" rel="noopener">Voznyy, <em>J. Phys. Chem. C</em> 2011 — Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands</a></strong> (одноосібна стаття) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>对真实的富 Cd 的 CdSe 纳米晶（羧酸 X 型配体）做从头计算；</li>
-<li>发现 <strong>Cd 和 Se 悬挂键本身不一定产生陷阱</strong>，陷阱反而可能来自<strong>配体</strong>，位于价带顶附近；</li>
-<li>部分配体能在表面<strong>迁移</strong>，伴随陷阱能级的<strong>光谱扩散</strong> → 首次给出解释发射波长/寿命涨落和<strong>闪烁（blinking）</strong>的原子级图像。</li>
+<li>Розрахунки ab initio для реалістичних нанокристалів CdSe, збагачених Cd (з лігандами X-типу на основі карбонових кислот);</li>
+<li>Виявлено, що <strong>обірвані зв’язки Cd і Se самі собою не обов’язково утворюють пастки</strong>; натомість пастки можуть походити від <strong>лігандів</strong> і розташовуватися поблизу стелі валентної зони;</li>
+<li>Частина лігандів здатна <strong>мігрувати</strong> поверхнею, що супроводжується <strong>спектральною дифузією</strong> рівнів пасток → уперше запропоновано атомістичну картину, яка пояснює флуктуації довжини хвилі / часу життя випромінювання та <strong>мерехтіння (blinking)</strong>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 背景：传统观点认为未配位原子的悬挂键在带隙中给出能级。Voznyy 的结论之所以成立，是因为纳米晶表面会<strong>重构</strong>：Se 悬挂键的孤对能级通常落在价带内（离子性半导体中阴离子 p 态构成价带），Cd 的空 s 轨道落在导带内，只要整体电荷平衡，就不在带隙中。</p>
-<h3 id="qd-s8">3.2 掺杂的"电荷-轨道平衡"模型 Charge-orbital balance</h3>
-<p><strong><a href="https://doi.org/10.1021/nn303364d" target="_blank" rel="noopener">Voznyy et al., <em>ACS Nano</em> 2012 — A Charge-Orbital Balance Picture of Doping in Colloidal Quantum Dot Solids</a></strong>（一作）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
-<p>核心论断：在离子性半导体 CQD 薄膜中，<strong>掺杂类型可以通过把每个组分（无机离子和有机配体）的氧化态加总来预测</strong>，且基本与微观成键几何无关。实验上用场效应晶体管 + Rutherford 背散射 + XPS 验证，载流子浓度覆盖 $10^{16}$ 到 $&gt;10^{18}\ \mathrm{cm^{-3}}$，并通过改变化学计量比实现 <strong>p ↔ n 可逆切换</strong>。</p>
-<p>用公式表达（<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 对摘要思想的形式化）：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Довідка: за традиційним уявленням обірвані зв’язки недокоординованих атомів дають рівні в забороненій зоні. Висновок Voznyy справедливий тому, що поверхня нанокристала <strong>реконструюється</strong>: рівень неподіленої пари обірваного зв’язку Se зазвичай потрапляє у валентну зону (в іонних напівпровідниках валентну зону утворюють p-стани аніонів), а вакантна s-орбіталь Cd — у зону провідності; за умови загального балансу зарядів ці рівні не опиняються в забороненій зоні.</p>
+<h3 id="qd-s8">3.2 Модель легування на основі «зарядово-орбітального балансу»</h3>
+<p><strong><a href="https://doi.org/10.1021/nn303364d" target="_blank" rel="noopener">Voznyy et al., <em>ACS Nano</em> 2012 — A Charge-Orbital Balance Picture of Doping in Colloidal Quantum Dot Solids</a></strong> (перший автор) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<p>Основне твердження: у плівках CQD з іонних напівпровідників <strong>тип легування можна передбачити, підсумувавши ступені окиснення всіх компонентів (неорганічних іонів і органічних лігандів)</strong>, причому він майже не залежить від мікроскопічної геометрії зв’язків. Експериментально це підтверджено за допомогою польових транзисторів, резерфордівського зворотного розсіювання та рентгенівської фотоелектронної спектроскопії (XPS); концентрація носіїв охоплює діапазон від $10^{16}$ до $&gt;10^{18}\ \mathrm{cm^{-3}}$, а зміною стехіометрії досягнуто <strong>оборотного перемикання p ↔ n</strong>.</p>
+<p>У вигляді формули (<span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> формалізація ідеї з анотації):</p>
 <p>$$\delta = \sum_{\text{cations } i} N_i Z_i \;-\; \sum_{\text{anions } j} N_j |Z_j|, \qquad Z_{\mathrm{Pb}}=+2,\; Z_{\mathrm{S}}=-2,\; Z_{\mathrm{X^-}}=-1$$</p>
 <ul>
-<li>$\delta &gt; 0$：阳离子"多出"的电子无处可去 → 填入导带 → <strong>n 型</strong>；</li>
-<li>$\delta &lt; 0$：电子不足 → 价带出现空穴 → <strong>p 型</strong>；</li>
-<li>理想情况下载流子浓度 $|n-p| \approx |\delta| / V$。</li>
+<li>$\delta &gt; 0$: «зайвим» електронам катіонів нікуди подітися → вони заповнюють зону провідності → <strong>n-тип</strong>;</li>
+<li>$\delta &lt; 0$: електронів бракує → у валентній зоні з’являються дірки → <strong>p-тип</strong>;</li>
+<li>в ідеальному випадку концентрація носіїв $|n-p| \approx |\delta| / V$.</li>
 </ul>
-<p>例：一颗 Pb₁₄₀S₁₀₀ 的 QD 带 80 个油酸根（X 型）：$\delta = 140\times2 - 100\times2 - 80 = 0$ → 本征。若配体交换后只剩 60 个 X 型配体而无其他阴离子补偿：$\delta=+20$ → 每颗 QD 多 20 个电子，强 n 型（实际会被陷阱/氧化部分补偿）。<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 该数值例为示意，非论文数据。</p>
-<p>这一框架解释了：为什么<strong>碘化物处理得到 n 型</strong>（I⁻ 取代 O₂ 相关的 p 型掺杂物）、为什么<strong>暴露在空气中 PbS 变 p 型</strong>（氧/羟基充当受主），以及为什么可以做<strong>梯度掺杂</strong>结（<a href="https://doi.org/10.1002/adma.201204502" target="_blank" rel="noopener">Ning et al., <em>Adv. Mater.</em> 2013 — Graded Doping</a>）。</p>
-<h3 id="qd-s9">3.3 动态陷阱：陷阱可以被"创造"和"消灭"</h3>
-<p><strong><a href="https://doi.org/10.1021/jz400125r" target="_blank" rel="noopener">Voznyy et al., <em>J. Phys. Chem. Lett.</em> 2013 — Dynamic Trap Formation and Elimination in Colloidal Quantum Dots</a></strong>（一作）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<p>Приклад: QD Pb₁₄₀S₁₀₀ із 80 олеатами (X-типу): $\delta = 140\times2 - 100\times2 - 80 = 0$ → власна провідність. Якщо після обміну лігандами залишилося лише 60 лігандів X-типу, а інших аніонів для компенсації немає: $\delta=+20$ → кожна QD має 20 зайвих електронів, сильний n-тип (на практиці це частково компенсують пастки / окиснення). <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Цей числовий приклад ілюстративний, це не дані зі статті.</p>
+<p>Ця схема пояснює, чому <strong>обробка йодидом дає n-тип</strong> (I⁻ заміщує p-легувальні домішки, пов’язані з O₂), чому <strong>на повітрі PbS стає p-типу</strong> (кисень / гідроксильні групи діють як акцептори) і чому можна створювати переходи з <strong>градієнтним легуванням</strong> (<a href="https://doi.org/10.1002/adma.201204502" target="_blank" rel="noopener">Ning et al., <em>Adv. Mater.</em> 2013 — Graded Doping</a>).</p>
+<h3 id="qd-s9">3.3 Динамічні пастки: пастки можна «створювати» і «знищувати»</h3>
+<p><strong><a href="https://doi.org/10.1021/jz400125r" target="_blank" rel="noopener">Voznyy et al., <em>J. Phys. Chem. Lett.</em> 2013 — Dynamic Trap Formation and Elimination in Colloidal Quantum Dots</a></strong> (перший автор) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>PbS 和 CdSe QD 在<strong>被掺杂/充电</strong>时会响应性地形成表面缺陷；</li>
-<li>陷阱是<strong>动态实体</strong>——不是传统"能被填充或清空的固定能级"，而是可以被创造和摧毁；</li>
-<li>机理：表面<strong>原子二聚体（dimer）的形成或断裂</strong>；二聚体的成键/反键能级可以落入带隙；</li>
-<li>解决方案：一类<strong>低电子亲和能的阳离子</strong>可稳定表面，抑制动态陷阱形成，实现"无陷阱掺杂"。</li>
+<li>У QD PbS і CdSe під час <strong>легування / заряджання</strong> у відповідь утворюються поверхневі дефекти;</li>
+<li>Пастки — це <strong>динамічні утворення</strong>: не традиційні «фіксовані рівні, які можуть заповнюватися або звільнятися», а такі, що можуть створюватися і руйнуватися;</li>
+<li>Механізм: <strong>утворення або розрив поверхневих атомних димерів (dimer)</strong>; зв’язувальні / антизв’язувальні рівні димера можуть потрапляти в заборонену зону;</li>
+<li>Спосіб розв’язання: певний клас <strong>катіонів із низькою спорідненістю до електрона</strong> стабілізує поверхню, пригнічує утворення динамічних пасток і дає змогу здійснити «легування без утворення пасток».</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 直观理解：给 QD 加一个电子后，如果两个相邻表面阴离子（如 S–S）或阳离子（如 Cd–Cd）靠近形成二聚体能降低总能量，体系就会自发重构，把电子"捕获"到二聚体的局域轨道中。这类似于体相半导体中的 DX 中心或自陷激子。</p>
-<h3 id="qd-s10">3.4 荧光闪烁的原子模型</h3>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Інтуїтивне пояснення: якщо після додавання електрона до QD зближення двох сусідніх поверхневих аніонів (наприклад, S–S) або катіонів (наприклад, Cd–Cd) з утворенням димера знижує повну енергію, система спонтанно реконструюється і «захоплює» електрон на локалізовану орбіталь димера. Це аналогічно DX-центрам або автолокалізованим екситонам в об’ємних напівпровідниках.</p>
+<h3 id="qd-s10">3.4 Атомістична модель мерехтіння флуоресценції</h3>
 <p><strong><a href="https://doi.org/10.1103/physrevlett.112.157401" target="_blank" rel="noopener">Voznyy &amp; Sargent, <em>Phys. Rev. Lett.</em> 2014 — Atomistic Model of Fluorescence Intermittency of Colloidal Quantum Dots</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>反直觉结论：<strong>表面空位反而提高荧光产率</strong>（相对于无空位表面）；</li>
-<li>空位的<strong>动态聚集</strong>会暂时关闭荧光（"off" 态）→ 闪烁；</li>
-<li>用外来阳离子<strong>填充空位</strong>可稳定之，抑制闪烁、提高量子产率——解释了当时的实验观察（如 Cd 处理的 PbS、ZnS 壳等）。</li>
+<li>Контрінтуїтивний висновок: <strong>поверхневі вакансії, навпаки, підвищують квантовий вихід флуоресценції</strong> (порівняно з поверхнею без вакансій);</li>
+<li><strong>Динамічна кластеризація</strong> вакансій тимчасово гасить флуоресценцію (стан «off») → мерехтіння;</li>
+<li><strong>Заповнення вакансій</strong> сторонніми катіонами стабілізує їх, пригнічує мерехтіння і підвищує квантовий вихід — це пояснює тогочасні експериментальні спостереження (наприклад, PbS після обробки Cd, оболонки ZnS тощо).</li>
 </ul>
-<h3 id="qd-s11">3.5 Stokes 位移之谜</h3>
-<p>PbS QD 的吸收峰与发射峰之差（Stokes 位移）可达 ~200 meV，远大于暗-亮激子劈裂和振动弛豫的估计。Voznyy 先后给出两个层面的解释：</p>
+<h3 id="qd-s11">3.5 Загадка стоксового зсуву</h3>
+<p>Різниця між піками поглинання та випромінювання QD PbS (стоксів зсув) може сягати ~200 меВ, що значно перевищує оцінки розщеплення між темним і світлим екситонами і коливальної релаксації. Voznyy послідовно запропонував пояснення на двох рівнях:</p>
 <ol>
-<li><strong><a href="https://doi.org/10.48550/arxiv.1608.05113" target="_blank" rel="noopener">Voznyy et al., arXiv 2016 — Passivation-sensitive exciton finestructure produces excess Stokes shifts</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>：Stokes 位移与<strong>表面钝化程度</strong>相关；表面耦合会使暗/亮跃迁<strong>重新排序和劈裂</strong>，即使没有深陷阱也会增大 Stokes 位移；预测可通过<strong>核的化学计量比控制</strong>消除 PbS 的 Stokes 位移。</li>
-<li><strong><a href="https://doi.org/10.1021/acs.nanolett.7b01843" target="_blank" rel="noopener">Voznyy et al., <em>Nano Lett.</em> 2017 — Origins of Stokes Shift in PbS Nanocrystals</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>：多分散体系中 QD 之间的<strong>能量转移</strong>（主要由<strong>团聚</strong>引起）足以解释超额 Stokes 位移；极度稀释、高黏度溶剂或更好的分散能基本消除它。结论：<strong>系综多分散性是溶液中 Stokes 位移的主要来源</strong>，并会传导到薄膜的 Stokes 位移和太阳能电池的 <strong>开路电压亏损</strong>。</li>
+<li><strong><a href="https://doi.org/10.48550/arxiv.1608.05113" target="_blank" rel="noopener">Voznyy et al., arXiv 2016 — Passivation-sensitive exciton finestructure produces excess Stokes shifts</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>: стоксів зсув пов’язаний зі <strong>ступенем пасивації поверхні</strong>; взаємодія з поверхнею спричиняє <strong>перевпорядкування та розщеплення</strong> темних / світлих переходів і збільшує стоксів зсув навіть за відсутності глибоких пасток; передбачено, що стоксів зсув у PbS можна усунути <strong>керуванням стехіометрією ядра</strong>.</li>
+<li><strong><a href="https://doi.org/10.1021/acs.nanolett.7b01843" target="_blank" rel="noopener">Voznyy et al., <em>Nano Lett.</em> 2017 — Origins of Stokes Shift in PbS Nanocrystals</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>: <strong>перенесення енергії</strong> між QD у полідисперсній системі (спричинене переважно <strong>агрегацією</strong>) достатнє, щоб пояснити надлишковий стоксів зсув; дуже сильне розведення, розчинники з високою в’язкістю або краще диспергування практично його усувають. Висновок: <strong>полідисперсність ансамблю — головне джерело стоксового зсуву в розчині</strong>; вона далі позначається і на стоксовому зсуві в плівках, і на <strong>дефіциті напруги холостого ходу</strong> сонячних елементів.</li>
 </ol>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 数学：能量转移遵循 Förster 机制（推导见 <a href="#math-fret">Виведення</a>），</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Математика: перенесення енергії відбувається за ферстерівським механізмом (виведення див. <a href="#math-fret">Математика</a>):</p>
 <p>$$k_{\text{FRET}} = \frac{1}{\tau_D}\left(\frac{R_0}{r}\right)^6,\qquad R_0^6 = \frac{9\ln 10\,\kappa^2\,\Phi_D\,J}{128\,\pi^5\,n^4\,N_A}$$</p>
-<p>团聚使 $r$ 从稀溶液的 ~100 nm 降到接触距离 ~5 nm，$k_{\text{FRET}}$ 增大约 $20^6\approx 6\times10^7$ 倍，激发能迅速流向团簇中最大（带隙最小）的 QD，发射红移。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 带隙分布与 Voc 损失：若带隙服从标准差为 $\sigma$ 的高斯分布，辐射极限下的开路电压降低约</p>
+<p>Агрегація зменшує $r$ від ~100 нм у розведеному розчині до контактної відстані ~5 нм, тож $k_{\text{FRET}}$ зростає приблизно в $20^6\approx 6\times10^7$ разів; енергія збудження швидко перетікає до найбільшої (з найменшою шириною забороненої зони) QD у кластері, і випромінювання зазнає червоного зсуву.</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Розподіл ширини забороненої зони та втрати напруги холостого ходу (Voc): якщо ширина забороненої зони має гауссів розподіл зі стандартним відхиленням $\sigma$, то в межі суто випромінювальної рекомбінації напруга холостого ходу знижується приблизно на</p>
 <p>$$\Delta V_{oc} \approx \frac{\sigma^2}{2 k_B T\, q}$$</p>
-<p>例如 $\sigma = 50$ meV 时 $\Delta V_{oc}\approx 48$ mV（300 K）。这给出了"改进单分散性 → 提高 Voc"的定量依据。</p>
-<p>相关评论：<strong><a href="https://doi.org/10.1016/j.chempr.2019.06.015" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Chem</em> 2019 — It's a Trap! Fused Quantum Dots Are Undesired Defects in Thin-Film Solar Cells</a></strong>：配体交换时 QD 之间的"熔合"会形成局部小带隙区域，充当能量/电荷陷阱。<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 详细论点见原文。</p>
-<h3 id="qd-s12">3.6 魔数团簇与核-壳结构</h3>
+<p>Наприклад, за $\sigma = 50$ меВ маємо $\Delta V_{oc}\approx 48$ мВ (300 К). Це дає кількісне обґрунтування тези «покращення монодисперсності → підвищення Voc».</p>
+<p>Пов’язаний коментар: <strong><a href="https://doi.org/10.1016/j.chempr.2019.06.015" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Chem</em> 2019 — It's a Trap! Fused Quantum Dots Are Undesired Defects in Thin-Film Solar Cells</a></strong>: «злиття» QD під час обміну лігандами утворює локальні ділянки з малою шириною забороненої зони, які діють як пастки для енергії / заряду. <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Докладну аргументацію див. в оригінальній статті.</p>
+<h3 id="qd-s12">3.6 Кластери магічного розміру та структури ядро–оболонка</h3>
 <ul>
-<li><strong><a href="https://doi.org/10.1021/acs.jpcc.5b10908" target="_blank" rel="noopener">Voznyy et al., <em>J. Phys. Chem. C</em> 2016 — Magic-Size CdSe Clusters with Complementary Passivation</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>：对约 1.5 nm 的四面体 CdSe 魔数团簇（羧基 + 胺配体）做 DFT：配体堆积极为致密，<strong>每个悬挂键都被覆盖</strong>；Z 型金属羧酸盐的结合强烈依赖过量胺；计算得到的 Cd₃₅Se₂₀ 吸收谱与实验吻合，并分辨出第一激子峰的 <strong>0.2 eV 自旋–轨道劈裂</strong>。</li>
-<li>亚纳米 Cd₁₄Se₁₃ 团簇结构 <a href="https://doi.org/10.1016/j.chempr.2022.06.025" target="_blank" rel="noopener">Bootharaju et al., <em>Chem</em> 2022</a>。</li>
-<li>抑制俄歇复合：原子尺度设计 CdSe/CdS 核壳 <a href="https://doi.org/10.1021/acs.nanolett.6b03059" target="_blank" rel="noopener">Jain et al., <em>Nano Lett.</em> 2016</a>；小带阶钙钛矿壳延长俄歇寿命 <a href="https://doi.org/10.1021/acsnano.7b06363" target="_blank" rel="noopener">Quintero-Bermudez et al., <em>ACS Nano</em> 2017</a>；梯度合金化 InAs/CdSe/CdS <a href="https://doi.org/10.1021/acs.chemmater.0c01788" target="_blank" rel="noopener">Sagar et al., <em>Chem. Mater.</em> 2020</a>。</li>
+<li><strong><a href="https://doi.org/10.1021/acs.jpcc.5b10908" target="_blank" rel="noopener">Voznyy et al., <em>J. Phys. Chem. C</em> 2016 — Magic-Size CdSe Clusters with Complementary Passivation</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>: розрахунки методом теорії функціонала густини (DFT) для тетраедричних кластерів CdSe магічного розміру (близько 1.5 нм; карбоксильні + амінні ліганди): ліганди упаковані надзвичайно щільно, <strong>кожен обірваний зв’язок покрито</strong>; зв’язування карбоксилатів металів Z-типу сильно залежить від надлишку аміну; розрахований спектр поглинання Cd₃₅Se₂₀ узгоджується з експериментом, і в ньому розрізнено <strong>спін-орбітальне розщеплення 0.2 еВ</strong> першого екситонного піка.</li>
+<li>Структура субнанометрового кластера Cd₁₄Se₁₃ <a href="https://doi.org/10.1016/j.chempr.2022.06.025" target="_blank" rel="noopener">Bootharaju et al., <em>Chem</em> 2022</a>.</li>
+<li>Пригнічення оже-рекомбінації: проєктування структур ядро–оболонка CdSe/CdS на атомному рівні <a href="https://doi.org/10.1021/acs.nanolett.6b03059" target="_blank" rel="noopener">Jain et al., <em>Nano Lett.</em> 2016</a>; перовскітна оболонка з малим розривом зон подовжує час життя щодо оже-рекомбінації <a href="https://doi.org/10.1021/acsnano.7b06363" target="_blank" rel="noopener">Quintero-Bermudez et al., <em>ACS Nano</em> 2017</a>; InAs/CdSe/CdS із градієнтним складом <a href="https://doi.org/10.1021/acs.chemmater.0c01788" target="_blank" rel="noopener">Sagar et al., <em>Chem. Mater.</em> 2020</a>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 俄歇复合：体相速率 $R_{\text{Auger}} = C\,n^3$；在 QD 中双激子俄歇寿命近似与体积成正比 $\tau_{XX}\propto V$（"通用体积标度"）。软化限域势（梯度合金、小带阶壳）可降低动量守恒的弛豫，从而减慢俄歇过程。</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Оже-рекомбінація: в об’ємному матеріалі швидкість $R_{\text{Auger}} = C\,n^3$; у QD час життя біекситона щодо оже-рекомбінації приблизно пропорційний об’єму, $\tau_{XX}\propto V$ («універсальне масштабування з об’ємом»). Пом’якшення обмежувального потенціалу (тверді розчини з градієнтним складом, оболонки з малим розривом зон) може зменшити спричинене різкими межами послаблення вимоги збереження імпульсу (правила відбору за k) і тим самим сповільнити оже-процес.</p>
 <hr>
-<h2 id="qd-s13">4. 技术原理：从 QD 到器件 · Device principles</h2>
-<h3 id="qd-s14">4.1 CQD 固体中的电荷输运 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>QD 之间靠隧穿跳跃输运。两种常用速率模型：</p>
+<h2 id="qd-s13">4. Принципи роботи пристроїв: від QD до пристрою</h2>
+<h3 id="qd-s14">4.1 Транспорт заряду у твердотільних плівках CQD <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>Між QD заряд переноситься тунельними стрибками. Дві поширені моделі швидкості переходів:</p>
 <ul>
-<li><strong>Miller–Abrahams</strong>：$\nu_{ij} = \nu_0\, e^{-2\beta d_{ij}}\,\exp\!\left(-\frac{\max(\Delta E_{ij},0)}{k_BT}\right)$，$d$ 为 QD 间距（由配体长度决定），$\beta$ 为隧穿衰减常数；</li>
-<li><strong>Marcus</strong>：$k = \frac{2\pi}{\hbar}|H_{ab}|^2\frac{1}{\sqrt{4\pi\lambda k_BT}}\exp\!\left[-\frac{(\Delta G+\lambda)^2}{4\lambda k_BT}\right]$。</li>
+<li><strong>Модель Міллера — Абрахамса</strong>: $\nu_{ij} = \nu_0\, e^{-2\beta d_{ij}}\,\exp\!\left(-\frac{\max(\Delta E_{ij},0)}{k_BT}\right)$, де $d$ — відстань між QD (визначається довжиною лігандів), $\beta$ — стала тунельного згасання;</li>
+<li><strong>Модель Маркуса</strong>: $k = \frac{2\pi}{\hbar}|H_{ab}|^2\frac{1}{\sqrt{4\pi\lambda k_BT}}\exp\!\left[-\frac{(\Delta G+\lambda)^2}{4\lambda k_BT}\right]$.</li>
 </ul>
-<p>迁移率 $\mu = qD/(k_BT)$（Einstein 关系），三维立方格子 $D = a^2 k/6$；扩散长度 $L_D = \sqrt{D\tau}$。</p>
-<p>由此得出器件设计的三根"杠杆"——<strong>都出现在 Voznyy 参与的论文里</strong>：</p>
+<p>Рухливість $\mu = qD/(k_BT)$ (співвідношення Ейнштейна); для тривимірної кубічної ґратки $D = a^2 k/6$; дифузійна довжина $L_D = \sqrt{D\tau}$.</p>
+<p>Звідси випливають три «важелі» проєктування пристроїв — <strong>усі вони фігурують у статтях за участю Voznyy</strong>:</p>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>杠杆</th>
-<th>物理量</th>
-<th>代表论文</th>
+<th>Важіль</th>
+<th>Величина</th>
+<th>Характерні статті</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="杠杆"><span class="lab">杠杆</span>缩短配体（减小 $d$）</td>
-<td data-l="物理量"><span class="lab">物理量</span>$e^{-2\beta d}$</td>
-<td data-l="代表论文"><span class="lab">代表论文</span>有机-无机杂化墨水 <a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu, <em>Nat. Mater.</em> 2016</a>；酸辅助配体交换 <a href="https://doi.org/10.1021/acs.nanolett.8b01470" target="_blank" rel="noopener">Jo, <em>Nano Lett.</em> 2018</a></td>
+<td data-l="Важіль"><span class="lab">Важіль</span>Укорочення лігандів (зменшення $d$)</td>
+<td data-l="Величина"><span class="lab">Величина</span>$e^{-2\beta d}$</td>
+<td data-l="Характерні статті"><span class="lab">Характерні статті</span>гібридні органо-неорганічні чорнила <a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu, <em>Nat. Mater.</em> 2016</a>; обмін лігандами за участю кислоти <a href="https://doi.org/10.1021/acs.nanolett.8b01470" target="_blank" rel="noopener">Jo, <em>Nano Lett.</em> 2018</a></td>
 </tr>
 <tr>
-<td data-l="杠杆"><span class="lab">杠杆</span>减小能量无序（减小 $\Delta E$）</td>
-<td data-l="物理量"><span class="lab">物理量</span>单分散、无团聚</td>
-<td data-l="代表论文"><span class="lab">代表论文</span>2D 基质工程 <a href="https://doi.org/10.1038/s41565-018-0117-z" target="_blank" rel="noopener">Xu, <em>Nat. Nanotechnol.</em> 2018</a>；钙钛矿单层桥 <a href="https://doi.org/10.1016/j.joule.2020.05.011" target="_blank" rel="noopener">Sun, <em>Joule</em> 2020</a></td>
+<td data-l="Важіль"><span class="lab">Важіль</span>Зменшення енергетичного безладу (зменшення $\Delta E$)</td>
+<td data-l="Величина"><span class="lab">Величина</span>монодисперсність, відсутність агрегації</td>
+<td data-l="Характерні статті"><span class="lab">Характерні статті</span>інженерія 2D-матриці <a href="https://doi.org/10.1038/s41565-018-0117-z" target="_blank" rel="noopener">Xu, <em>Nat. Nanotechnol.</em> 2018</a>; перовскітні моношарові містки <a href="https://doi.org/10.1016/j.joule.2020.05.011" target="_blank" rel="noopener">Sun, <em>Joule</em> 2020</a></td>
 </tr>
 <tr>
-<td data-l="杠杆"><span class="lab">杠杆</span>减少陷阱（增大 $\tau$）</td>
-<td data-l="物理量"><span class="lab">物理量</span>钝化</td>
-<td data-l="代表论文"><span class="lab">代表论文</span>互相钝化获纪录扩散长度 <a href="https://doi.org/10.1002/adma.201405782" target="_blank" rel="noopener">Carey, <em>Adv. Mater.</em> 2015</a>；配体辅助重构降低陷阱 <a href="https://doi.org/10.1021/acs.nanolett.0c00638" target="_blank" rel="noopener">Sun, <em>Nano Lett.</em> 2020</a></td>
+<td data-l="Важіль"><span class="lab">Важіль</span>Зменшення кількості пасток (збільшення $\tau$)</td>
+<td data-l="Величина"><span class="lab">Величина</span>пасивація</td>
+<td data-l="Характерні статті"><span class="lab">Характерні статті</span>взаємна пасивація дала рекордну дифузійну довжину <a href="https://doi.org/10.1002/adma.201405782" target="_blank" rel="noopener">Carey, <em>Adv. Mater.</em> 2015</a>; реконструкція за участю лігандів зменшує кількість пасток <a href="https://doi.org/10.1021/acs.nanolett.0c00638" target="_blank" rel="noopener">Sun, <em>Nano Lett.</em> 2020</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>"迁移率不变区"概念见 <a href="https://doi.org/10.1038/ncomms4803" target="_blank" rel="noopener">Zhitomirsky et al., <em>Nat. Commun.</em> 2014</a>；扩散长度测量方法见 <a href="https://doi.org/10.1021/nn402197a" target="_blank" rel="noopener">Zhitomirsky et al., <em>ACS Nano</em> 2013</a>。系统综述：<strong><a href="https://doi.org/10.1038/natrevmats.2017.26" target="_blank" rel="noopener">Voznyy et al., <em>Nat. Rev. Mater.</em> 2017 — Engineering charge transport by heterostructuring solution-processed semiconductors</a></strong>（一作）。</p>
-<h3 id="qd-s15">4.2 太阳能电池 Photovoltaics <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<p>Поняття «режиму незмінної рухливості» див. у <a href="https://doi.org/10.1038/ncomms4803" target="_blank" rel="noopener">Zhitomirsky et al., <em>Nat. Commun.</em> 2014</a>; метод вимірювання дифузійної довжини — у <a href="https://doi.org/10.1021/nn402197a" target="_blank" rel="noopener">Zhitomirsky et al., <em>ACS Nano</em> 2013</a>. Систематичний огляд: <strong><a href="https://doi.org/10.1038/natrevmats.2017.26" target="_blank" rel="noopener">Voznyy et al., <em>Nat. Rev. Mater.</em> 2017 — Engineering charge transport by heterostructuring solution-processed semiconductors</a></strong> (перший автор).</p>
+<h3 id="qd-s15">4.2 Сонячні елементи <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <p>$$J(V) = J_0\left(e^{qV/n k_BT}-1\right) - J_{\text{ph}},\qquad V_{oc} = \frac{n k_BT}{q}\ln\!\left(\frac{J_{sc}}{J_0}+1\right),\qquad \text{PCE} = \frac{J_{sc}V_{oc}\,FF}{P_{\text{in}}}$$</p>
-<p>Shockley–Queisser 极限（推导见 <a href="#math-sq">Виведення</a>）。CQD 电池的主要损失：$V_{oc}$ 亏损（陷阱 + 带隙分布，见 §3.5）和 $J_{sc}$ 受限于扩散长度与吸收深度的矛盾。</p>
-<p>器件架构演进（均为 Voznyy 合著）：耗尽异质结 → 梯度掺杂 <a href="https://doi.org/10.1002/adma.201204502" target="_blank" rel="noopener">Ning 2013</a> → n 型墨水 <a href="https://doi.org/10.1021/nn503569p" target="_blank" rel="noopener">Ning, <em>ACS Nano</em> 2014</a> → 双面结 <a href="https://doi.org/10.1002/adma.201506213" target="_blank" rel="noopener">Liu, <em>Adv. Mater.</em> 2016</a> → 体同质结 <a href="https://doi.org/10.1038/s41467-019-13437-2" target="_blank" rel="noopener">Choi, <em>Nat. Commun.</em> 2020</a> → 正交墨水多层器件 <a href="https://doi.org/10.1038/s41467-020-18655-7" target="_blank" rel="noopener">Lee, <em>Nat. Commun.</em> 2020</a>；红外/串联：混合 QD 电池 <a href="https://doi.org/10.1038/s41467-017-01362-1" target="_blank" rel="noopener">Yang, <em>Nat. Commun.</em> 2017</a>、多带隙 QD 集合 <a href="https://doi.org/10.1038/s41467-018-06342-7" target="_blank" rel="noopener">Sun, <em>Nat. Commun.</em> 2018</a>、钙钛矿/CQD 串联 <a href="https://doi.org/10.1039/c9ta11462a" target="_blank" rel="noopener">Manekkathodi, <em>J. Mater. Chem. A</em> 2019</a>、热光伏 <a href="https://doi.org/10.1021/acsenergylett.6b00314" target="_blank" rel="noopener">Kiani, <em>ACS Energy Lett.</em> 2016</a>。</p>
-<h3 id="qd-s16">4.3 发光：LED 与激光 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>LED 外量子效率分解：</p>
+<p>Межа Шоклі — Квайссера (виведення див. <a href="#math-sq">Математика</a>). Основні втрати в елементах на CQD: дефіцит $V_{oc}$ (пастки + розподіл ширини забороненої зони, див. §3.5) і обмеження $J_{sc}$ через суперечність між дифузійною довжиною та глибиною поглинання.</p>
+<p>Еволюція архітектури пристроїв (усі роботи — у співавторстві з Voznyy): збіднений гетероперехід → градієнтне легування <a href="https://doi.org/10.1002/adma.201204502" target="_blank" rel="noopener">Ning 2013</a> → чорнила n-типу <a href="https://doi.org/10.1021/nn503569p" target="_blank" rel="noopener">Ning, <em>ACS Nano</em> 2014</a> → двосторонній перехід <a href="https://doi.org/10.1002/adma.201506213" target="_blank" rel="noopener">Liu, <em>Adv. Mater.</em> 2016</a> → об’ємний гомоперехід <a href="https://doi.org/10.1038/s41467-019-13437-2" target="_blank" rel="noopener">Choi, <em>Nat. Commun.</em> 2020</a> → багатошарові пристрої з ортогональних чорнил <a href="https://doi.org/10.1038/s41467-020-18655-7" target="_blank" rel="noopener">Lee, <em>Nat. Commun.</em> 2020</a>; інфрачервоні / тандемні елементи: елементи на змішаних QD <a href="https://doi.org/10.1038/s41467-017-01362-1" target="_blank" rel="noopener">Yang, <em>Nat. Commun.</em> 2017</a>, ансамблі QD із кількома значеннями ширини забороненої зони <a href="https://doi.org/10.1038/s41467-018-06342-7" target="_blank" rel="noopener">Sun, <em>Nat. Commun.</em> 2018</a>, тандем перовскіт/CQD <a href="https://doi.org/10.1039/c9ta11462a" target="_blank" rel="noopener">Manekkathodi, <em>J. Mater. Chem. A</em> 2019</a>, термофотовольтаїка <a href="https://doi.org/10.1021/acsenergylett.6b00314" target="_blank" rel="noopener">Kiani, <em>ACS Energy Lett.</em> 2016</a>.</p>
+<h3 id="qd-s16">4.3 Випромінювання світла: LED і лазери <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>Розклад зовнішньої квантової ефективності (EQE) LED на множники:</p>
 <p>$$\text{EQE} = \gamma_{\text{balance}} \times \eta_{\text{rad}} \times \chi_{\text{spin}} \times \eta_{\text{out}}$$</p>
-<p>激光：受激发射需要粒子数反转。对于 $g$ 重简并的带边态，阈值要求平均每个 QD 激子数 $\langle N\rangle &gt; g/2$；PbS 带边 8 重简并（含自旋、4 个 L 谷）→ $\langle N\rangle &gt; 4$，而俄歇复合会在 ~100 ps 内消耗多激子，这正是 CQD 激光难的原因。相关：微秒持续激光 <a href="https://doi.org/10.1038/ncomms9694" target="_blank" rel="noopener">Adachi, <em>Nat. Commun.</em> 2015</a>；<strong>晶面选择外延实现 CQD 固体连续波激光</strong> <a href="https://doi.org/10.1038/nature21424" target="_blank" rel="noopener">Fan et al., <em>Nature</em> 2017</a>；氯化实现高亮 CQD LED <a href="https://doi.org/10.1038/s41566-018-0105-8" target="_blank" rel="noopener">Li, <em>Nat. Photon.</em> 2018</a>；高效近红外 QD LED <a href="https://doi.org/10.1038/nphoton.2016.11" target="_blank" rel="noopener">Gong, <em>Nat. Photon.</em> 2016</a>；<strong>偶极-偶极作用辅助 QD 自组装获高效 LED</strong> <a href="https://doi.org/10.1038/s41566-023-01344-4" target="_blank" rel="noopener">Xu et al., <em>Nat. Photon.</em> 2024</a>。</p>
-<h3 id="qd-s17">4.4 红外光电探测器（III–V 与无重金属 QD）<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<p>Лазери: для вимушеного випромінювання потрібна інверсія заселеності. Для $g$-кратно вироджених станів краю зони порогова умова вимагає, щоб середня кількість екситонів на одну QD становила $\langle N\rangle &gt; g/2$; край зони PbS 8-кратно вироджений (з урахуванням спіну та 4 L-долин) → $\langle N\rangle &gt; 4$, а оже-рекомбінація витрачає мультиекситони за ~100 пс — саме тому лазери на CQD створити важко. Пов’язані роботи: лазерна генерація мікросекундної тривалості <a href="https://doi.org/10.1038/ncomms9694" target="_blank" rel="noopener">Adachi, <em>Nat. Commun.</em> 2015</a>; <strong>неперервна лазерна генерація у твердотільних плівках CQD завдяки вибірковій за гранями епітаксії</strong> <a href="https://doi.org/10.1038/nature21424" target="_blank" rel="noopener">Fan et al., <em>Nature</em> 2017</a>; LED на CQD з високою яскравістю завдяки хлоруванню <a href="https://doi.org/10.1038/s41566-018-0105-8" target="_blank" rel="noopener">Li, <em>Nat. Photon.</em> 2018</a>; ефективні LED на QD ближнього інфрачервоного діапазону <a href="https://doi.org/10.1038/nphoton.2016.11" target="_blank" rel="noopener">Gong, <em>Nat. Photon.</em> 2016</a>; <strong>ефективні LED завдяки самоорганізації QD за участю диполь-дипольної взаємодії</strong> <a href="https://doi.org/10.1038/s41566-023-01344-4" target="_blank" rel="noopener">Xu et al., <em>Nat. Photon.</em> 2024</a>.</p>
+<h3 id="qd-s17">4.4 Інфрачервоні фотодетектори (QD III–V і QD без важких металів) <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <p>$$\mathcal{R} = \text{EQE}\frac{q\lambda}{hc},\qquad D^* = \frac{\mathcal{R}\sqrt{A\,\Delta f}}{i_n},\qquad \text{NEP} = \frac{i_n}{\mathcal{R}}$$</p>
-<p>出于 RoHS（限制 Pb、Cd、Hg）要求，近年工作转向 <strong>InAs/InSb/Ag₂Te</strong>：</p>
+<p>Через вимоги RoHS (обмеження Pb, Cd, Hg) останніми роками дослідження переорієнтувалися на <strong>InAs/InSb/Ag₂Te</strong>:</p>
 <ul>
-<li>快速近红外探测 III–V CQD <a href="https://doi.org/10.1002/adma.202203039" target="_blank" rel="noopener">Sun et al., <em>Adv. Mater.</em> 2022</a></li>
-<li>卤化物驱动的 InSb 合成控制 <a href="https://doi.org/10.1002/adma.202306147" target="_blank" rel="noopener">Muhammad et al., <em>Adv. Mater.</em> 2023</a></li>
-<li>二元羧酸去除 InSb 表面氧化物 <a href="https://doi.org/10.1002/anie.202316733" target="_blank" rel="noopener">Zhang et al., <em>Angew.</em> 2024</a></li>
-<li>控制金属卤化物反应活性实现 InSb 均匀生长 <a href="https://doi.org/10.1002/adma.202420273" target="_blank" rel="noopener">Imran et al., <em>Adv. Mater.</em> 2025</a></li>
-<li>卤化锌实现高单分散 Ag₂Te QD <a href="https://doi.org/10.1016/j.nanoen.2025.111026" target="_blank" rel="noopener">Yuan et al., <em>Nano Energy</em> 2025</a></li>
-<li>极性晶面正交钝化 InSb QD SWIR 探测器 <a href="https://doi.org/10.1002/adma.75563" target="_blank" rel="noopener">Hu et al., <em>Adv. Mater.</em> 2026</a></li>
-<li>Voznyy 个人会议报告：改善 In 基 III–V QD 单分散性与去氧化 <a href="https://doi.org/10.29363/nanoge.matsusspring.2025.523" target="_blank" rel="noopener">MATSUS 2025</a></li>
+<li>CQD III–V для швидкого детектування в ближньому інфрачервоному діапазоні <a href="https://doi.org/10.1002/adma.202203039" target="_blank" rel="noopener">Sun et al., <em>Adv. Mater.</em> 2022</a></li>
+<li>Керування синтезом InSb за допомогою галогенідів <a href="https://doi.org/10.1002/adma.202306147" target="_blank" rel="noopener">Muhammad et al., <em>Adv. Mater.</em> 2023</a></li>
+<li>Видалення поверхневого оксиду з InSb дикарбоновими кислотами <a href="https://doi.org/10.1002/anie.202316733" target="_blank" rel="noopener">Zhang et al., <em>Angew.</em> 2024</a></li>
+<li>Однорідний ріст InSb завдяки керуванню реакційною здатністю галогенідів металів <a href="https://doi.org/10.1002/adma.202420273" target="_blank" rel="noopener">Imran et al., <em>Adv. Mater.</em> 2025</a></li>
+<li>Високомонодисперсні QD Ag₂Te завдяки галогенідам цинку <a href="https://doi.org/10.1016/j.nanoen.2025.111026" target="_blank" rel="noopener">Yuan et al., <em>Nano Energy</em> 2025</a></li>
+<li>Детектори SWIR на QD InSb з ортогональною пасивацією полярних граней <a href="https://doi.org/10.1002/adma.75563" target="_blank" rel="noopener">Hu et al., <em>Adv. Mater.</em> 2026</a></li>
+<li>Власна доповідь Voznyy на конференції: покращення монодисперсності та видалення оксиду в QD III–V на основі In <a href="https://doi.org/10.29363/nanoge.matsusspring.2025.523" target="_blank" rel="noopener">MATSUS 2025</a></li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> III–V QD 的难点：共价性强（In–Sb/As 键），前驱体反应活性高、成核与生长难以分离；表面易氧化形成 In₂O₃ 等氧化层（陷阱）；极性晶面 (111)In 与 (111)Sb 需要不同的钝化策略（"正交钝化"）。</p>
-<h3 id="qd-s18">4.5 机器学习指导合成 · ML-guided synthesis</h3>
-<p><strong><a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy et al., <em>ACS Nano</em> 2019 — Machine Learning Accelerates Discovery of Optimal Colloidal Quantum Dot Synthesis</a></strong>（一作，引用约 200）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Труднощі з QD III–V: сильна ковалентність (зв’язки In–Sb/As); висока реакційна здатність прекурсорів, через яку важко розділити зародкоутворення та ріст; поверхня легко окиснюється з утворенням оксидних шарів In₂O₃ тощо (пастки); полярні грані (111)In і (111)Sb потребують різних стратегій пасивації («ортогональна пасивація»).</p>
+<h3 id="qd-s18">4.5 Синтез, керований машинним навчанням (ML)</h3>
+<p><strong><a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy et al., <em>ACS Nano</em> 2019 — Machine Learning Accelerates Discovery of Optimal Colloidal Quantum Dot Synthesis</a></strong> (перший автор, близько 200 цитувань) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>用"机器学习在环（ML-in-the-loop）"从已有实验数据学习、提出下一批实验参数，最终指向能得到纪录单分散 PbS QD 的合成区域；</li>
-<li>关键化学发现：加入<strong>减缓生长的前驱体油胺（oleylamine）</strong>，让<strong>成核压过生长</strong>；</li>
-<li>结果：纪录大带隙 PbS（激子峰 <strong>611 nm</strong>，HWHM <strong>145 meV</strong>）；950 nm 处 HWHM <strong>55 meV</strong>、1500 nm 处 <strong>24 meV</strong>，优于此前最好的 75 和 26 meV。</li>
+<li>Підхід «машинне навчання в циклі» (ML-in-the-loop): модель навчається на наявних експериментальних даних і пропонує параметри наступної серії експериментів, що зрештою вказало на область умов синтезу, яка дає QD PbS з рекордною монодисперсністю;</li>
+<li>Ключове хімічне відкриття: додавання <strong>олеїламіну (oleylamine) — прекурсора, що сповільнює ріст</strong>, завдяки якому <strong>зародкоутворення переважає над ростом</strong>;</li>
+<li>Результати: PbS із рекордно великою шириною забороненої зони (екситонний пік <strong>611 нм</strong>, півширина на піввисоті (HWHM) <strong>145 меВ</strong>); HWHM <strong>55 меВ</strong> на 950 нм і <strong>24 меВ</strong> на 1500 нм — краще за попередні найкращі значення 75 і 26 меВ.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 经典成核理论（LaMer 机制）：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Класична теорія зародкоутворення (механізм LaMer):</p>
 <p>$$\Delta G(r) = -\frac{4}{3}\pi r^3\,\frac{k_BT\ln S}{V_m} + 4\pi r^2\gamma,\quad r^* = \frac{2\gamma V_m}{k_BT\ln S},\quad \Delta G^* = \frac{16\pi\gamma^3V_m^2}{3(k_BT\ln S)^2}$$</p>
-<p>成核速率 $J\propto\exp(-\Delta G^*/k_BT)$ 对过饱和度 $S$ 极度敏感。若生长被抑制（单体消耗变慢），可以维持更短、更集中的"成核爆发"，随后进入<strong>尺寸聚焦</strong>区（扩散控制生长时小颗粒长得快于大颗粒），从而窄化分布。油胺的作用与此一致（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 对机理的这种解读是基于摘要的推断）。</p>
-<p>早期自动化合成先例：分离成核与生长阶段的自动化 PbS 合成 <a href="https://doi.org/10.1021/nn404397d" target="_blank" rel="noopener">Pan et al., <em>ACS Nano</em> 2013</a>。</p>
+<p>Швидкість зародкоутворення $J\propto\exp(-\Delta G^*/k_BT)$ надзвичайно чутлива до пересичення $S$. Якщо ріст пригнічено (мономер витрачається повільніше), можна отримати коротший і зосередженіший «спалах зародкоутворення», після якого система переходить у режим <strong>фокусування розподілу за розмірами</strong> (за росту, контрольованого дифузією, малі частинки ростуть швидше за великі), що звужує розподіл. Дія олеїламіну узгоджується з цим (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> таке тлумачення механізму — припущення на основі анотації).</p>
+<p>Ранній прецедент автоматизованого синтезу: автоматизований синтез PbS із розділенням стадій зародкоутворення та росту <a href="https://doi.org/10.1021/nn404397d" target="_blank" rel="noopener">Pan et al., <em>ACS Nano</em> 2013</a>.</p>
 <hr>
-<h2 id="qd-s19">5. 小结与开放问题 · Takeaways &amp; open questions</h2>
+<h2 id="qd-s19">5. Підсумки та відкриті питання</h2>
 <ol>
-<li><strong>表面 = 器件</strong>：Voznyy 的系列理论把"陷阱"从静态悬挂键图像推进到<strong>电荷平衡 + 动态重构</strong>图像，可操作的设计规则是"控制化学计量比、选对阳离子、避免团聚/熔合"。</li>
-<li><strong>单分散是第一性指标</strong>：Stokes 位移 → 能量无序 → Voc 亏损，这条链条把合成与器件性能定量联系起来，也直接催生了 ML 合成优化。</li>
-<li>开放问题：III–V/无毒 QD 的表面氧化与极性晶面钝化；如何把 DFT 级别的表面模型扩展到真实尺寸（数千原子）——这也是 Voznyy 后来转向 <strong>ML 势函数</strong>（见 <a href="#ml">Машинне навчання</a>）的动机之一（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 推断）。</li>
+<li><strong>Поверхня = пристрій</strong>: серія теоретичних робіт Voznyy перевела уявлення про «пастки» від статичної картини обірваних зв’язків до картини <strong>балансу зарядів + динамічної реконструкції</strong>; практичні правила проєктування такі: «контролювати стехіометрію, правильно добирати катіони, уникати агрегації / злиття».</li>
+<li><strong>Монодисперсність — першорядний показник</strong>: стоксів зсув → енергетичний безлад → дефіцит Voc; цей ланцюжок кількісно пов’язує синтез із характеристиками пристроїв і безпосередньо дав поштовх оптимізації синтезу за допомогою ML.</li>
+<li>Відкриті питання: поверхневе окиснення та пасивація полярних граней QD III–V / нетоксичних QD; як поширити моделі поверхні рівня DFT на реальні розміри (тисячі атомів) — це також одна з причин, чому Voznyy згодом звернувся до <strong>потенціалів на основі ML</strong> (див. <a href="#ml">Машинне навчання</a>) (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> припущення).</li>
 </ol>

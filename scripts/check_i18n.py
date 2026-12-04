@@ -31,7 +31,7 @@ INLINE = re.compile(r"(?<![\\$])\$(?!\$)([^$\n]+?)(?<!\\)\$")
 CJK = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]")
 CYR = re.compile(r"[\u0400-\u04ff]")
 RUSSIAN_ONLY = re.compile(r"[ыЫэЭъЪёЁ]")
-NUM = re.compile(r"(?<![A-Za-z0-9.])\d+(?:[.,]\d+)*(?![A-Za-z0-9])")  # CJK/Cyrillic neighbours are fine
+NUM = re.compile(r"(?<![A-Za-z0-9.])\d+(?:[.,]\d+)*(?=(?:st|nd|rd|th)\b|(?![A-Za-z0-9]))")  # CJK/Cyrillic neighbours and English ordinals are fine
 
 
 def translated_path(src: str, lang: str) -> str:
@@ -177,6 +177,8 @@ def check(src_path: Path, tr_path: Path, lang: str):
     sdoi, tdoi = Counter(doi_link_texts(src)), Counter(doi_link_texts(tr))
     if sdoi != tdoi:
         for (text, url) in (sdoi - tdoi):
+            if CJK.search(text):
+                continue  # a Chinese description, not a paper title: it is translated
             errors.append(f"DOI link text must stay as in source (paper titles are not translated): [{text}]({url})")
 
     # 6. tables
@@ -191,6 +193,12 @@ def check(src_path: Path, tr_path: Path, lang: str):
 
     # 8. numbers (outside math and URLs): every number in the source must survive
     sn, tn = numbers(s_rest), numbers(t_rest)
+    for n in set(re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*万", s_rest)):  # Chinese 万 = 10⁴
+        v = float(n) * 1e4
+        alts = {f"{v / 1e6:g}", f"{int(v):,}", str(int(v))}
+        if alts & tn:
+            sn.discard(n)
+            tn -= alts
     lost = sorted(sn - tn, key=lambda x: (len(x), x))
     if lost:
         errors.append(f"Numbers in source but not in translation: {lost}")

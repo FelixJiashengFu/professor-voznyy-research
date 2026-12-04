@@ -1,262 +1,262 @@
 <blockquote>
-<p>标记 Legend：<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> 已对照摘要核实 · <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 教科书背景 · <span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 推断/待核实。</p>
+<p>Позначки: <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> перевірено за анотацією · <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> довідка з підручника · <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> припущення / не перевірено.</p>
 </blockquote>
-<p>2016 年起，Sargent 组把材料设计能力扩展到电催化，Voznyy 负责 DFT 和后来的机器学习筛选。独立建组后，他把方向收窄到<strong>氮/碳电还原、酸性析氧、可靠的产物检测</strong>和<strong>电化学 CO₂ 捕集</strong>（CV 研究概述："nitrogen and carbon electroreduction; CO₂ capture"）。</p>
+<p>Починаючи з 2016 року, група Sargent поширила свої компетенції з дизайну матеріалів на електрокаталіз; Voznyy відповідав за розрахунки методом теорії функціонала густини (DFT), а згодом і за скринінг методами машинного навчання. Після заснування власної групи він звузив тематику до <strong>електровідновлення азоту й вуглецю, виділення кисню в кислому середовищі, надійного визначення продуктів</strong> та <strong>електрохімічного уловлювання CO₂</strong>. Серед напрямів досліджень у CV (резюме) зазначено: «nitrogen and carbon electroreduction; CO₂ capture».</p>
 <hr>
-<h2 id="catalysis-s1">1. 共同的理论框架 · Shared theory</h2>
-<h3 id="catalysis-s2">1.1 计算氢电极 Computational Hydrogen Electrode (CHE) <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>Nørskov 等人的 CHE 模型把每一步"质子-电子对"转移的自由能写成</p>
+<h2 id="catalysis-s1">1. Спільна теоретична основа</h2>
+<h3 id="catalysis-s2">1.1 Обчислювальний водневий електрод (CHE) <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>У моделі CHE, запропонованій Nørskov et al., вільну енергію перенесення «пари протон–електрон» на кожній стадії записують як</p>
 <p>$$\Delta G_i(U) = \Delta E_i + \Delta \text{ZPE}_i - T\Delta S_i - eU + k_BT\ln 10\cdot \text{pH}$$</p>
 <ul>
-<li>$\Delta E$ 来自 DFT 吸附能；ZPE 与熵来自振动频率/气相表；</li>
-<li>关键技巧：在 RHE 标度 0 V 时 $\mathrm{H^+ + e^- \rightleftharpoons \tfrac12 H_2}$ 处于平衡，所以 $\mu(\mathrm{H^+}+e^-) = \tfrac12\mu(\mathrm{H_2}) - eU$，无需显式计算溶剂化质子。</li>
+<li>$\Delta E$ береться з енергій адсорбції, розрахованих методом DFT; енергія нульових коливань (ZPE) та ентропія — з частот коливань / газофазних таблиць;</li>
+<li>ключовий прийом: за потенціалу 0 В на шкалі оборотного водневого електрода (RHE) реакція $\mathrm{H^+ + e^- \rightleftharpoons \tfrac12 H_2}$ перебуває в рівновазі, тому $\mu(\mathrm{H^+}+e^-) = \tfrac12\mu(\mathrm{H_2}) - eU$, і явно розраховувати сольватований протон не потрібно.</li>
 </ul>
-<p><strong>极限电位</strong> $U_L = \max_i(\Delta G_i)/e$，<strong>理论过电位</strong> $\eta = U_L - U^0$。推导见 <a href="#math-che">Виведення</a>。</p>
-<h3 id="catalysis-s3">1.2 标度关系与火山图 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>同一表面上的含氧中间体吸附能高度相关，例如</p>
+<p><strong>Граничний потенціал</strong> $U_L = \max_i(\Delta G_i)/e$, <strong>теоретична перенапруга</strong> $\eta = U_L - U^0$. Виведення див. <a href="#math-che">Математика</a>.</p>
+<h3 id="catalysis-s3">1.2 Співвідношення масштабування та вулканоподібна залежність <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>Енергії адсорбції оксигеновмісних інтермедіатів на одній і тій самій поверхні сильно корелюють між собою, наприклад</p>
 <p>$$\Delta G_{\mathrm{OOH^*}} \approx \Delta G_{\mathrm{OH^*}} + 3.2\ \text{eV}$$</p>
-<p>OER 理想情况每步应为 1.23 eV，即 $\Delta G_{\mathrm{OOH^*}} - \Delta G_{\mathrm{OH^*}} = 2.46$ eV；标度关系把它"锁"在 3.2 eV，导致</p>
+<p>В ідеальному випадку на кожну стадію реакції виділення кисню (OER) має припадати 1.23 еВ, тобто $\Delta G_{\mathrm{OOH^*}} - \Delta G_{\mathrm{OH^*}} = 2.46$ еВ; співвідношення масштабування «фіксує» цю різницю на рівні 3.2 еВ, що призводить до</p>
 <p>$$\eta_{\text{OER}}^{\min} \approx \frac{3.2 - 2.46}{2}\ \text{V} \approx 0.37\ \text{V}$$</p>
-<p>以描述符 $\Delta G_{\mathrm{O^*}} - \Delta G_{\mathrm{OH^*}}$ 作横坐标画活性得到"火山图"：太强吸附 → 产物脱附难；太弱 → 活化难。<strong>打破标度关系</strong>（多位点、晶格氧参与、局域场）是该方向的核心主题。</p>
-<h3 id="catalysis-s4">1.3 d 带模型 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>过渡金属表面吸附强度与 d 带中心 $\varepsilon_d$（相对费米能级）相关：$\varepsilon_d$ 越高，反键态越空，吸附越强。合金化、应变、配体效应都通过移动 $\varepsilon_d$ 来调吸附能。</p>
-<h3 id="catalysis-s5">1.4 实验指标 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<p>Якщо відкласти на осі абсцис дескриптор $\Delta G_{\mathrm{O^*}} - \Delta G_{\mathrm{OH^*}}$, а на осі ординат — активність, отримаємо «вулканоподібну залежність» (volcano plot): надто сильна адсорбція → продукти важко десорбуються; надто слабка → утруднена активація. <strong>Подолання співвідношень масштабування</strong> (кілька активних центрів, участь ґраткового кисню, локальні поля) — центральна тема цього напряму.</p>
+<h3 id="catalysis-s4">1.3 Модель d-зони <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>Сила адсорбції на поверхнях перехідних металів пов’язана з положенням центру d-зони $\varepsilon_d$ (відносно рівня Фермі): що вищий $\varepsilon_d$, то менше заповнені антизв’язувальні стани і то сильніша адсорбція. Утворення сплавів, деформація та лігандний ефект — усі вони налаштовують енергію адсорбції через зсув $\varepsilon_d$.</p>
+<h3 id="catalysis-s5">1.4 Експериментальні показники <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>指标</th>
-<th>公式</th>
+<th>Показник</th>
+<th>Формула</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="指标"><span class="lab">指标</span>法拉第效率 FE</td>
-<td data-l="公式"><span class="lab">公式</span>$\text{FE}_k = \dfrac{z_k F n_k}{Q}$（$z_k$：生成 1 mol 产物所需电子数）</td>
+<td data-l="Показник"><span class="lab">Показник</span>Вихід за струмом (FE)</td>
+<td data-l="Формула"><span class="lab">Формула</span>$\text{FE}_k = \dfrac{z_k F n_k}{Q}$ ($z_k$ — кількість електронів, потрібна для утворення 1 моль продукту)</td>
 </tr>
 <tr>
-<td data-l="指标"><span class="lab">指标</span>分电流密度</td>
-<td data-l="公式"><span class="lab">公式</span>$j_k = \text{FE}_k\cdot j_{\text{total}}$</td>
+<td data-l="Показник"><span class="lab">Показник</span>Парціальна густина струму</td>
+<td data-l="Формула"><span class="lab">Формула</span>$j_k = \text{FE}_k\cdot j_{\text{total}}$</td>
 </tr>
 <tr>
-<td data-l="指标"><span class="lab">指标</span>半电池能量效率</td>
-<td data-l="公式"><span class="lab">公式</span>$\text{EE}_{\text{half}} = \dfrac{(E_{\text{OER}}^0 - E_k^0)\,\text{FE}_k}{E_{\text{OER}}^0 - E_{\text{applied}}}$，常取 $E^0_{\text{OER}} = 1.23$ V</td>
+<td data-l="Показник"><span class="lab">Показник</span>Енергетична ефективність напівелемента</td>
+<td data-l="Формула"><span class="lab">Формула</span>$\text{EE}_{\text{half}} = \dfrac{(E_{\text{OER}}^0 - E_k^0)\,\text{FE}_k}{E_{\text{OER}}^0 - E_{\text{applied}}}$; зазвичай беруть $E^0_{\text{OER}} = 1.23$ В</td>
 </tr>
 <tr>
-<td data-l="指标"><span class="lab">指标</span>Tafel 关系</td>
-<td data-l="公式"><span class="lab">公式</span>$\eta = b\log_{10}(j/j_0)$，由 Butler–Volmer 高过电位极限得到</td>
+<td data-l="Показник"><span class="lab">Показник</span>Рівняння Тафеля</td>
+<td data-l="Формула"><span class="lab">Формула</span>$\eta = b\log_{10}(j/j_0)$; випливає з рівняння Батлера — Фольмера в границі високих перенапруг</td>
 </tr>
 </tbody>
 </table></div>
 <hr>
-<h2 id="catalysis-s6">2. 析氧反应 OER：高价金属与酸性稳定性</h2>
-<h3 id="catalysis-s7">2.1 四电子机理 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
-<p>吸附质演化机理（AEM，酸性写法）：</p>
+<h2 id="catalysis-s6">2. Реакція виділення кисню (OER): високовалентні метали та стабільність у кислому середовищі</h2>
+<h3 id="catalysis-s7">2.1 Чотириелектронний механізм <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
+<p>Механізм еволюції адсорбату (AEM; запис для кислого середовища):</p>
 <p>$$\begin{aligned}
 \mathrm{H_2O} + {*} &amp;\to \mathrm{OH^*} + \mathrm{H^+} + e^- \\
 \mathrm{OH^*} &amp;\to \mathrm{O^*} + \mathrm{H^+} + e^- \\
 \mathrm{O^*} + \mathrm{H_2O} &amp;\to \mathrm{OOH^*} + \mathrm{H^+} + e^- \\
 \mathrm{OOH^*} &amp;\to {*} + \mathrm{O_2} + \mathrm{H^+} + e^-
 \end{aligned}\qquad \sum \Delta G = 4.92\ \text{eV}$$</p>
-<p><strong>晶格氧机理（LOM）</strong>：晶格 O 直接参与 O–O 成键，可绕开标度关系，活性更高，但会导致晶格坍塌、金属溶出（稳定性差）。</p>
-<h3 id="catalysis-s8">2.2 高价金属调制 3d 氧化物</h3>
-<p><strong><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — Homogeneously dispersed multimetal oxygen-evolving catalysts</a></strong>（Voznyy 第 3 作者，引用 ~2500，<strong>本库被引最高</strong>）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<p><strong>Механізм за участі ґраткового кисню (LOM)</strong>: ґратковий O безпосередньо бере участь в утворенні зв’язку O–O, що дає змогу обійти співвідношення масштабування й забезпечує вищу активність, але спричиняє руйнування ґратки та розчинення металу (низька стабільність).</p>
+<h3 id="catalysis-s8">2.2 Модуляція 3d-оксидів високовалентними металами</h3>
+<p><strong><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — Homogeneously dispersed multimetal oxygen-evolving catalysts</a></strong> (Voznyy — 3-й автор, ~2500 цитувань, <strong>найцитованіша стаття в цій збірці</strong>) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>DFT 预测：<strong>非 3d 的高价金属（如 W）可调制 3d 金属氧化物</strong>，为 OER 中间体提供近最优吸附能；</li>
-<li>开发<strong>室温溶胶-凝胶合成</strong>得到金属原子级均匀分布的<strong>凝胶态 FeCoW 羟基氧化物</strong>；</li>
-<li>碱性电解液中 10 mA/cm² 下过电位 <strong>191 mV</strong>（当时报道最低），运行 <strong>&gt;500 h</strong> 无衰减；</li>
-<li>X 射线吸收与计算揭示 W、Fe、Co 之间的协同作用优化了局域配位和电子结构。</li>
+<li>прогноз DFT: <strong>високовалентні метали, що не належать до 3d-ряду (наприклад, W), можуть модулювати оксиди 3d-металів</strong>, забезпечуючи майже оптимальні енергії адсорбції для інтермедіатів OER;</li>
+<li>розроблено <strong>золь-гель синтез за кімнатної температури</strong>, який дає <strong>гелеподібний оксигідроксид FeCoW</strong> з однорідним на атомному рівні розподілом металів;</li>
+<li>у лужному електроліті перенапруга за 10 мА/см² становить <strong>191 мВ</strong> (найнижча з тих, про які повідомлялося на той час), робота <strong>&gt;500 год</strong> без деградації;</li>
+<li>рентгенівська абсорбційна спектроскопія та розрахунки показали, що синергетична взаємодія між W, Fe і Co оптимізує локальну координацію та електронну структуру.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 为什么要"原子级均匀"：若用高温退火，W 会相分离成 WO₃，Fe/Co/W 不再处于同一局域环境，协同效应消失；室温凝胶法动力学上"冻结"了均匀分布。</p>
-<p>后续：理论驱动设计高价金属位并用原位软 X 射线吸收确认 <a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017</a>；高价金属调制 3d 金属氧化循环能量学 <a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020</a>（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 两篇细节见原文）。</p>
-<h3 id="catalysis-s9">2.3 酸性 OER：用 Ir 抑制 Ru 的晶格氧参与</h3>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Навіщо потрібна «однорідність на атомному рівні»: за високотемпературного відпалу W виділяється в окрему фазу WO₃, Fe/Co/W уже не перебувають в однаковому локальному оточенні, і синергетичний ефект зникає; золь-гель синтез за кімнатної температури кінетично «заморожує» однорідний розподіл.</p>
+<p>Подальші роботи: керований теорією дизайн високовалентних металевих центрів із підтвердженням за допомогою поглинання м’якого рентгенівського випромінювання in situ <a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017</a>; модуляція високовалентними металами енергетики циклу окиснення 3d-металів <a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020</a> (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> подробиці обох статей див. в оригінальних статтях).</p>
+<h3 id="catalysis-s9">2.3 OER у кислому середовищі: пригнічення участі ґраткового кисню в Ru за допомогою Ir</h3>
 <p><strong><a href="https://doi.org/10.1021/jacs.1c00384" target="_blank" rel="noopener">Wen et al., <em>JACS</em> 2021 — Stabilizing Highly Active Ru Sites by Suppressing Lattice Oxygen Participation in Acidic Water Oxidation</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>质子交换膜（PEM）电解槽阳极：Ir 基催化剂活性不足，Ru 基更活泼但会溶解——与 <strong>LOM</strong> 相关；</li>
-<li>开发 <strong>Sr–Ru–Ir 三元氧化物</strong>：酸性 10 mA/cm² 过电位 <strong>190 mV</strong>，<strong>1500 h</strong> 后仍 &lt; 225 mV；</li>
-<li>XAS 与 <strong>¹⁸O 同位素标记在线质谱</strong>表明，<strong>Ru–O–Ir 局域结构抑制了晶格氧参与</strong>；Sr 和 Ir 调制 Ru 的电子结构、优化含氧中间体吸附。</li>
+<li>анод електролізера з протонообмінною мембраною (PEM): каталізатори на основі Ir недостатньо активні, а каталізатори на основі Ru активніші, але розчиняються, що пов’язано з <strong>LOM</strong>;</li>
+<li>розроблено <strong>потрійний оксид Sr–Ru–Ir</strong>: у кислому середовищі перенапруга за 10 мА/см² становить <strong>190 мВ</strong> і після <strong>1500 год</strong> залишається &lt;225 мВ;</li>
+<li>рентгенівська абсорбційна спектроскопія (XAS) та <strong>мас-спектрометрія в реальному часі з ізотопним міченням ¹⁸O</strong> показали, що <strong>локальна структура Ru–O–Ir пригнічує участь ґраткового кисню</strong>; Sr та Ir модулюють електронну структуру Ru й оптимізують адсорбцію оксигеновмісних інтермедіатів.</li>
 </ul>
-<h3 id="catalysis-s10">2.4 廉价酸性 OER（Voznyy 通讯）</h3>
+<h3 id="catalysis-s10">2.4 Недорогі каталізатори OER у кислому середовищі (Voznyy — автор для листування)</h3>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>论文</th>
-<th>结果 <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></th>
+<th>Стаття</th>
+<th>Результати <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsmaterialslett.0c00123" target="_blank" rel="noopener">Singh et al., <em>ACS Mater. Lett.</em> 2020 — Manganese MOF Enables Efficient OER in Acid</a></td>
-<td data-l="结果"><span class="lab">结果</span>首次在酸中（pH 1.3）展示 Mn-MOF 的 OER 能力；MOF/炭黑复合物在 10 与 50 mA/cm² 下过电位 <strong>539 / 764 mV</strong>，优于 MnO₂ 的 715 / 898 mV</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acsmaterialslett.0c00123" target="_blank" rel="noopener">Singh et al., <em>ACS Mater. Lett.</em> 2020 — Manganese MOF Enables Efficient OER in Acid</a></td>
+<td data-l="Результати"><span class="lab">Результати</span>уперше продемонстровано здатність марганцевого метал-органічного каркаса (Mn-MOF) каталізувати OER у кислому середовищі (pH 1.3); композит MOF/сажа за 10 і 50 мА/см² має перенапругу <strong>539 / 764 мВ</strong>, що краще, ніж 715 / 898 мВ для MnO₂</td>
 </tr>
 <tr>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.rinma.2022.100303" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Results Mater.</em> 2022 — FeAlCr is an economical catalyst for OER in acid</a></td>
-<td data-l="结果"><span class="lab">结果</span>价格约为 IrO₂ 的 <strong>1/670</strong>；652 mV 过电位达 10 mA/cm²，法拉第效率约 70%，pH 1.3 下维持 <strong>100 h</strong></td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1016/j.rinma.2022.100303" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Results Mater.</em> 2022 — FeAlCr is an economical catalyst for OER in acid</a></td>
+<td data-l="Результати"><span class="lab">Результати</span>ціна — близько <strong>1/670</strong> від ціни IrO₂; 10 мА/см² досягається за перенапруги 652 мВ, вихід за струмом — близько 70%, стабільна робота за pH 1.3 протягом <strong>100 год</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> Pourbaix 图视角：酸性氧化电位下，大多数 3d 金属热力学上会溶解（$\mathrm{M \to M^{n+}}$），只有 Ir/Ru 氧化物以及少数钝化合金（如含 Cr、Al 形成致密氧化膜）可动力学稳定。</p>
-<h3 id="catalysis-s11">2.5 析氢 HER</h3>
-<p><strong><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site electrocatalysts for hydrogen evolution in neutral media by destabilization of water molecules</a></strong>：中性介质中水解离是 HER 速控步，多位点催化剂通过"去稳定化"水分子加速 Volmer 步（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 具体材料见原文）。光电化学分解水：ZnFe₂O₄ "叶子"长在 TiO₂ "树"上 <a href="https://doi.org/10.1002/smll.201600534" target="_blank" rel="noopener">Zheng, <em>Small</em> 2016</a>。</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> З погляду діаграм Пурбе: за окисних потенціалів у кислому середовищі більшість 3d-металів термодинамічно схильні до розчинення ($\mathrm{M \to M^{n+}}$); кінетично стабільними можуть бути лише оксиди Ir/Ru та нечисленні пасивувальні сплави (наприклад, сплави з Cr, Al, які утворюють щільну оксидну плівку).</p>
+<h3 id="catalysis-s11">2.5 Реакція виділення водню (HER)</h3>
+<p><strong><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site electrocatalysts for hydrogen evolution in neutral media by destabilization of water molecules</a></strong>: у нейтральних середовищах дисоціація води є лімітувальною стадією HER; багатоцентрові каталізатори прискорюють стадію Фольмера, «дестабілізуючи» молекули води (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> конкретні матеріали див. в оригінальній статті). Фотоелектрохімічне розщеплення води: «листя» ZnFe₂O₄, вирощене на «деревах» TiO₂ <a href="https://doi.org/10.1002/smll.201600534" target="_blank" rel="noopener">Zheng, <em>Small</em> 2016</a>.</p>
 <hr>
-<h2 id="catalysis-s12">3. CO₂ 电还原 CO₂RR</h2>
-<h3 id="catalysis-s13">3.1 反应网络 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<h2 id="catalysis-s12">3. Електровідновлення CO₂ (CO₂RR)</h2>
+<h3 id="catalysis-s13">3.1 Реакційна мережа <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>产物</th>
-<th>半反应</th>
-<th>电子数 $z$</th>
-<th>$E^0$ (V vs RHE)</th>
+<th>Продукт</th>
+<th>Напівреакція</th>
+<th>Кількість електронів $z$</th>
+<th>$E^0$ (В відносно RHE)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>CO</td>
-<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to CO + H_2O}$</td>
-<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>2</td>
-<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.10</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>CO</td>
+<td data-l="Напівреакція"><span class="lab">Напівреакція</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to CO + H_2O}$</td>
+<td data-l="Кількість електронів $z$"><span class="lab">Кількість електронів $z$</span>2</td>
+<td data-l="$E^0$ (В відносно RHE)"><span class="lab">$E^0$ (В відносно RHE)</span>−0.10</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>甲酸 HCOOH</td>
-<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to HCOOH}$</td>
-<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>2</td>
-<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.12</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Мурашина кислота HCOOH</td>
+<td data-l="Напівреакція"><span class="lab">Напівреакція</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to HCOOH}$</td>
+<td data-l="Кількість електронів $z$"><span class="lab">Кількість електронів $z$</span>2</td>
+<td data-l="$E^0$ (В відносно RHE)"><span class="lab">$E^0$ (В відносно RHE)</span>−0.12</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>甲烷 CH₄</td>
-<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 8H^+ + 8e^- \to CH_4 + 2H_2O}$</td>
-<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>8</td>
-<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.17</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Метан CH₄</td>
+<td data-l="Напівреакція"><span class="lab">Напівреакція</span>$\mathrm{CO_2 + 8H^+ + 8e^- \to CH_4 + 2H_2O}$</td>
+<td data-l="Кількість електронів $z$"><span class="lab">Кількість електронів $z$</span>8</td>
+<td data-l="$E^0$ (В відносно RHE)"><span class="lab">$E^0$ (В відносно RHE)</span>+0.17</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>乙烯 C₂H₄</td>
-<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_4 + 4H_2O}$</td>
-<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>12</td>
-<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.08</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Етилен C₂H₄</td>
+<td data-l="Напівреакція"><span class="lab">Напівреакція</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_4 + 4H_2O}$</td>
+<td data-l="Кількість електронів $z$"><span class="lab">Кількість електронів $z$</span>12</td>
+<td data-l="$E^0$ (В відносно RHE)"><span class="lab">$E^0$ (В відносно RHE)</span>+0.08</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>乙醇 C₂H₅OH</td>
-<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_5OH + 3H_2O}$</td>
-<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>12</td>
-<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.09</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Етанол C₂H₅OH</td>
+<td data-l="Напівреакція"><span class="lab">Напівреакція</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_5OH + 3H_2O}$</td>
+<td data-l="Кількість електронів $z$"><span class="lab">Кількість електронів $z$</span>12</td>
+<td data-l="$E^0$ (В відносно RHE)"><span class="lab">$E^0$ (В відносно RHE)</span>+0.09</td>
 </tr>
 </tbody>
 </table></div>
-<p>选择性由关键中间体吸附决定：$^*\mathrm{COOH}$ 弱结合、$^*\mathrm{CO}$ 易脱附 → CO（Au、Ag）；$^*\mathrm{OCHO}$ 稳定 → 甲酸（Sn、Pd、Bi）；$^*\mathrm{CO}$ 中等结合并能 C–C 偶联 → C₂₊（只有 Cu）。</p>
-<h3 id="catalysis-s14">3.2 场致试剂浓缩</h3>
-<p><strong><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Enhanced electrocatalytic CO₂ reduction via field-induced reagent concentration</a></strong>（Voznyy 第 5 作者，引用 ~2100）：纳米尖端的高曲率产生强局域电场，吸引水合阳离子聚集，进而提高尖端附近 CO₂ 浓度（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 体系与数据见原文）。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 物理：半径 $r$ 的导体尖端表面场强 $E\approx \phi/r$；离子浓度服从 Boltzmann 分布 $c(x) = c_\infty\exp(-z e\phi(x)/k_BT)$；扩散层厚度由 Debye 长度给出</p>
+<p>Селективність визначається адсорбцією ключових інтермедіатів: слабке зв’язування $^*\mathrm{COOH}$ і легка десорбція $^*\mathrm{CO}$ → CO (Au, Ag); стабільний $^*\mathrm{OCHO}$ → мурашина кислота (Sn, Pd, Bi); помірне зв’язування $^*\mathrm{CO}$ і здатність до C–C-сполучення → C₂₊ (лише Cu).</p>
+<h3 id="catalysis-s14">3.2 Індуковане полем концентрування реагентів</h3>
+<p><strong><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Enhanced electrocatalytic CO₂ reduction via field-induced reagent concentration</a></strong> (Voznyy — 5-й автор, ~2100 цитувань): велика кривина нановістря створює сильне локальне електричне поле, яке притягує й концентрує гідратовані катіони, а це, своєю чергою, підвищує концентрацію CO₂ поблизу вістря (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> систему та дані див. в оригінальній статті).</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Фізика: напруженість поля на поверхні провідного вістря радіуса $r$ становить $E\approx \phi/r$; концентрація іонів підпорядковується розподілу Больцмана $c(x) = c_\infty\exp(-z e\phi(x)/k_BT)$; товщину дифузного шару задає дебаївська довжина екранування</p>
 <p>$$\lambda_D = \sqrt{\frac{\varepsilon_r\varepsilon_0 k_BT}{2N_Ae^2 I}}$$</p>
-<p>1 M 电解液中 $\lambda_D\approx0.3$ nm，所以只有曲率半径接近纳米尺度时才会显著放大局域场。</p>
-<h3 id="catalysis-s15">3.3 选择性设计</h3>
+<p>В 1 М розчині електроліту $\lambda_D\approx0.3$ нм, тому локальне поле істотно посилюється лише тоді, коли радіус кривини наближається до нанометрового масштабу.</p>
+<h3 id="catalysis-s15">3.3 Керування селективністю</h3>
 <div class="scroll"><table class="stk">
 <thead>
 <tr>
-<th>产物</th>
-<th>论文</th>
-<th>要点</th>
+<th>Продукт</th>
+<th>Стаття</th>
+<th>Суть</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>甲酸</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acscatal.6b01719" target="_blank" rel="noopener">Klinkova, <em>ACS Catal.</em> 2016</a></td>
-<td data-l="要点"><span class="lab">要点</span>理性设计 Pd 催化剂</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Мурашина кислота</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acscatal.6b01719" target="_blank" rel="noopener">Klinkova, <em>ACS Catal.</em> 2016</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>раціональний дизайн Pd-каталізаторів</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>甲酸</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng, <em>Joule</em> 2017</a></td>
-<td data-l="要点"><span class="lab">要点</span><strong>硫调制 Sn 位</strong>高选择性生成甲酸（引用 ~530）</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Мурашина кислота</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng, <em>Joule</em> 2017</a></td>
+<td data-l="Суть"><span class="lab">Суть</span><strong>центри Sn, модульовані сіркою</strong>, високоселективно утворюють форміат (~530 цитувань)</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>甲酸</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1002/aenm.202300402" target="_blank" rel="noopener">Abdinejad, <em>Adv. Energy Mater.</em> 2023</a>；<a href="https://doi.org/10.1016/j.apcata.2026.121140" target="_blank" rel="noopener">Fang, <em>Appl. Catal. A</em> 2026</a></td>
-<td data-l="要点"><span class="lab">要点</span>MXene 插入 Cu–Pd 气凝胶；B,N 共掺石墨烯负载 CuSn 气凝胶</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Мурашина кислота</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1002/aenm.202300402" target="_blank" rel="noopener">Abdinejad, <em>Adv. Energy Mater.</em> 2023</a>; <a href="https://doi.org/10.1016/j.apcata.2026.121140" target="_blank" rel="noopener">Fang, <em>Appl. Catal. A</em> 2026</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>MXene, вбудований в аерогель Cu–Pd; аерогель CuSn на оксиді графену, співлегованому B,N</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>乙醇</td>
-<td data-l="论文"><span class="lab">论文</span><strong><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding Site Diversity Promotes CO₂ Electroreduction to Ethanol</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
-<td data-l="要点"><span class="lab">要点</span>在 Cu 中引入<strong>多样化结合位点</strong>，去稳定乙烯路径中间体，从而促进乙醇；Ag/Cu 双金属在 250 mA/cm²、−0.67 V vs RHE 下乙醇 FE <strong>41%</strong>，阴极半电池能量效率 <strong>24.7%</strong>；原位 Raman 的 CO 伸缩带显著宽于纯 Cu，对应结合构型多样性</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Етанол</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><strong><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding Site Diversity Promotes CO₂ Electroreduction to Ethanol</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></td>
+<td data-l="Суть"><span class="lab">Суть</span>введення в Cu <strong>різноманітних центрів зв’язування</strong> дестабілізує інтермедіати етиленового шляху й тим самим сприяє утворенню етанолу; біметалевий Ag/Cu за 250 мА/см² і −0.67 В відносно RHE дає FE етанолу <strong>41%</strong> і енергетичну ефективність катодного напівелемента <strong>24.7%</strong>; смуга валентних коливань CO в раманівських спектрах in situ значно ширша, ніж для чистої Cu, що відповідає різноманіттю конфігурацій зв’язування</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>CO</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.jechem.2025.07.084" target="_blank" rel="noopener">Wang, <em>J. Energy Chem.</em> 2025</a>；<a href="https://doi.org/10.1016/j.jcis.2026.140712" target="_blank" rel="noopener">Wang, <em>JCIS</em> 2026</a></td>
-<td data-l="要点"><span class="lab">要点</span>Re 氧化物掺杂 Ag 气凝胶 + 表面离子液体；镧系掺杂 Ag 气凝胶调控 CO/合成气</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>CO</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1016/j.jechem.2025.07.084" target="_blank" rel="noopener">Wang, <em>J. Energy Chem.</em> 2025</a>; <a href="https://doi.org/10.1016/j.jcis.2026.140712" target="_blank" rel="noopener">Wang, <em>JCIS</em> 2026</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>аерогель Ag, легований оксидом Re, + поверхнева іонна рідина; аерогель Ag, легований лантаноїдами, для керування утворенням CO / синтез-газу</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>CH₄/CO、乙酸</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acssuschemeng.0c02791" target="_blank" rel="noopener">Abdinejad, <em>ACS Sustain. Chem. Eng.</em> 2020</a>；<a href="https://doi.org/10.1002/chem.202203977" target="_blank" rel="noopener">Abdinejad, <em>Chem. Eur. J.</em> 2023</a></td>
-<td data-l="要点"><span class="lab">要点</span>碳纳米管上的吡啶卟啉；异相化亲水 Mn 卟啉</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>CH₄/CO, оцтова кислота</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acssuschemeng.0c02791" target="_blank" rel="noopener">Abdinejad, <em>ACS Sustain. Chem. Eng.</em> 2020</a>; <a href="https://doi.org/10.1002/chem.202203977" target="_blank" rel="noopener">Abdinejad, <em>Chem. Eur. J.</em> 2023</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>піридилпорфірини на вуглецевих нанотрубках; гетерогенізовані гідрофільні порфірини Mn</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>碳酸盐直接还原</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsenergylett.9b00975" target="_blank" rel="noopener">Li et al., <em>ACS Energy Lett.</em> 2019</a></td>
-<td data-l="要点"><span class="lab">要点</span>直接从碳酸盐电解液还原，避免 CO₂ 气体纯化（引用 ~310）</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Пряме відновлення карбонату</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acsenergylett.9b00975" target="_blank" rel="noopener">Li et al., <em>ACS Energy Lett.</em> 2019</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>відновлення безпосередньо з карбонатного електроліту, що дає змогу уникнути очищення газоподібного CO₂ (~310 цитувань)</td>
 </tr>
 <tr>
-<td data-l="产物"><span class="lab">产物</span>光热/振动激活</td>
-<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsnano.6c03111" target="_blank" rel="noopener">Loh et al., <em>ACS Nano</em> 2026</a></td>
-<td data-l="要点"><span class="lab">要点</span>超黑体超表面激活 CO₂ 振动模式提升选择性</td>
+<td data-l="Продукт"><span class="lab">Продукт</span>Фототермічна / коливальна активація</td>
+<td data-l="Стаття"><span class="lab">Стаття</span><a href="https://doi.org/10.1021/acsnano.6c03111" target="_blank" rel="noopener">Loh et al., <em>ACS Nano</em> 2026</a></td>
+<td data-l="Суть"><span class="lab">Суть</span>метаповерхня типу «суперчорне тіло» (superblackbody) активує коливальні моди CO₂ і підвищує селективність</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>用公式复核 Li 2019 的能量效率</strong> <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span>：乙醇 $E^0=0.09$ V，</p>
+<p><strong>Перевірка енергетичної ефективності з Li 2019 за формулою</strong> <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span>: для етанолу $E^0=0.09$ В,</p>
 <p>$$\text{EE}_{\text{half}} = \frac{(1.23-0.09)\times0.41}{1.23-(-0.67)} = \frac{1.14\times0.41}{1.90} \approx 24.6\%$$</p>
-<p>与论文报告的 24.7% 一致（差异来自取整）。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 碳酸盐问题：碱性/中性 GDE 中 $\mathrm{CO_2 + 2OH^- \to CO_3^{2-} + H_2O}$ 消耗大量 CO₂（单程碳利用率理论上限约 50% 对 CO），碳酸盐电解或酸性 CO₂RR 都是针对这一问题。</p>
-<h3 id="catalysis-s16">3.4 主动机器学习发现 CO₂ 催化剂</h3>
-<p><strong><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Accelerated discovery of CO₂ electrocatalysts using active machine learning</a></strong>（Voznyy 第 12 作者，引用 ~1700）</p>
-<p><span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 以下细节来自对该论文的普遍认知，未能在本次检索中取得摘要原文核对，请以原文为准：用 DFT + 机器学习主动学习循环，在大量含 Cu 金属间化合物的表面/位点上筛选 CO 吸附能接近最优值的候选，识别出 <strong>Cu–Al</strong> 体系，实验上在高电流密度下获得很高的乙烯法拉第效率。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 主动学习循环：代理模型 $\hat f(\mathbf x)$ 预测吸附能 → 选取"最接近最优描述符"或"不确定度最大"的位点做 DFT → 加入训练集 → 重训练。详见 <a href="#ml-active-learning">Машинне навчання</a>。</p>
-<h3 id="catalysis-s17">3.5 "吸附能必要但不充分"</h3>
-<p><strong><a href="https://doi.org/10.1021/acscatal.6c04297" target="_blank" rel="noopener">Chatterjee et al., <em>ACS Catal.</em> 2026 — Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts</a></strong>（Voznyy 第 7 作者）：标题即结论——仅靠吸附能描述符筛选不足以识别好催化剂（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 文中提出的额外判据请查原文）。<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 常被忽视的因素包括：动力学势垒（非热力学）、表面在工况下的重构与覆盖度、溶剂与电场效应、传质。</p>
-<h3 id="catalysis-s18">3.6 开放数据集 OC22</h3>
-<p><strong><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — The Open Catalyst 2022 (OC22) Dataset and Challenges for Oxide Electrocatalysts</a></strong>（Voznyy 第 14 作者，引用 ~525）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<p>що узгоджується з 24.7%, наведеними в статті (розбіжність зумовлена округленням).</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Проблема карбонатів: у лужних / нейтральних газодифузійних електродах (GDE) реакція $\mathrm{CO_2 + 2OH^- \to CO_3^{2-} + H_2O}$ споживає багато CO₂ (теоретична межа ступеня використання вуглецю за один прохід — близько 50% для CO); електроліз карбонатних розчинів і CO₂RR у кислому середовищі спрямовані саме на розв’язання цієї проблеми.</p>
+<h3 id="catalysis-s16">3.4 Пошук каталізаторів для CO₂ за допомогою активного машинного навчання</h3>
+<p><strong><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Accelerated discovery of CO₂ electrocatalysts using active machine learning</a></strong> (Voznyy — 12-й автор, ~1700 цитувань)</p>
+<p><span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Наведені нижче подробиці ґрунтуються на загальних уявленнях про цю статтю; під час цього пошуку не вдалося отримати анотацію для звірення, тож орієнтуйтеся на оригінальну статтю: за допомогою циклу активного навчання, що поєднує DFT і машинне навчання, серед великої кількості поверхонь / центрів Cu-вмісних інтерметалічних сполук відібрано кандидатів з енергією адсорбції CO, близькою до оптимальної, і виявлено систему <strong>Cu–Al</strong>, яка в експерименті за високої густини струму показала дуже високий вихід за струмом етилену.</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Цикл активного навчання: сурогатна модель $\hat f(\mathbf x)$ передбачає енергії адсорбції → для розрахунку DFT вибирають центри з дескриптором, «найближчим до оптимального», або з «найбільшою невизначеністю» → їх додають до навчальної вибірки → модель перенавчають. Докладніше див. <a href="#ml-active-learning">Машинне навчання</a>.</p>
+<h3 id="catalysis-s17">3.5 «Енергії адсорбції необхідні, але недостатні»</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.6c04297" target="_blank" rel="noopener">Chatterjee et al., <em>ACS Catal.</em> 2026 — Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts</a></strong> (Voznyy — 7-й автор): назва і є висновком — скринінгу лише за дескрипторами енергії адсорбції недостатньо, щоб виявити добрі каталізатори (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> запропоновані авторами додаткові критерії див. в оригінальній статті). <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> До чинників, які часто оминають увагою, належать: кінетичні бар’єри (а не термодинаміка), перебудова поверхні та ступінь покриття в робочих умовах, вплив розчинника й електричного поля, масоперенесення.</p>
+<h3 id="catalysis-s18">3.6 Відкритий набір даних OC22</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — The Open Catalyst 2022 (OC22) Dataset and Challenges for Oxide Electrocatalysts</a></strong> (Voznyy — 14-й автор, ~525 цитувань) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>针对 OER 关键的<strong>氧化物</strong>缺少训练数据：<strong>62,331</strong> 次 DFT 弛豫（约 <strong>985 万</strong>次单点计算），覆盖多种氧化物、覆盖度和吸附质；</li>
-<li>定义广义总能任务（超越吸附能预测），测试多种 GNN 基线并给出标准划分；</li>
-<li>把化学差异很大的 OC20 与 OC22 结合微调，GemNet-OC 能量预测提升约 <strong>36%</strong>；联合训练使 OC20 总能提升约 19%、OC22 力预测提升约 9%；能复现文献吸附能和 OER 标度关系。</li>
+<li>набір заповнює прогалину в навчальних даних для <strong>оксидів</strong>, ключових для OER: кількість DFT-релаксацій — <strong>62,331</strong> (близько <strong>9.85 млн</strong> одноточкових розрахунків), охоплено різноманітні оксиди, ступені покриття та адсорбати;</li>
+<li>визначено узагальнені завдання на повну енергію (що виходять за межі передбачення енергій адсорбції), протестовано низку базових моделей на основі графових нейронних мереж (GNN) і запропоновано стандартні розбиття даних;</li>
+<li>донавчання на поєднанні хімічно дуже відмінних OC20 та OC22 покращує передбачення енергії моделлю GemNet-OC приблизно на <strong>36%</strong>; спільне навчання покращує передбачення повної енергії для OC20 приблизно на 19%, а передбачення сил для OC22 — приблизно на 9%; вдається відтворити літературні значення енергій адсорбції та співвідношення масштабування для OER.</li>
 </ul>
 <hr>
-<h2 id="catalysis-s19">4. 氮循环：NRR、硝酸盐与尿素</h2>
-<h3 id="catalysis-s20">4.1 氮气电还原 NRR</h3>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> $\mathrm{N_2 + 6H^+ + 6e^- \to 2NH_3}$，$E^0\approx+0.09$ V vs RHE，但与 HER（0 V）几乎同电位，而 N≡N 键能 941 kJ/mol，弱吸附使 HER 占绝对优势。</p>
-<p><strong><a href="https://doi.org/10.1021/acsmaterialslett.0c00611" target="_blank" rel="noopener">Hao et al., <em>ACS Mater. Lett.</em> 2021 — Underappreciated Role of Low-Energy Facets in Nitrogen Electroreduction</a></strong>（Voznyy 通讯）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="catalysis-s19">4. Цикл азоту: NRR, нітрати та сечовина</h2>
+<h3 id="catalysis-s20">4.1 Електровідновлення азоту (NRR)</h3>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> $\mathrm{N_2 + 6H^+ + 6e^- \to 2NH_3}$, $E^0\approx+0.09$ В відносно RHE, але цей потенціал майже збігається з потенціалом HER (0 В), а енергія зв’язку N≡N становить 941 кДж/моль, тож через слабку адсорбцію абсолютно домінує HER.</p>
+<p><strong><a href="https://doi.org/10.1021/acsmaterialslett.0c00611" target="_blank" rel="noopener">Hao et al., <em>ACS Mater. Lett.</em> 2021 — Underappreciated Role of Low-Energy Facets in Nitrogen Electroreduction</a></strong> (Voznyy — автор для листування) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>挑战"高指数晶面/晶界/边缘位才活泼"的常识，把<strong>低能光滑晶面</strong>纳入 NRR 设计规则；</li>
-<li>具有低能晶面的 <strong>Ni₃S₄</strong> NRR 法拉第效率 <strong>6.8 ± 3.3%</strong>，同结构同组成但表面更无序的对照为 <strong>1.9 ± 3.6%</strong>；</li>
-<li>第一性原理计算：合成条件决定富 Ni 还是富 S 表面更稳定，从而影响活性 Ni 位的配位与反应性；</li>
-<li><strong>Lewis 酸位与 Lewis 碱位</strong>的组合让不同反应物分开吸附，抑制竞争的 HER。</li>
+<li>стаття ставить під сумнів поширене уявлення, що активні лише «грані з високими індексами / межі зерен / крайові центри», і включає <strong>низькоенергетичні гладкі грані</strong> до правил дизайну для NRR;</li>
+<li><strong>Ni₃S₄</strong> з низькоенергетичними гранями має вихід за струмом NRR <strong>6.8 ± 3.3%</strong>, тоді як контрольний зразок тієї самої структури й складу, але з невпорядкованішою поверхнею, — <strong>1.9 ± 3.6%</strong>;</li>
+<li>розрахунки з перших принципів: умови синтезу визначають, яка поверхня стабільніша — збагачена Ni чи збагачена S, — і це впливає на координацію та реакційну здатність активних центрів Ni;</li>
+<li>поєднання <strong>кислотних і основних центрів Льюїса</strong> дає змогу різним реагентам адсорбуватися окремо, що пригнічує конкурентну HER.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 注意误差棒：6.8 ± 3.3% 与 1.9 ± 3.6% 的误差较大，这正是 NRR 领域需要严格对照和同位素实验（¹⁵N₂）的原因——参见 §4.3 对检测方法的强调。</p>
-<h3 id="catalysis-s21">4.2 硝酸盐还原制氨</h3>
-<p><strong><a href="https://doi.org/10.1016/j.xcrp.2024.101977" target="_blank" rel="noopener">Yuan et al., <em>Cell Rep. Phys. Sci.</em> 2024 — Sequential electrocatalytic reactions along a membrane electrode assembly drive efficient nitrate-to-ammonia conversion</a></strong>：在膜电极组件（MEA）中沿流动方向串联电催化反应。<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> $\mathrm{NO_3^- + 9H^+ + 8e^- \to NH_3 + 3H_2O}$（8 电子），中间经历 $\mathrm{NO_2^-}$；串联设计让 NO₃⁻→NO₂⁻ 和 NO₂⁻→NH₃ 分别在最适合的催化剂区段进行（<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 对设计的这种解读基于标题推断）。</p>
-<h3 id="catalysis-s22">4.3 可靠的尿素检测</h3>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Зверніть увагу на планки похибок: для 6.8 ± 3.3% і 1.9 ± 3.6% похибки досить великі — саме тому в галузі NRR потрібні суворі контрольні експерименти та ізотопні експерименти (¹⁵N₂); див. наголос на методах визначення в §4.3.</p>
+<h3 id="catalysis-s21">4.2 Відновлення нітратів до аміаку</h3>
+<p><strong><a href="https://doi.org/10.1016/j.xcrp.2024.101977" target="_blank" rel="noopener">Yuan et al., <em>Cell Rep. Phys. Sci.</em> 2024 — Sequential electrocatalytic reactions along a membrane electrode assembly drive efficient nitrate-to-ammonia conversion</a></strong>: електрокаталітичні реакції проводять послідовно вздовж напрямку потоку в мембранно-електродному блоці (MEA). <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> $\mathrm{NO_3^- + 9H^+ + 8e^- \to NH_3 + 3H_2O}$ (8 електронів), з проміжним утворенням $\mathrm{NO_2^-}$; завдяки послідовній схемі перетворення NO₃⁻→NO₂⁻ і NO₂⁻→NH₃ відбуваються кожне на найпридатнішій для нього ділянці каталізатора (<span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> таке тлумачення схеми — висновок за назвою статті).</p>
+<h3 id="catalysis-s22">4.3 Надійне визначення сечовини</h3>
 <p><strong><a href="https://doi.org/10.1016/j.xcrp.2023.101521" target="_blank" rel="noopener">Yuan &amp; Voznyy, <em>Cell Rep. Phys. Sci.</em> 2023 — Guidelines for reliable urea detection in electrocatalysis</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>电化学合成尿素（CO₂ + 含氮物种 C–N 偶联）可替代化石路线；但常规检测（如二乙酰一肟比色法、脲酶法）结果不一致，存在<strong>假阳性和假阴性</strong>；</li>
-<li>提出严格的 <strong>¹³C NMR</strong> 与 <strong>LC-MS</strong> 协议：¹³C NMR 中必须识别 <strong>HCO₃⁻/CO₃²⁻ 的干扰</strong>，做适当对照并加内标；</li>
-<li>推荐 <strong>LC-MS</strong>：检出限低、测量快，兼容 ¹⁵N 和 ¹³C 同位素实验。</li>
+<li>електрохімічний синтез сечовини (C–N-сполучення CO₂ з азотовмісними сполуками) може замінити шляхи на основі викопної сировини; проте стандартні методи визначення (наприклад, колориметричний діацетилмонооксимний метод, уреазний метод) дають неузгоджені дані, зокрема <strong>хибнопозитивні та хибнонегативні результати</strong>;</li>
+<li>запропоновано суворі протоколи <strong>¹³C NMR</strong> (ядерного магнітного резонансу) та <strong>LC-MS</strong> (рідинної хроматографії — мас-спектрометрії): у ¹³C NMR обов’язково слід ідентифікувати <strong>заважальний вплив HCO₃⁻/CO₃²⁻</strong>, проводити відповідні контрольні експерименти й додавати внутрішній стандарт;</li>
+<li>рекомендовано <strong>LC-MS</strong>: низька межа виявлення, швидке вимірювання, сумісність з ізотопними експериментами з ¹⁵N і ¹³C.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> $\mathrm{CO_2 + 2NO_3^- + 18H^+ + 16e^- \to CO(NH_2)_2 + 7H_2O}$（16 电子）。¹³C 标记 CO₂ 时，尿素羰基 ¹³C 约 160 ppm，而碳酸氢根/碳酸根 ¹³C 约 160–168 ppm 且随 pH 移动，二者容易混淆——这就是该文强调干扰识别的原因。</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> $\mathrm{CO_2 + 2NO_3^- + 18H^+ + 16e^- \to CO(NH_2)_2 + 7H_2O}$ (16 електронів). У разі мічення CO₂ ізотопом ¹³C сигнал ¹³C карбонільної групи сечовини лежить близько 160 ppm, а сигнали ¹³C гідрогенкарбонату / карбонату — близько 160–168 ppm і зсуваються залежно від pH, тож їх легко сплутати — саме тому стаття наголошує на ідентифікації заважального впливу.</p>
 <hr>
-<h2 id="catalysis-s23">5. 电化学 CO₂ 捕集 · Electrochemical carbon capture</h2>
+<h2 id="catalysis-s23">5. Електрохімічне уловлювання CO₂</h2>
 <p><strong><a href="https://doi.org/10.1021/acs.jpclett.6c01786" target="_blank" rel="noopener">Morozova &amp; Voznyy, <em>J. Phys. Chem. Lett.</em> 2026 — High-Throughput Computational Screening of Quinones for Electrochemical CO₂ Capture</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>醌类电化学碳捕集（ECC）比热法更节能，但<strong>对氧敏感</strong>；</li>
-<li>存在 CO₂ 亲和力 $K_{\mathrm{CO_2}}$ 与还原电位 $E_{\text{red}}$ 之间的持续<strong>权衡</strong>，需要找"临界"物种做系统级优化；</li>
-<li>DFT 筛选 <strong>31,000</strong> 种醌，找到 <strong>681</strong> 个适合耐氧 ECC 的候选；发现杂环和扩展芳香体系、分子内氢键等未开发结构基元；识别出与 CO₂ 结合时易<strong>碎裂</strong>的官能团（不适合长期运行）；</li>
-<li>用双指标评估合成可行性，最终缩小到 <strong>20</strong> 个优先实验验证的醌。</li>
+<li>електрохімічне уловлювання вуглецю (ECC) за допомогою хінонів енергоощадніше за термічні методи, але <strong>чутливе до кисню</strong>;</li>
+<li>між спорідненістю до CO₂ $K_{\mathrm{CO_2}}$ і потенціалом відновлення $E_{\text{red}}$ існує стійкий <strong>компроміс</strong>, тому для оптимізації на рівні системи потрібно шукати «критичні» сполуки;</li>
+<li>DFT-скринінг <strong>31,000</strong> хінонів: <strong>681</strong> з них — кандидати, придатні для стійкого до кисню ECC; знайдено ще не досліджені структурні мотиви — гетероцикли та розширені ароматичні системи, внутрішньомолекулярні водневі зв’язки тощо; ідентифіковано функціональні групи, схильні до <strong>фрагментації</strong> під час зв’язування CO₂ (непридатні для тривалої роботи);</li>
+<li>синтетичну доступність оцінено за двома показниками; зрештою перелік звужено до <strong>20</strong> хінонів, пріоритетних для експериментальної перевірки.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 原理：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Принцип:</p>
 <p>$$\mathrm{Q} + 2e^- \rightleftharpoons \mathrm{Q^{2-}},\qquad \mathrm{Q^{2-}} + \mathrm{CO_2} \rightleftharpoons \mathrm{Q(CO_2)^{2-}}\ (K_{\mathrm{CO_2}})$$</p>
-<p>还原态醌是亲核试剂，捕获 CO₂ 形成碳酸酯加合物；氧化时释放 CO₂。权衡来自线性自由能关系：$E_{\text{red}}$ 越负，$\mathrm{Q^{2-}}$ 电子越富集，$\log K_{\mathrm{CO_2}}$ 越大；但 $E_{\text{red}}$ 太负时 $\mathrm{Q^{2-}}$ 会把 O₂ 还原为超氧（失效）。Nernst 方程把平衡电位与浓度联系：</p>
+<p>Відновлений хінон є нуклеофілом: він захоплює CO₂ з утворенням адукту — органічного карбонату, а під час окиснення CO₂ вивільняється. Компроміс зумовлений лінійним співвідношенням вільних енергій: що негативніший $E_{\text{red}}$, то багатший на електрони $\mathrm{Q^{2-}}$ і то більший $\log K_{\mathrm{CO_2}}$; але якщо $E_{\text{red}}$ надто негативний, $\mathrm{Q^{2-}}$ відновлює O₂ до супероксиду (втрата працездатності). Рівняння Нернста пов’язує рівноважний потенціал із концентраціями:</p>
 <p>$$E = E^0 - \frac{RT}{nF}\ln\frac{[\mathrm{Q^{2-}}]}{[\mathrm{Q}]}$$</p>
-<p>从 400 ppm 空气中分离 CO₂ 的理论最小功近似为 $W_{\min}\approx RT\ln(1/x) = 8.314\times298\times\ln 2500 \approx 19$ kJ/mol（忽略混合项修正），电化学捕集的目标是逼近这一极限。</p>
+<p>Теоретична мінімальна робота розділення CO₂ з повітря з концентрацією 400 ppm становить приблизно $W_{\min}\approx RT\ln(1/x) = 8.314\times298\times\ln 2500 \approx 19$ кДж/моль (без поправки на члени змішування); мета електрохімічного уловлювання — наблизитися до цієї межі.</p>
 <hr>
-<h2 id="catalysis-s24">6. 小结 · Takeaways</h2>
+<h2 id="catalysis-s24">6. Підсумки</h2>
 <ol>
-<li>从<strong>调节吸附能</strong>（FeCoW：高价 W 调制 3d 氧化物，使吸附能接近最优）、<strong>抑制晶格氧参与以稳定活性位</strong>（Sr–Ru–Ir）、<strong>多样化结合位点调控产物选择性</strong>（Ag/Cu 制乙醇），到<strong>"吸附能不充分"</strong>，体现了领域从热力学描述符向动力学/工况真实性的转变。</li>
-<li>Voznyy 独立后高度重视<strong>测量可靠性</strong>（尿素检测指南、NRR 误差棒），这是氮电化学领域的痛点。</li>
-<li>计算筛选（OC22、醌类 ECC）与 ML（<a href="#ml">Машинне навчання</a>）结合，是他把"材料发现"推广到分子体系的路径。</li>
+<li>Шлях від <strong>налаштування енергій адсорбції</strong> (FeCoW: високовалентний W модулює 3d-оксид, наближаючи енергії адсорбції до оптимальних), <strong>пригнічення участі ґраткового кисню для стабілізації активних центрів</strong> (Sr–Ru–Ir) та <strong>керування селективністю щодо продуктів за допомогою різноманітних центрів зв’язування</strong> (Ag/Cu для етанолу) до тези <strong>«енергій адсорбції недостатньо»</strong> відображає перехід галузі від термодинамічних дескрипторів до кінетики / реалістичності робочих умов.</li>
+<li>Після заснування власної групи Voznyy приділяє велику увагу <strong>надійності вимірювань</strong> (настанови щодо визначення сечовини, планки похибок у NRR) — це болюча проблема електрохімії азоту.</li>
+<li>Поєднання обчислювального скринінгу (OC22, хінони для ECC) з машинним навчанням (ML; <a href="#ml">Машинне навчання</a>) — це шлях, яким він поширює «пошук матеріалів» на молекулярні системи.</li>
 </ol>

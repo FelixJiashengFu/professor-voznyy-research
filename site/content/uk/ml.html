@@ -1,154 +1,154 @@
 <blockquote>
-<p>标记 Legend：<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> 已对照摘要核实 · <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 教科书背景 · <span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 推断/待核实。</p>
+<p>Позначки: <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> перевірено за анотацією · <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> довідка з підручника · <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> припущення / не перевірено.</p>
 </blockquote>
-<p>这是 Voznyy <strong>独立课题组（2018–）的主轴</strong>。CV 中列出的研究概述首条即"用图卷积网络预测态密度与本征矢、晶体材料的机器学习力场、缺陷与缺陷容忍"。他在 U of T 新闻中把传统量子化学称为"computing by brute force"，目标是<strong>用 ML 把筛选提速约 1000 倍</strong>，从而"更快、更有把握地开始合成新材料"（<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News, 2023</a>）。</p>
-<p>近年他的 ML 工作呈现一条清晰主线：<strong>从"把 DFT 数据拟合得更好"转向"追问 ML 为什么在某些性质上失败"</strong>，并提出把量子力学信息（轨道电荷、哈密顿量、PDOS）显式注入模型。</p>
+<p>Для Voznyy це <strong>головний напрям власної дослідницької групи (з 2018 р.)</strong>. Перший пункт переліку напрямів досліджень у CV (резюме) — «прогнозування густини станів і власних векторів за допомогою графових згорткових нейронних мереж, силові поля на основі машинного навчання для кристалічних матеріалів, дефекти та толерантність до дефектів». У матеріалі U of T News він назвав традиційну квантову хімію обчисленнями «грубою силою» (computing by brute force); <strong>модель машинного навчання (ML) його команди виконує ці розрахунки в 1000 разів швидше</strong>, що дає змогу «раніше почати фізично створювати ці матеріали з більшою впевненістю, що вони працюватимуть» (<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News, 2023</a>).</p>
+<p>Останніми роками в його роботах з ML простежується чітка лінія: <strong>перехід від «точнішого апроксимування даних теорії функціонала густини (DFT)» до питання «чому для деяких властивостей ML зазнає невдачі»</strong>; він також пропонує явно вбудовувати в моделі квантовомеханічну інформацію — орбітальні заряди, гамільтоніан, проєкційну густину станів (PDOS).</p>
 <hr>
-<h2 id="ml-s1">0. 路线图 · Roadmap</h2>
-<pre><code>2019  ML 在环优化 QD 合成 (ACS Nano)
-2020  主动学习 CO2 催化剂 (Nature, 合作)  ·  晶体位点特征嵌入 (Matter, 合作)
-2021  综述：应用 ML 开发下一代功能材料 (AFM)
-2023  应变数据增强→ML 几何优化 (Patterns) · 无约束正极筛选+类别平衡 (Adv Theory Simul)
-      直接带隙材料 ML (Comput Mater Sci) · 可解释半导体发现 (npj, 合作) · OC22 (ACS Catal, 合作)
-2024  ML 力场的稳定性与可迁移性 (Digital Discovery)
-2025  GNN 性质预测器反演为分子生成器 (Nat Commun) · 广义力训练原子电荷 (preprint)
-2026  ProDosNet 电子指纹 (PRX Intelligence) · 化学连续性的幻觉/周期表离散性 (preprint)
-      Δ-学习基线悖论 (preprint) · 半经验轨道电荷多任务 MLIP (arXiv) · 蓝光 OLED 磷光体筛选 (ChemRxiv)
-      QM9 ωB97M-V 数据集 (Zenodo)
+<h2 id="ml-s1">0. Хронологія</h2>
+<pre><code>2019  оптимізація синтезу квантових точок (QD) з ML у циклі (ACS Nano)
+2020  активне навчання для пошуку каталізаторів для CO2 (Nature, спільна стаття)  ·  векторне подання ознак кристалічних позицій (Matter, спільна стаття)
+2021  огляд: застосування ML для розроблення функціональних матеріалів нового покоління (AFM)
+2023  аугментація даних деформаціями → ML-оптимізація геометрії (Patterns) · скринінг катодних матеріалів без обмежень + балансування класів (Adv Theory Simul)
+      ML для прямозонних матеріалів (Comput Mater Sci) · інтерпретовний пошук напівпровідників (npj, спільна стаття) · OC22 (ACS Catal, спільна стаття)
+2024  стабільність і переносимість ML-силових полів (Digital Discovery)
+2025  GNN-предиктори властивостей, обернені на генератори молекул (Nat Commun) · навчання моделей атомних зарядів через узагальнену силу (препринт)
+2026  електронні відбитки ProDosNet (PRX Intelligence) · ілюзія хімічної неперервності / дискретність періодичної системи (препринт)
+      парадокс базової моделі в Δ-навчанні (препринт) · багатозадачні MLIP з напівемпіричними орбітальними зарядами (arXiv) · скринінг фосфоресцентних емітерів для синіх OLED (ChemRxiv)
+      набір даних QM9 ωB97M-V (Zenodo)
 </code></pre>
 <hr>
-<h2 id="ml-s2">1. 晶体图神经网络基础 · Crystal GNN basics <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h2>
-<p>把晶体表示成图 $G=(V,E)$：节点 = 原子（特征：元素、电负性、半径…），边 = 截断半径内的近邻（特征：距离的高斯展开 $e_k(d) = \exp[-(d-\mu_k)^2/\sigma^2]$）。</p>
-<p><strong>CGCNN 型卷积</strong>（Xie &amp; Grossman 2018）：</p>
+<h2 id="ml-s2">1. Основи графових нейронних мереж (GNN) для кристалів <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h2>
+<p>Кристал подають як граф $G=(V,E)$: вузли = атоми (ознаки: елемент, електронегативність, радіус…), ребра = сусіди в межах радіуса відсікання (ознаки: розклад відстані за гауссовими функціями $e_k(d) = \exp[-(d-\mu_k)^2/\sigma^2]$).</p>
+<p><strong>Згортка типу CGCNN</strong> (Xie &amp; Grossman 2018):</p>
 <p>$$\mathbf v_i^{(t+1)} = \mathbf v_i^{(t)} + \sum_{j,k}\sigma\!\left(\mathbf z_{(i,j)_k}\mathbf W_f + \mathbf b_f\right)\odot g\!\left(\mathbf z_{(i,j)_k}\mathbf W_s + \mathbf b_s\right),\quad \mathbf z_{(i,j)_k} = \mathbf v_i\oplus\mathbf v_j\oplus\mathbf u_{(i,j)_k}$$</p>
-<p>一般的<strong>消息传递</strong>框架：</p>
+<p>Загальна схема <strong>передавання повідомлень</strong>:</p>
 <p>$$\mathbf m_i^{(t)} = \sum_{j\in\mathcal N(i)} M_t(\mathbf h_i^{(t)},\mathbf h_j^{(t)},\mathbf e_{ij}),\qquad \mathbf h_i^{(t+1)} = U_t(\mathbf h_i^{(t)},\mathbf m_i^{(t)}),\qquad \hat y = R(\{\mathbf h_i^{(T)}\})$$</p>
-<p>读出 $R$ 通常是求和/平均池化。<strong>求和池化</strong>天然保证总能的<strong>广延性</strong>：$E=\sum_i E_i$。</p>
+<p>Зчитування (readout) $R$ — зазвичай сумарне або середнє агрегування (pooling). <strong>Сумарне агрегування</strong> природно забезпечує <strong>екстенсивність</strong> повної енергії: $E=\sum_i E_i$.</p>
 <hr>
-<h2 id="ml-s3">2. 电子结构指纹：ProDosNet</h2>
-<p><strong><a href="https://doi.org/10.1103/g86f-dn26" target="_blank" rel="noopener">Neporozhnii et al., <em>PRX Intelligence</em> 2026 — Navigating the Materials Space with Machine-Learning-Generated Electronic Fingerprints</a></strong>（预印本 <a href="https://doi.org/10.26434/chemrxiv-2023-j1szt-v2" target="_blank" rel="noopener">ChemRxiv 2023</a>；Voznyy 通讯）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="ml-s3">2. Відбитки електронної структури: ProDosNet</h2>
+<p><strong><a href="https://doi.org/10.1103/g86f-dn26" target="_blank" rel="noopener">Neporozhnii et al., <em>PRX Intelligence</em> 2026 — Navigating the Materials Space with Machine-Learning-Generated Electronic Fingerprints</a></strong> (препринт: <a href="https://doi.org/10.26434/chemrxiv-2023-j1szt-v2" target="_blank" rel="noopener">ChemRxiv 2023</a>; Voznyy — автор для листування) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>问题：在已知优秀材料"附近"找新材料需要相似度度量；<strong>结构指纹常常不能转化为性质相似</strong>；电子指纹（DOS、能带）更好，但对 &gt;100,000 种材料逐一计算太贵；</li>
-<li><strong>ProDosNet</strong>：在<strong>原子分辨 + 轨道分辨的投影态密度（PDOS）</strong>上训练的图卷积网络，以极低成本预测电子结构；</li>
-<li>为 <strong>Materials Project 全部化合物</strong>生成 PDOS 指纹，并按轨道分辨 PDOS 相似度聚类；</li>
-<li>演示可找到<strong>电子性质相似但结构截然不同</strong>的材料，用于光伏、催化和电池。</li>
+<li>проблема: щоб шукати нові матеріали «поблизу» відомих високоефективних, потрібна міра подібності; <strong>подібність структурних відбитків часто не означає подібності властивостей</strong>; електронні відбитки — густина станів (DOS) і зонна структура — кращі, але розраховувати їх для кожного з &gt;100,000 матеріалів надто дорого;</li>
+<li><strong>ProDosNet</strong>: графова згорткова мережа, навчена на <strong>проєкційній густині станів (PDOS) з розділенням за атомами та за орбіталями</strong>, яка прогнозує електронну структуру з надзвичайно малими витратами;</li>
+<li>для <strong>всіх сполук Materials Project</strong> згенеровано PDOS-відбитки, а сполуки кластеризовано за подібністю PDOS з розділенням за орбіталями;</li>
+<li>показано, що так можна знаходити матеріали <strong>з подібними електронними властивостями, але зовсім різною структурою</strong> — для фотовольтаїки, каталізу та акумуляторів.</li>
 </ul>
-<p>相关项目页：<a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Lawson Climate Institute 项目 "Accelerated discovery of battery materials using ML-predicted PDOS"</a>（博士生 Ihor Neporozhnii）。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> PDOS 定义：</p>
+<p>Сторінка пов’язаного проєкту: <a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Lawson Climate Institute — «Accelerated discovery of battery materials using ML-predicted projected density of states»</a> (аспірант Ihor Neporozhnii).</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Визначення PDOS:</p>
 <p>$$g_{i,l}(E) = \sum_{n,\mathbf k} w_{\mathbf k}\,\big|\langle \phi_{i,l}|\psi_{n\mathbf k}\rangle\big|^2\,\delta(E-\varepsilon_{n\mathbf k})$$</p>
-<p>实际中 $\delta$ 用高斯展宽，并离散成能量网格上的向量；两种材料的相似度可用余弦相似度 $\cos\theta = \frac{\mathbf g_A\cdot\mathbf g_B}{\|\mathbf g_A\|\|\mathbf g_B\|}$ 或 Wasserstein（推土机）距离，后者对能量平移更稳健。<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> ProDosNet 实际采用的相似度度量和聚类算法请查原文。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 为什么电子指纹更好：许多功能（光吸收、催化 d 带中心、正极氧化还原）直接由带边附近特定元素特定轨道的态决定，而这些态可以在结构完全不同的化合物中出现。</p>
+<p>На практиці $\delta$ замінюють гауссовим розширенням і дискретизують на енергетичній сітці, отримуючи вектор; подібність двох матеріалів можна оцінювати косинусною подібністю $\cos\theta = \frac{\mathbf g_A\cdot\mathbf g_B}{\|\mathbf g_A\|\|\mathbf g_B\|}$ або відстанню Wasserstein (earth mover’s distance), причому друга стійкіша до зсувів за енергією. <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Яку саме міру подібності та який алгоритм кластеризації використовує ProDosNet, див. в оригінальній статті.</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Чому електронні відбитки кращі: багато функціональних властивостей (оптичне поглинання, центр d-зони в каталізі, окисно-відновні процеси в катоді) безпосередньо визначаються станами певних орбіталей певних елементів поблизу країв зон, а такі стани можуть з’являтися в сполуках із зовсім різною структурою.</p>
 <hr>
-<h2 id="ml-s4">3. 不需要先知道平衡结构：应变增强与几何优化</h2>
-<p><strong><a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Dinic &amp; Voznyy et al., <em>Patterns</em> 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="ml-s4">3. Без попереднього знання рівноважної структури: аугментація даних деформаціями та оптимізація геометрії</h2>
+<p><strong><a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Dinic et al., <em>Patterns</em> 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>现有 ML 模型需要<strong>已优化的平衡结构</strong>才能准确预测形成能，而新材料的平衡结构未知、需昂贵优化 → 筛选瓶颈；</li>
-<li>用现成的<strong>弹性数据</strong>对数据集做增强，让模型学习<strong>晶体能量对全局应变的响应</strong>；</li>
-<li>全局应变的加入也改善了模型对<strong>局部应变</strong>的理解，显著提高畸变结构的能量预测精度；</li>
-<li>据此构建 <strong>ML 几何优化器</strong>，改善了原子位置被扰动的结构的形成能预测。</li>
-<li>新闻稿补充：在多伦多大学 SciNet 的 Niagara 超算上计算，NSERC 资助，"能让晶体结构弛豫到更稳定构型"（<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News</a>）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>。</li>
+<li>наявні ML-моделі точно прогнозують енергію утворення лише для <strong>оптимізованої рівноважної структури</strong>, а рівноважна структура нових матеріалів невідома і потребує дорогої оптимізації → вузьке місце скринінгу;</li>
+<li>набір даних аугментовано наявними <strong>даними про пружні властивості</strong>, щоб модель навчилася <strong>відгуку енергії кристала на глобальну деформацію</strong>;</li>
+<li>додавання глобальної деформації покращило й розуміння моделлю <strong>локальної деформації</strong>, що значно підвищило точність прогнозування енергії спотворених структур;</li>
+<li>на цій основі побудовано <strong>ML-оптимізатор геометрії</strong>, який покращив прогнозування енергії утворення для структур зі збуреними положеннями атомів.</li>
+<li>Доповнення з прес-релізу: розрахунки виконано на суперкомп’ютері Niagara центру SciNet Торонтського університету, за фінансування Ради з природничих та інженерних досліджень Канади (NSERC); метод «дає змогу моделі релаксувати кристалічну структуру до її стабільнішої конфігурації» (<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News</a>) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 线弹性能量（Voigt 记号）：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Енергія в наближенні лінійної пружності (нотація Фойгта):</p>
 <p>$$E(\boldsymbol\varepsilon) \approx E_0 + \frac{V_0}{2}\,\boldsymbol\varepsilon^{\mathsf T}\mathbf C\,\boldsymbol\varepsilon$$</p>
-<p>已知弹性张量 $\mathbf C$ 就能为任意小应变 $\boldsymbol\varepsilon$ 生成"免费"的能量标签。有了可微的 $\hat E(\mathbf r,\mathbf h)$（$\mathbf h$ 为晶格矩阵），几何优化即梯度下降：</p>
+<p>Знаючи тензор пружності $\mathbf C$, можна для будь-якої малої деформації $\boldsymbol\varepsilon$ отримати «безкоштовні» мітки енергії. Маючи диференційовну функцію $\hat E(\mathbf r,\mathbf h)$ ($\mathbf h$ — матриця ґратки), оптимізацію геометрії зводять до градієнтного спуску:</p>
 <p>$$\mathbf F_i = -\frac{\partial\hat E}{\partial\mathbf r_i},\qquad \boldsymbol\sigma = \frac{1}{V}\frac{\partial\hat E}{\partial\boldsymbol\varepsilon},\qquad \mathbf r_i \leftarrow \mathbf r_i + \alpha\,\mathbf F_i$$</p>
 <hr>
-<h2 id="ml-s5">4. 正极材料筛选与类别不平衡</h2>
+<h2 id="ml-s5">4. Скринінг катодних матеріалів і незбалансованість класів</h2>
 <p><strong><a href="https://doi.org/10.1002/adts.202300081" target="_blank" rel="noopener">Dinic &amp; Voznyy, <em>Adv. Theory Simul.</em> 2023 — Unconstrained ML Screening for New Li-Ion Cathode Materials Enhanced by Class Balancing</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>以往模型训练时同时用锂化和未锂化结构，等于"复现已知"，无法推广到锂化结构未知的材料；</li>
-<li>训练<strong>无需显式锂化结构即可预测锂化电压</strong>的模型；</li>
-<li>新增 DFT 数据中<strong>最有价值的是 Li 结合不利的材料</strong>（原始数据集缺这一类）→ 类别平衡；</li>
-<li>在比以往研究多一个数量级的材料中筛选，DFT 验证最佳候选；加上稳定性与电导约束，预测 <strong>572 种电压 &gt; 3.5 V</strong> 的材料，其中一些<strong>不基于常规过渡金属</strong>。</li>
+<li>попередні моделі під час навчання використовували водночас літійовані та нелітійовані структури, що зводилося до «відтворення відомого» й не узагальнювалося на матеріали з невідомою літійованою структурою;</li>
+<li>навчено модель, яка <strong>прогнозує напругу літіювання без явної літійованої структури</strong>;</li>
+<li>серед нових даних DFT <strong>найціннішими виявилися матеріали з несприятливим зв’язуванням Li</strong> (у вихідному наборі даних такого класу бракувало) → балансування класів;</li>
+<li>скринінг охопив на порядок більше матеріалів, ніж попередні дослідження, а найкращих кандидатів перевірено за допомогою DFT; з урахуванням обмежень щодо стабільності та провідності передбачено <strong>572 матеріали з напругою &gt;3.5 В</strong>, деякі з яких <strong>не базуються на звичайних перехідних металах</strong>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 正极电压公式见 <a href="#batteries-voltage">Акумулятори</a>。类别不平衡的标准处理：加权损失 $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$，$w_c\propto 1/n_c$；或过采样少数类。本文的做法是<strong>主动补算</strong>少数类数据，这在数据可由计算生成的领域尤其有效。</p>
-<p>相关：直接带隙发光/光伏材料的 ML 发现 <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic &amp; Voznyy, <em>Comput. Mater. Sci.</em> 2023</a>；综述 <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>；可解释的半导体 ML 发现 <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>。</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Формулу напруги катода див. <a href="#batteries-voltage">Акумулятори</a>. Стандартні способи боротьби з незбалансованістю класів: зважена функція втрат $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$, $w_c\propto 1/n_c$; або надвибірка (oversampling) міноритарного класу. У цій роботі натомість <strong>цілеспрямовано розраховують додаткові</strong> дані для міноритарного класу, що особливо ефективно в галузях, де дані можна генерувати розрахунками.</p>
+<p>Пов’язані роботи: ML-пошук прямозонних світловипромінювальних і фотовольтаїчних матеріалів <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic et al., <em>Comput. Mater. Sci.</em> 2023</a>; огляд <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span> (підсумовує ML-пошук матеріалів для оптоелектроніки, акумуляторів і електрокаталізу, а також методи, виклики й тенденції); векторне подання ознак кристалічних позицій для дослідження великого хімічного простору <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>; інтерпретовний ML-пошук напівпровідників <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>.</p>
 <hr>
-<h2 id="ml-s6">5. 机器学习力场 MLFF / MLIP</h2>
-<h3 id="ml-s7">5.1 基本形式 <span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span></h3>
+<h2 id="ml-s6">5. Силові поля та міжатомні потенціали на основі машинного навчання (MLFF / MLIP)</h2>
+<h3 id="ml-s7">5.1 Базова форма <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span></h3>
 <p>$$E = \sum_i \varepsilon_\theta(\mathcal N_i),\qquad \mathbf F_i = -\nabla_{\mathbf r_i}E,\qquad \mathcal L = \lambda_E\,\big(E-\hat E\big)^2 + \frac{\lambda_F}{3N}\sum_i\big\|\mathbf F_i-\hat{\mathbf F}_i\big\|^2$$</p>
-<p>等变网络满足 $f(\mathbf R\mathbf x) = \mathbf R f(\mathbf x)$（向量输出随旋转一起转），对力/偶极等矢量性质天然正确。</p>
-<h3 id="ml-s8">5.2 稳定性与可迁移性</h3>
-<p><strong><a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Duangdangchote &amp; Voznyy et al., <em>Digital Discovery</em> 2024 — Stability and transferability of MLFFs for MD applications</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>：为 MLFF-MD 基准测试 GNN 模型，<strong>引入超越常规力/能量误差的新指标</strong>；以锂离子导体为例，目标是扩大电池离子导体的筛选。</p>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 为什么力误差小 ≠ MD 好：MD 是长时间积分，模型在训练分布之外（高温、罕见构型）一旦给出非物理的吸引力，轨迹就会"爆炸"（原子坍缩）。所以需要<strong>稳定性</strong>（无崩溃运行时长）和<strong>可观测量</strong>（扩散系数、RDF）层面的评估。离子电导由 MD 计算：</p>
+<p>Еквіваріантні мережі задовольняють умову $f(\mathbf R\mathbf x) = \mathbf R f(\mathbf x)$ (векторний вихід повертається разом з обертанням входу), тож для векторних властивостей, як-от сили чи дипольні моменти, вони коректні за самою побудовою.</p>
+<h3 id="ml-s8">5.2 Стабільність і переносимість</h3>
+<p><strong><a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Duangdangchote &amp; Voznyy et al., <em>Digital Discovery</em> 2024 — Stability and transferability of MLFFs for MD applications</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>: порівняльне тестування моделей GNN для молекулярної динаміки (MD) з MLFF; <strong>запроваджено нові метрики, що виходять за межі звичайних похибок сил / енергії</strong>; приклад — літій-іонні провідники, мета — розширити скринінг іонних провідників для акумуляторів.</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Чому мала похибка сил ≠ добра MD: MD — це інтегрування на довгих проміжках часу, і щойно модель поза навчальним розподілом (висока температура, рідкісні конфігурації) видає нефізичне притягання, траєкторія «вибухає» (атоми колапсують). Тому потрібне оцінювання на рівні <strong>стабільності</strong> (тривалість симуляції без збою) і <strong>спостережуваних величин</strong> (коефіцієнт дифузії, радіальна функція розподілу — RDF). Іонну провідність обчислюють за допомогою MD:</p>
 <p>$$D = \lim_{t\to\infty}\frac{\langle|\mathbf r(t)-\mathbf r(0)|^2\rangle}{6t},\qquad \sigma = \frac{n q^2 D}{k_BT\,H_R},\qquad D(T) = D_0 e^{-E_a/k_BT}$$</p>
-<p>（$H_R$：Haven 比）。相关会议摘要：材料图网络辅助发现固态电解质 <a href="https://doi.org/10.1149/ma2023-01452471mtgabs" target="_blank" rel="noopener">ECS 2023</a>。</p>
-<h3 id="ml-s9">5.3 用电子结构做多任务：半经验轨道电荷</h3>
+<p>($H_R$ — відношення Haven). Пов’язані тези доповіді: пошук твердих електролітів за допомогою графових мереж для матеріалів <a href="https://doi.org/10.1149/ma2023-01452471mtgabs" target="_blank" rel="noopener">ECS 2023</a>.</p>
+<h3 id="ml-s9">5.3 Багатозадачне навчання на електронній структурі: напівемпіричні орбітальні заряди</h3>
 <p><strong><a href="https://doi.org/10.48550/arxiv.2605.24073" target="_blank" rel="noopener">Neporozhnii et al., arXiv 2026 — Multitask learning with semiempirical orbital charges enables sample-efficient MLIPs</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>在完整哈密顿量上多任务训练效果好，但其规模随原子数<strong>平方</strong>增长，大数据集不可行；</li>
-<li>改用<strong>轨道分辨的半经验电荷</strong>（<strong>GFN1-xTB</strong>，随原子数<strong>线性</strong>增长）作为辅助任务，并实现专门的<strong>等变</strong>电荷预测模型；</li>
-<li>相对仅能量基线，能量 MAE <strong>降低 58%</strong>，<strong>数据需求减少 5 倍</strong>；相对更强的能量+力联合训练基线，仍降低 <strong>12%</strong>；</li>
-<li>匹配或优于用昂贵 DFT 原子电荷训练的模型；潜空间自发<strong>按化学性质聚类金属</strong>；电荷只在训练时需要，推理效率不变。</li>
+<li>багатозадачне навчання на повному гамільтоніані дає добрі результати, але розмір гамільтоніана зростає <strong>квадратично</strong> з кількістю атомів, тож для великих наборів даних це нездійсненно;</li>
+<li>натомість як допоміжну задачу використано <strong>напівемпіричні заряди з розділенням за орбіталями</strong> (<strong>GFN1-xTB</strong>, їхня кількість зростає з кількістю атомів <strong>лінійно</strong>) і реалізовано спеціальну <strong>еквіваріантну</strong> модель прогнозування зарядів;</li>
+<li>порівняно з базовою моделлю, навченою лише на енергіях, середня абсолютна похибка (MAE) енергії <strong>знижується на 58%</strong>, а <strong>потреба в даних зменшується в 5 разів</strong>; порівняно із сильнішою базовою моделлю, яку навчають спільно на енергіях і силах, зниження все ще становить <strong>12%</strong>;</li>
+<li>результати на рівні моделей, навчених на дорогих атомних зарядах DFT, або кращі; у латентному просторі метали спонтанно <strong>кластеризуються за хімічними властивостями</strong>; заряди потрібні лише під час навчання, тож ефективність інференсу не змінюється.</li>
 </ul>
-<h3 id="ml-s10">5.4 用"广义力"训练原子电荷</h3>
+<h3 id="ml-s10">5.4 Навчання моделей атомних зарядів через «узагальнену силу»</h3>
 <p><strong><a href="https://doi.org/10.26434/chemrxiv-2025-p3wd5" target="_blank" rel="noopener">Davis &amp; Voznyy et al., ChemRxiv 2025 — Training Models of Atomic Charge by Predicting a Generalized Force</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>提议<strong>扰动原子电荷</strong>以增加训练数据多样性，并用相应的<strong>能量导数</strong>标注原子；这些原子级标签<strong>恰好等于概念 DFT 中定义的电负性</strong>；</li>
-<li>构建两原子晶胞的晶体数据集，<strong>施加外势</strong>控制原子间电荷转移；使外势形式与电荷划分方案匹配，从外势强度算出电负性差，观察到它与电荷转移<strong>近线性</strong>；</li>
-<li>线性回归拟合这些电负性差，即得<strong>电荷平衡（QEq）模型</strong>参数。</li>
+<li>запропоновано <strong>збурювати атомні заряди</strong>, щоб урізноманітнити навчальні дані, і позначати атоми відповідними <strong>похідними енергії</strong>; ці мітки на рівні атомів <strong>точно дорівнюють електронегативності, визначеній у концептуальній DFT</strong>;</li>
+<li>побудовано набір даних кристалів із двоатомними елементарними комірками, у яких перенесення заряду між атомами контролюють, <strong>прикладаючи зовнішній потенціал</strong>; узгодивши форму зовнішнього потенціалу зі схемою розподілу заряду між атомами, з величини потенціалу обчислюють різницю електронегативностей і спостерігають її <strong>майже лінійну</strong> залежність від перенесення заряду;</li>
+<li>лінійна регресія цих різниць електронегативностей безпосередньо дає параметри <strong>моделі зрівноваження зарядів (QEq)</strong>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 概念 DFT 与 QEq：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Концептуальна DFT і QEq:</p>
 <p>$$\mu = \left(\frac{\partial E}{\partial N}\right)_{v} = -\chi,\qquad \eta = \left(\frac{\partial^2E}{\partial N^2}\right)_{v}$$</p>
 <p>$$E(\{q\}) = \sum_i\left(\chi_i q_i + \tfrac12 J_i q_i^2\right) + \sum_{i&lt;j}J_{ij}q_iq_j,\quad \text{s.t.}\ \sum_i q_i = Q \;\Rightarrow\; \chi_i + J_iq_i + \sum_{j\ne i}J_{ij}q_j = \lambda\ (\forall i)$$</p>
-<p>即<strong>电负性均衡原理</strong>。对两原子体系 $q_A=-q_B=q$，平衡条件给出 $\chi_A-\chi_B = -(J_A+J_B-2J_{AB})\,q$，<strong>电负性差与电荷转移呈线性</strong>——正是摘要观察到的"近线性关系"，斜率即可回归出硬度参数。</p>
+<p>Це <strong>принцип вирівнювання електронегативностей</strong>. Для двоатомної системи з $q_A=-q_B=q$ умова рівноваги дає $\chi_A-\chi_B = -(J_A+J_B-2J_{AB})\,q$, тобто <strong>різниця електронегативностей лінійно залежить від перенесення заряду</strong> — це саме та «майже лінійна залежність», про яку йдеться в анотації, а з нахилу регресією можна визначити параметри жорсткості.</p>
 <hr>
-<h2 id="ml-s11">6. ML 的"天花板"：周期表的离散性</h2>
-<p><strong><a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk" target="_blank" rel="noopener">Wang … Voznyy, ChemRxiv 2025 — How the Discreteness of the Periodic Table Undermines ML Predictions</a></strong>；扩展版 <strong><a href="https://doi.org/10.21203/rs.3.rs-10463738/v1" target="_blank" rel="noopener">Voznyy et al., Research Square 2026 — The Illusion of Chemical Continuity Limits ML Generalization</a></strong>（<a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk/v2" target="_blank" rel="noopener">ChemRxiv v2</a>）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="ml-s11">6. «Стеля» ML: дискретність періодичної системи</h2>
+<p><strong><a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk" target="_blank" rel="noopener">Wang … Voznyy, ChemRxiv 2025 — How the Discreteness of the Periodic Table Undermines ML Predictions</a></strong>; розширена версія — <strong><a href="https://doi.org/10.21203/rs.3.rs-10463738/v1" target="_blank" rel="noopener">Voznyy et al., Research Square 2026 — The Illusion of Chemical Continuity Limits ML Generalization</a></strong> (<a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk/v2" target="_blank" rel="noopener">ChemRxiv v2</a>) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>材料信息学的"中心教条"——<strong>标度假说</strong>：化学空间是连续流形，数据足够多时深度学习可逼近任意构效关系；</li>
-<li>形成能等热力学性质已接近 DFT 精度，但<strong>带隙预测存在不随数据收敛的误差地板（约 0.4 eV）</strong>；</li>
-<li>用二元半导体数据集和最先进的 GNN（含 coGN 与基础模型嵌入）分析根因：<strong>总能景观平滑可迁移，而带隙流形在拓扑上是不连通的</strong>；</li>
-<li>因此<strong>加大数据集不能改善预测</strong>，反而出现<strong>负学习</strong>：增加训练集的结构多样性（例如把岩盐数据加进闪锌矿模型）会<strong>降低</strong>对未见化学的预测精度；</li>
-<li>根源在于<strong>原子轨道的离散量子化和由此导致的能带交叉</strong>，它在性质曲面上制造<strong>不可微的尖点</strong>；</li>
-<li>结论：对原子坐标的简单回归无法解决本征值现象的内在不连续性，需要更深入地整合量子力学，例如<strong>直接把哈密顿量作为描述符</strong>。</li>
+<li>«центральна догма» інформатики матеріалів — <strong>гіпотеза масштабування</strong>: хімічний простір є неперервним многовидом, і за достатньої кількості даних глибоке навчання може апроксимувати будь-який зв’язок «структура — властивість»;</li>
+<li>для термодинамічних властивостей, як-от енергія утворення, уже досягнуто точності, близької до DFT, але <strong>прогнози ширини забороненої зони мають нижню межу похибки (близько 0.4 еВ), яка не зменшується з додаванням даних</strong>;</li>
+<li>першопричину проаналізовано на наборі даних бінарних напівпровідників із найсучаснішими GNN (зокрема coGN і векторними поданнями фундаментальних моделей): <strong>ландшафт повної енергії гладкий і добре переноситься, тоді як многовид ширини забороненої зони топологічно незв’язний</strong>;</li>
+<li>тому <strong>збільшення набору даних не покращує прогнозів</strong>, натомість виникає <strong>негативне навчання</strong>: підвищення структурної різноманітності навчальної вибірки (наприклад, додавання даних для структури кам’яної солі до моделі для сфалериту) <strong>знижує</strong> точність прогнозування для хімічних систем, яких модель не бачила;</li>
+<li>корінь проблеми — <strong>дискретне квантування атомних орбіталей і зумовлені ним перетини зон</strong>, які створюють на поверхні властивості <strong>недиференційовні вістря</strong>;</li>
+<li>висновок: проста регресія за координатами атомів не може подолати внутрішньої розривності явищ, що визначаються власними значеннями; потрібна глибша інтеграція квантової механіки, наприклад <strong>використання гамільтоніана безпосередньо як дескриптора</strong>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 用一行数学理解"尖点"：带隙 $E_g(\mathbf x) = \min_{\mathbf k}\varepsilon_c(\mathbf k;\mathbf x) - \max_{\mathbf k}\varepsilon_v(\mathbf k;\mathbf x)$。当两条能带（例如 Γ 谷与 X 谷）随组成 $\mathbf x$ 交叉时，</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> «Вістря» в одному рядку математики: ширина забороненої зони $E_g(\mathbf x) = \min_{\mathbf k}\varepsilon_c(\mathbf k;\mathbf x) - \max_{\mathbf k}\varepsilon_v(\mathbf k;\mathbf x)$. Коли дві зони (наприклад, Γ-долина та X-долина) перетинаються зі зміною складу $\mathbf x$,</p>
 <p>$$E_g(\mathbf x) = \min\big(a(\mathbf x),\,b(\mathbf x)\big)$$</p>
-<p>即使 $a,b$ 都光滑，$\min$ 在 $a=b$ 处<strong>不可导</strong>（直接→间接带隙转变）。而总能是对所有占据态求和（再加双计数项），交叉时两条带的贡献连续交换，<strong>总能仍然光滑</strong>。这正是"总能好学、带隙难学"的数学原因。</p>
+<p>Навіть якщо обидві функції $a,b$ гладкі, $\min$ у точці $a=b$ <strong>не має похідної</strong> (перехід від прямої до непрямої забороненої зони). Натомість повна енергія — це сума за всіма зайнятими станами (плюс доданки подвійного врахування); під час перетину внески двох зон неперервно міняються місцями, і <strong>повна енергія залишається гладкою</strong>. Саме в цьому математична причина того, що «повну енергію навчитися легко, а ширину забороненої зони — важко».</p>
 <hr>
-<h2 id="ml-s12">7. Δ-学习：更好的基线反而更差？</h2>
+<h2 id="ml-s12">7. Δ-навчання: краща базова модель — гірший результат?</h2>
 <p><strong><a href="https://doi.org/10.21203/rs.3.rs-11733069/v1" target="_blank" rel="noopener">Gameel &amp; Voznyy et al., Research Square 2026 — When a better baseline makes delta learning worse</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>Δ-学习在近似基线的残差上训练，常假设"残差越小越好"；作者表明<strong>基于尺度的启发式不足以选择基线</strong>；</li>
-<li>用局部 GNN（<strong>GemNet-T、SchNet</strong>）测试分子总能的基线：把线性基线换成拟合同样元素计数的神经网络，<strong>残差尺度变小，但两个网络的测试误差都变大</strong>，GemNet-T 的误差<strong>翻倍以上</strong>；</li>
-<li>在多种局部结构描述符中，越灵活的基线留下的残差越小、但相对其尺度<strong>越难学</strong>；<strong>半经验基线</strong>残差更大，却改善了域内精度和域外可迁移性；</li>
-<li>训练前用<strong>尺度归一化的图 Dirichlet 粗糙度</strong>刻画差异，它与归一化预测误差同步变化，可作为目标选择的诊断；</li>
-<li>提出<strong>基线互补性</strong>原则：好的基线应当捕获下游架构<strong>难以预测</strong>的那部分贡献。</li>
-<li>配套数据：<strong><a href="https://doi.org/10.5281/zenodo.24203174" target="_blank" rel="noopener">Gameel &amp; Voznyy, Zenodo 2026 — Psi4 total energies of 130,807 QM9 molecules at ωB97M-V/def2-SVPD</a></strong>。</li>
+<li>у Δ-навчанні модель навчають на залишках відносно наближеної базової моделі (baseline), і часто виходять із того, що «менші залишки — краще»; автори показують, що <strong>евристик, які спираються на масштаб, недостатньо для вибору базової моделі</strong>;</li>
+<li>базові моделі для повної енергії молекул протестовано з локальними GNN (<strong>GemNet-T, SchNet</strong>): якщо замінити лінійну базову модель нейронною мережею, навченою на тих самих вхідних даних — кількості атомів кожного елемента, <strong>масштаб залишків зменшується, але тестова похибка обох мереж зростає</strong>, а для GemNet-T похибка <strong>більш ніж подвоюється</strong>;</li>
+<li>для різних локальних структурних дескрипторів що гнучкіша базова модель, то менші залишки вона дає, але відносно свого масштабу ці залишки <strong>важче навчитися передбачати</strong>; <strong>напівемпірична базова модель</strong> дає більші залишки, проте покращує точність у межах домену та переносимість поза доменом;</li>
+<li>ці відмінності ще до навчання характеризують <strong>нормованою на масштаб шорсткістю Діріхле графа</strong>, яка змінюється синхронно з нормованою похибкою прогнозу і може слугувати діагностичним критерієм під час вибору цільової величини;</li>
+<li>запропоновано принцип <strong>комплементарності базової моделі</strong>: добра базова модель має охоплювати ту частину внесків, яку подальшій архітектурі <strong>важко передбачити</strong>.</li>
+<li>Супровідні дані: <strong><a href="https://doi.org/10.5281/zenodo.24203174" target="_blank" rel="noopener">Gameel &amp; Voznyy, Zenodo 2026 — Psi4 total energies of 130,807 QM9 molecules at ωB97M-V/def2-SVPD</a></strong>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 图 Dirichlet 能量（粗糙度）：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Енергія Діріхле графа (шорсткість):</p>
 <p>$$\mathcal E_D(f) = \frac12\sum_{(i,j)\in E} w_{ij}\,(f_i - f_j)^2 = \mathbf f^{\mathsf T}\mathbf L\,\mathbf f$$</p>
-<p>（$\mathbf L$：图拉普拉斯）。按信号方差归一化后，它衡量目标在图上"变化有多剧烈"；局部消息传递网络本质上是低通滤波器，擅长学平滑信号。<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 论文中归一化的确切定义请查原文。</p>
+<p>($\mathbf L$ — лапласіан графа). Після нормування на дисперсію сигналу вона показує, «наскільки різко змінюється» цільова величина на графі; локальні мережі передавання повідомлень по суті є фільтрами низьких частот і добре засвоюють гладкі сигнали. <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Точне визначення нормування див. в оригінальній статті.</p>
 <hr>
-<h2 id="ml-s13">8. 生成：把 GNN 反过来用</h2>
-<p><strong><a href="https://doi.org/10.1038/s41467-025-59439-1" target="_blank" rel="noopener">Therrien, … Voznyy, <em>Nat. Commun.</em> 2025 — Using GNN property predictors as molecule generators</a></strong>（Voznyy 通讯，引用 45）<span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
+<h2 id="ml-s13">8. Генерування: GNN у зворотному напрямку</h2>
+<p><strong><a href="https://doi.org/10.1038/s41467-025-59439-1" target="_blank" rel="noopener">Therrien, … Voznyy, <em>Nat. Commun.</em> 2025 — Using GNN property predictors as molecule generators</a></strong> (Voznyy — автор для листування, 45 цитувань) <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span></p>
 <ul>
-<li>利用神经网络的<strong>可逆性</strong>直接生成具有目标电子性质的分子结构：从随机图或已有分子出发，<strong>固定 GNN 权重，对输入（分子图）做梯度上升</strong>，把它推向目标性质；</li>
-<li>通过精心的图构造<strong>严格执行化合价规则</strong>；</li>
-<li>方法<strong>完全依赖性质预测器</strong>，不需要在分子结构上额外训练生成模型；</li>
-<li>生成具有指定 HOMO–LUMO 能隙（DFT 验证）和指定辛醇-水分配系数 logP 的分子；命中率与最先进生成模型相当或更好，<strong>多样性更高</strong>；</li>
-<li>验证过程中构建了 <strong>1617 个新分子</strong>及其 DFT 性质的数据集，可作为 QM9 训练模型的<strong>分布外测试集</strong>。</li>
+<li>завдяки <strong>оборотності</strong> нейронних мереж безпосередньо генерують молекулярні структури з цільовими електронними властивостями: починаючи з випадкового графа або наявної молекули, <strong>фіксують ваги GNN і виконують градієнтний підйом за входом (молекулярним графом)</strong>, наближаючи його до цільової властивості;</li>
+<li>ретельна побудова графа забезпечує <strong>суворе дотримання правил валентності</strong>;</li>
+<li>метод <strong>повністю спирається на предиктор властивостей</strong> і не потребує додаткового навчання генеративної моделі на молекулярних структурах;</li>
+<li>генерують молекули із заданою енергетичною щілиною HOMO–LUMO (між найвищою зайнятою та найнижчою вакантною молекулярними орбіталями; перевірено за допомогою DFT) і заданим коефіцієнтом розподілу октанол–вода logP; частка влучань порівнянна з показниками найсучасніших генеративних моделей або вища, а <strong>різноманітність більша</strong>;</li>
+<li>під час перевірки створено набір даних із <strong>1617 нових молекул</strong> та їхніх властивостей, розрахованих DFT, який може слугувати <strong>тестовою вибіркою поза розподілом</strong> для моделей, навчених на QM9.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 形式化：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Формалізація:</p>
 <p>$$\mathbf A^*,\mathbf X^* = \arg\min_{\mathbf A,\mathbf X}\big(f_\theta(\mathbf A,\mathbf X) - y^\star\big)^2,\qquad \mathbf X\leftarrow\mathbf X - \eta\,\nabla_{\mathbf X}\mathcal L,\ \ \mathbf A\leftarrow\mathbf A - \eta\,\nabla_{\mathbf A}\mathcal L$$</p>
-<p>离散的邻接矩阵/原子类型需松弛为连续变量（例如 softmax 参数化），每步后投影回满足化合价的图。<span class="ev wa" title="Припущення або не звірено з першоджерелом">Не перевірено</span> 论文的具体松弛与约束构造请查原文。与 DeepDream/对抗样本同源：都是对输入求梯度。</p>
-<h3 id="ml-s14">8.1 OLED 磷光蓝光发射体</h3>
-<p><strong><a href="https://doi.org/10.26434/chemrxiv.15003869/v1" target="_blank" rel="noopener">Davis … Voznyy, ChemRxiv 2026 — Accelerating discovery of phosphorescent blue OLED emitters using chemical foundation models</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>：在从文献提取的实验数据集上，<strong>基于 MLIP 的发射波长预测不逊于经验 ML</strong>；用 MLIP 筛选<strong>数百万分子</strong>寻找蓝光发射；建议虚拟筛选今后聚焦"ML 代理 DFT 流程"而不是直接拟合实验数据的模型。<span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> Ir 配合物的磷光来自强自旋–轨道耦合使 T₁→S₀ 跃迁允许；发射能 ≈ $E(T_1)-E(S_0)$ 可用 ΔSCF（分别优化 T₁ 和 S₀ 几何）计算，这正是 MLIP 能替代 DFT 的环节。</p>
+<p>Дискретні матрицю суміжності / типи атомів доводиться релаксувати до неперервних змінних (наприклад, через параметризацію softmax), а після кожного кроку проєктувати назад на граф, що задовольняє правила валентності. <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span> Конкретну схему релаксації та побудову обмежень див. в оригінальній статті. Метод споріднений із DeepDream / змагальними прикладами: в усіх цих випадках обчислюють градієнт за входом.</p>
+<h3 id="ml-s14">8.1 Фосфоресцентні сині емітери для органічних світлодіодів (OLED)</h3>
+<p><strong><a href="https://doi.org/10.26434/chemrxiv.15003869/v1" target="_blank" rel="noopener">Davis … Voznyy, ChemRxiv 2026 — Accelerating discovery of phosphorescent blue OLED emitters using chemical foundation models</a></strong> <span class="ev ok" title="Звірено з анотацією статті або з офіційною сторінкою">Перевірено</span>: на експериментальному наборі даних, зібраному з літератури, <strong>прогнози довжини хвилі випромінювання на основі MLIP не поступаються емпіричним моделям машинного навчання</strong>; за допомогою MLIP проведено скринінг <strong>мільйонів молекул</strong> у пошуках синього випромінювання; рекомендовано надалі зосередити віртуальний скринінг на «ML-сурогатах DFT-процедур», а не на моделях, що безпосередньо апроксимують експериментальні дані. <span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Фосфоресценція комплексів Ir виникає тому, що сильна спін-орбітальна взаємодія робить перехід T₁→S₀ дозволеним; енергію випромінювання ≈ $E(T_1)-E(S_0)$ можна обчислити як різницю самоузгоджених повних енергій (ΔSCF), окремо оптимізуючи геометрію T₁ і S₀, і саме на цьому етапі MLIP може замінити DFT.</p>
 <hr>
-<h2 id="ml-s15">9. 主动学习与闭环 · Active learning &amp; closed loops <a id="ml-active-learning"></a></h2>
+<h2 id="ml-s15">9. Активне навчання та замкнені цикли <a id="ml-active-learning"></a></h2>
 <ul>
-<li><strong>ML 在环合成</strong>：<a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy, <em>ACS Nano</em> 2019</a>（见 <a href="#qd-s18">Квантові точки §4.5</a>）；</li>
-<li><strong>主动学习发现 CO₂ 催化剂</strong>：<a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong, <em>Nature</em> 2020</a>（见 <a href="#catalysis-s16">Електрокаталіз §3.4</a>）；</li>
-<li>AI+高通量实验加速反应机理发现（特邀报告）<a href="https://doi.org/10.1149/ma2025-01381828mtgabs" target="_blank" rel="noopener">Han … Sargent, ECS 2025</a>。</li>
+<li><strong>синтез з ML у циклі (ML-in-the-loop)</strong>: <a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy, <em>ACS Nano</em> 2019</a> (див. <a href="#qd-s18">Квантові точки §4.5</a>);</li>
+<li><strong>пошук каталізаторів для CO₂ за допомогою активного навчання</strong>: <a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong, <em>Nature</em> 2020</a> (див. <a href="#catalysis-s16">Електрокаталіз §3.4</a>);</li>
+<li>прискорення з’ясування механізмів реакцій за допомогою штучного інтелекту (AI) і високопродуктивних експериментів (запрошена доповідь) <a href="https://doi.org/10.1149/ma2025-01381828mtgabs" target="_blank" rel="noopener">Han … Sargent, ECS 2025</a>.</li>
 </ul>
-<p><span class="ev bg" title="Підручникові знання, а не твердження про цю статтю">Довідка</span> 贝叶斯优化：高斯过程代理给出后验均值 $\mu(\mathbf x)$ 与标准差 $\sigma(\mathbf x)$，用采集函数选下一个实验：</p>
+<p><span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span> Баєсова оптимізація: сурогатна модель на основі гауссового процесу дає апостеріорне середнє $\mu(\mathbf x)$ і стандартне відхилення $\sigma(\mathbf x)$, а наступний експеримент обирають за допомогою функції вибору (acquisition function):</p>
 <p>$$\text{UCB}(\mathbf x) = \mu(\mathbf x) + \kappa\,\sigma(\mathbf x),\qquad \text{EI}(\mathbf x) = (\mu - f^*)\,\Phi(z) + \sigma\,\phi(z),\ \ z = \frac{\mu - f^*}{\sigma}$$</p>
-<p>$\kappa$ 控制"利用 vs 探索"。在自动驾驶实验室（SDL）中，这一循环由机器人执行合成与表征。</p>
+<p>$\kappa$ регулює баланс «використання — дослідження». В автономній лабораторії (SDL) синтез і характеризацію в цьому циклі виконують роботи.</p>
 <hr>
-<h2 id="ml-s16">10. 小结 · Takeaways</h2>
+<h2 id="ml-s16">10. Підсумки</h2>
 <ol>
-<li><strong>数据工程 &gt; 模型堆砌</strong>：应变增强、类别平衡、Δ-学习基线选择，都是在"给模型更合适的学习目标"。</li>
-<li><strong>物理先验回归</strong>：PDOS 指纹、轨道电荷多任务、广义力/电负性、哈密顿量描述符——把量子力学结构显式放回模型。</li>
-<li><strong>诚实的负面结果</strong>：带隙误差地板和负学习指出"大数据"范式的边界，这对整个材料 ML 社区有方法论意义。</li>
+<li><strong>Інженерія даних &gt; нагромадження моделей</strong>: аугментація деформаціями, балансування класів, вибір базової моделі для Δ-навчання — усе це способи «дати моделі доречнішу ціль навчання».</li>
+<li><strong>Повернення фізичних апріорних знань</strong>: PDOS-відбитки, багатозадачне навчання з орбітальними зарядами, узагальнена сила / електронегативність, гамільтоніан як дескриптор — явне повернення квантовомеханічної структури в моделі.</li>
+<li><strong>Чесні негативні результати</strong>: нижня межа похибки для ширини забороненої зони та негативне навчання окреслюють межі парадигми «великих даних», що має методологічне значення для всієї спільноти ML у матеріалознавстві.</li>
 </ol>

@@ -16,15 +16,13 @@
    },
    "en": {
     "label": "Biography",
-    "title": "学术履历",
-    "subtitle": "Academic Biography",
-    "fallback": true
+    "title": "Academic biography",
+    "subtitle": ""
    },
    "uk": {
     "label": "Біографія",
-    "title": "学术履历",
-    "subtitle": "Academic Biography",
-    "fallback": true
+    "title": "Наукова біографія",
+    "subtitle": ""
    }
   },
   {
@@ -38,15 +36,13 @@
    },
    "en": {
     "label": "Quantum dots",
-    "title": "胶体量子点：表面化学、陷阱态与光电器件",
-    "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices",
-    "fallback": true
+    "title": "Colloidal quantum dots: surface chemistry, traps, and optoelectronic devices",
+    "subtitle": ""
    },
    "uk": {
     "label": "Квантові точки",
-    "title": "胶体量子点：表面化学、陷阱态与光电器件",
-    "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices",
-    "fallback": true
+    "title": "Колоїдні квантові точки: хімія поверхні, пастки та оптоелектронні пристрої",
+    "subtitle": ""
    }
   },
   {
@@ -60,15 +56,13 @@
    },
    "en": {
     "label": "Perovskites",
-    "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
-    "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability",
-    "fallback": true
+    "title": "Metal-halide perovskites: defects, dimensionality, and stability",
+    "subtitle": ""
    },
    "uk": {
     "label": "Перовскіти",
-    "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
-    "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability",
-    "fallback": true
+    "title": "Металогалогенідні перовскіти: дефекти, вимірність і стабільність",
+    "subtitle": ""
    }
   },
   {
@@ -82,15 +76,13 @@
    },
    "en": {
     "label": "Catalysis",
-    "title": "电催化与碳捕集：从吸附能到选择性",
-    "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity",
-    "fallback": true
+    "title": "Electrocatalysis and carbon capture: from adsorption energies to selectivity",
+    "subtitle": ""
    },
    "uk": {
     "label": "Електрокаталіз",
-    "title": "电催化与碳捕集：从吸附能到选择性",
-    "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity",
-    "fallback": true
+    "title": "Електрокаталіз та уловлювання вуглецю: від енергій адсорбції до селективності",
+    "subtitle": ""
    }
   },
   {
@@ -104,15 +96,13 @@
    },
    "en": {
     "label": "Machine learning",
-    "title": "机器学习与计算材料发现",
-    "subtitle": "Machine Learning for Materials & Molecular Discovery",
-    "fallback": true
+    "title": "Machine learning and computational materials discovery",
+    "subtitle": ""
    },
    "uk": {
     "label": "Машинне навчання",
-    "title": "机器学习与计算材料发现",
-    "subtitle": "Machine Learning for Materials & Molecular Discovery",
-    "fallback": true
+    "title": "Машинне навчання та обчислювальний пошук нових матеріалів",
+    "subtitle": ""
    }
   },
   {
@@ -126,15 +116,13 @@
    },
    "en": {
     "label": "Batteries",
-    "title": "电池与储能：正极、电解质与界面",
-    "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces",
-    "fallback": true
+    "title": "Batteries and energy storage: cathodes, electrolytes, and interfaces",
+    "subtitle": ""
    },
    "uk": {
     "label": "Акумулятори",
-    "title": "电池与储能：正极、电解质与界面",
-    "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces",
-    "fallback": true
+    "title": "Акумулятори та накопичення енергії: катоди, електроліти та міжфазні межі",
+    "subtitle": ""
    }
   },
   {
@@ -148,15 +136,13 @@
    },
    "en": {
     "label": "Early work",
-    "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
-    "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures",
-    "fallback": true
+    "title": "Early work (2003–2011): electronic theory of alloys, surfaces, and nanostructures",
+    "subtitle": ""
    },
    "uk": {
     "label": "Ранні роботи",
-    "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
-    "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures",
-    "fallback": true
+    "title": "Ранні роботи (2003–2011): електронна теорія твердих розчинів, поверхонь і наноструктур",
+    "subtitle": ""
    }
   },
   {
@@ -170,15 +156,13 @@
    },
    "en": {
     "label": "DFT methods",
-    "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
-    "subtitle": "Methods: Density Functional Theory and how it is used in this body of work",
-    "fallback": true
+    "title": "Computational methods: density functional theory and its use in Voznyy's work",
+    "subtitle": ""
    },
    "uk": {
     "label": "Методи DFT",
-    "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
-    "subtitle": "Methods: Density Functional Theory and how it is used in this body of work",
-    "fallback": true
+    "title": "Обчислювальні методи: теорія функціонала густини та її застосування в роботах Voznyy",
+    "subtitle": ""
    }
   },
   {
@@ -192,15 +176,13 @@
    },
    "en": {
     "label": "Derivations",
-    "title": "数学推导",
-    "subtitle": "Mathematical Derivations",
-    "fallback": true
+    "title": "Mathematical derivations",
+    "subtitle": ""
    },
    "uk": {
-    "label": "Виведення",
-    "title": "数学推导",
-    "subtitle": "Mathematical Derivations",
-    "fallback": true
+    "label": "Математика",
+    "title": "Виведення формул",
+    "subtitle": ""
    }
   },
   {
@@ -214,15 +196,13 @@
    },
    "en": {
     "label": "Key papers",
-    "title": "关键论文逐篇解读",
-    "subtitle": "Annotated Key Papers",
-    "fallback": true
+    "title": "Annotated key papers",
+    "subtitle": ""
    },
    "uk": {
     "label": "Ключові статті",
-    "title": "关键论文逐篇解读",
-    "subtitle": "Annotated Key Papers",
-    "fallback": true
+    "title": "Ключові статті з коментарями",
+    "subtitle": ""
    }
   },
   {
@@ -236,15 +216,13 @@
    },
    "en": {
     "label": "Statistics",
-    "title": "统计",
-    "subtitle": "Statistics",
-    "fallback": true
+    "title": "Statistics",
+    "subtitle": ""
    },
    "uk": {
     "label": "Статистика",
-    "title": "统计",
-    "subtitle": "Statistics",
-    "fallback": true
+    "title": "Статистика",
+    "subtitle": ""
    }
   },
   {
@@ -258,15 +236,13 @@
    },
    "en": {
     "label": "Glossary",
-    "title": "术语表",
-    "subtitle": "Glossary（中 ↔ EN）",
-    "fallback": true
+    "title": "Glossary (Chinese ↔ English)",
+    "subtitle": ""
    },
    "uk": {
     "label": "Глосарій",
-    "title": "术语表",
-    "subtitle": "Glossary（中 ↔ EN）",
-    "fallback": true
+    "title": "Глосарій (китайська ↔ українська ↔ англійська)",
+    "subtitle": ""
    }
   },
   {
@@ -280,15 +256,13 @@
    },
    "en": {
     "label": "Sources",
-    "title": "来源与方法",
-    "subtitle": "Sources & Methodology",
-    "fallback": true
+    "title": "Sources and methodology",
+    "subtitle": ""
    },
    "uk": {
     "label": "Джерела",
-    "title": "来源与方法",
-    "subtitle": "Sources & Methodology",
-    "fallback": true
+    "title": "Джерела та методологія",
+    "subtitle": ""
    }
   }
  ],
@@ -463,7 +437,7 @@
   "QD": {
    "zh": "胶体量子点与纳米晶",
    "en": "Colloidal quantum dots & nanocrystals",
-   "uk": "Колоїдні квантові точки й нанокристали"
+   "uk": "Колоїдні квантові точки та нанокристали"
   },
   "PVK": {
    "zh": "金属卤化物钙钛矿",
@@ -473,7 +447,7 @@
   "CAT": {
    "zh": "电催化与碳捕集",
    "en": "Electrocatalysis & carbon capture",
-   "uk": "Електрокаталіз і вловлювання вуглецю"
+   "uk": "Електрокаталіз та уловлювання вуглецю"
   },
   "BAT": {
    "zh": "电池与储能",
@@ -483,22 +457,22 @@
   "ML": {
    "zh": "机器学习与计算材料发现",
    "en": "Machine learning & computational discovery",
-   "uk": "Машинне навчання й обчислювальний пошук матеріалів"
+   "uk": "Машинне навчання та обчислювальний пошук матеріалів"
   },
   "SURF": {
    "zh": "表面科学与自组装单层",
    "en": "Surface science & SAMs",
-   "uk": "Фізика поверхні та самоорганізовані моношари"
+   "uk": "Наука про поверхню та самоорганізовані моношари"
   },
   "THEORY": {
    "zh": "量子点/石墨烯/合金的电子结构理论",
    "en": "Electronic-structure theory: QDs, graphene, alloys",
-   "uk": "Теорія електронної структури: квантові точки, графен, сплави"
+   "uk": "Теорія електронної структури: квантові точки, графен, тверді розчини"
   },
   "OTHER": {
    "zh": "其他合作",
    "en": "Other collaborations",
-   "uk": "Інші співпраці"
+   "uk": "Інші спільні роботи"
   }
  },
  "repo": "https://github.com/FelixJiashengFu/professor-voznyy-research",
