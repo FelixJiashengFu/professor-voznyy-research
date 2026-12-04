@@ -1,0 +1,262 @@
+<blockquote>
+<p>Legend: <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span> verified against the abstract · <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> textbook background · <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> inference / unverified.</p>
+</blockquote>
+<p>Starting in 2016, the Sargent group extended its materials-design capabilities to electrocatalysis, with Voznyy responsible for DFT and, later, machine-learning screening. After starting his independent group, he narrowed his focus to <strong>nitrogen/carbon electroreduction, acidic oxygen evolution, reliable product detection</strong>, and <strong>electrochemical CO₂ capture</strong> (CV research summary: "nitrogen and carbon electroreduction; CO₂ capture").</p>
+<hr>
+<h2 id="catalysis-s1">1. Shared theory</h2>
+<h3 id="catalysis-s2">1.1 Computational hydrogen electrode (CHE) <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>The CHE model of Nørskov et al. writes the free energy of each step that transfers a proton–electron pair as</p>
+<p>$$\Delta G_i(U) = \Delta E_i + \Delta \text{ZPE}_i - T\Delta S_i - eU + k_BT\ln 10\cdot \text{pH}$$</p>
+<ul>
+<li>$\Delta E$ comes from DFT adsorption energies; ZPE and entropy come from vibrational frequencies/gas-phase tables.</li>
+<li>The key trick: at 0 V on the RHE scale, $\mathrm{H^+ + e^- \rightleftharpoons \tfrac12 H_2}$ is at equilibrium, so $\mu(\mathrm{H^+}+e^-) = \tfrac12\mu(\mathrm{H_2}) - eU$, and the solvated proton does not need to be calculated explicitly.</li>
+</ul>
+<p>The <strong>limiting potential</strong> is $U_L = \max_i(\Delta G_i)/e$ and the <strong>theoretical overpotential</strong> is $\eta = U_L - U^0$. For the derivation, see <a href="#math-che">Derivations</a>.</p>
+<h3 id="catalysis-s3">1.2 Scaling relations and volcano plots <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>The adsorption energies of oxygenated intermediates on the same surface are highly correlated, for example</p>
+<p>$$\Delta G_{\mathrm{OOH^*}} \approx \Delta G_{\mathrm{OH^*}} + 3.2\ \text{eV}$$</p>
+<p>Ideally, each OER step should be 1.23 eV, i.e., $\Delta G_{\mathrm{OOH^*}} - \Delta G_{\mathrm{OH^*}} = 2.46$ eV; the scaling relation "locks" this difference at 3.2 eV, which leads to</p>
+<p>$$\eta_{\text{OER}}^{\min} \approx \frac{3.2 - 2.46}{2}\ \text{V} \approx 0.37\ \text{V}$$</p>
+<p>Plotting activity against the descriptor $\Delta G_{\mathrm{O^*}} - \Delta G_{\mathrm{OH^*}}$ on the horizontal axis gives a "volcano plot": adsorption too strong → products are hard to desorb; too weak → activation is hard. <strong>Breaking scaling relations</strong> (multiple sites, lattice oxygen participation, local fields) is the central theme of this field.</p>
+<h3 id="catalysis-s4">1.3 The d-band model <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>Adsorption strength on transition-metal surfaces correlates with the d-band center $\varepsilon_d$ (relative to the Fermi level): the higher $\varepsilon_d$, the emptier the antibonding states and the stronger the adsorption. Alloying, strain, and ligand effects all tune adsorption energies by shifting $\varepsilon_d$.</p>
+<h3 id="catalysis-s5">1.4 Experimental metrics <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Metric"><span class="lab">Metric</span>Faradaic efficiency (FE)</td>
+<td data-l="Formula"><span class="lab">Formula</span>$\text{FE}_k = \dfrac{z_k F n_k}{Q}$ ($z_k$: number of electrons needed to produce 1 mol of product)</td>
+</tr>
+<tr>
+<td data-l="Metric"><span class="lab">Metric</span>Partial current density</td>
+<td data-l="Formula"><span class="lab">Formula</span>$j_k = \text{FE}_k\cdot j_{\text{total}}$</td>
+</tr>
+<tr>
+<td data-l="Metric"><span class="lab">Metric</span>Half-cell energy efficiency</td>
+<td data-l="Formula"><span class="lab">Formula</span>$\text{EE}_{\text{half}} = \dfrac{(E_{\text{OER}}^0 - E_k^0)\,\text{FE}_k}{E_{\text{OER}}^0 - E_{\text{applied}}}$, with $E^0_{\text{OER}} = 1.23$ V commonly used</td>
+</tr>
+<tr>
+<td data-l="Metric"><span class="lab">Metric</span>Tafel equation</td>
+<td data-l="Formula"><span class="lab">Formula</span>$\eta = b\log_{10}(j/j_0)$, obtained from the high-overpotential limit of the Butler–Volmer equation</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="catalysis-s6">2. Oxygen evolution reaction (OER): high-valence metals and stability in acid</h2>
+<h3 id="catalysis-s7">2.1 Four-electron mechanism <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>Adsorbate evolution mechanism (AEM, written for acidic conditions):</p>
+<p>$$\begin{aligned}
+\mathrm{H_2O} + {*} &amp;\to \mathrm{OH^*} + \mathrm{H^+} + e^- \\
+\mathrm{OH^*} &amp;\to \mathrm{O^*} + \mathrm{H^+} + e^- \\
+\mathrm{O^*} + \mathrm{H_2O} &amp;\to \mathrm{OOH^*} + \mathrm{H^+} + e^- \\
+\mathrm{OOH^*} &amp;\to {*} + \mathrm{O_2} + \mathrm{H^+} + e^-
+\end{aligned}\qquad \sum \Delta G = 4.92\ \text{eV}$$</p>
+<p><strong>Lattice oxygen mechanism (LOM)</strong>: lattice O participates directly in O–O bond formation; this can bypass the scaling relations and give higher activity, but it leads to lattice collapse and metal dissolution (poor stability).</p>
+<h3 id="catalysis-s8">2.2 Modulating 3d oxides with high-valence metals</h3>
+<p><strong><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — Homogeneously dispersed multimetal oxygen-evolving catalysts</a></strong> (Voznyy: 3rd author, ~2500 citations, <strong>the most cited paper in this collection</strong>) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>DFT predicted that <strong>non-3d high-valence metals (e.g., W) can modulate 3d metal oxides</strong>, providing near-optimal adsorption energies for OER intermediates.</li>
+<li>A <strong>room-temperature sol–gel synthesis</strong> was developed to obtain <strong>gelled FeCoW oxyhydroxides</strong> with an atomically homogeneous distribution of the metals.</li>
+<li>In alkaline electrolyte, the overpotential at 10 mA/cm² is <strong>191 mV</strong> (the lowest reported at the time), with no degradation over <strong>&gt;500 h</strong> of operation.</li>
+<li>X-ray absorption and calculations revealed that synergy among W, Fe, and Co optimizes the local coordination and electronic structure.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Why "atomically homogeneous" matters: with high-temperature annealing, W would phase-separate into WO₃, Fe/Co/W would no longer share the same local environment, and the synergistic effect would vanish; room-temperature sol–gel synthesis kinetically "freezes" the homogeneous distribution.</p>
+<p>Follow-up work: theory-driven design of high-valence metal sites, confirmed by in situ soft X-ray absorption <a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017</a>; high-valence metals modulating the energetics of the 3d-metal oxidation cycle <a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020</a> (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original papers for details of both).</p>
+<h3 id="catalysis-s9">2.3 Acidic OER: using Ir to suppress lattice oxygen participation in Ru</h3>
+<p><strong><a href="https://doi.org/10.1021/jacs.1c00384" target="_blank" rel="noopener">Wen et al., <em>JACS</em> 2021 — Stabilizing Highly Active Ru Sites by Suppressing Lattice Oxygen Participation in Acidic Water Oxidation</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Proton-exchange membrane (PEM) electrolyzer anodes: Ir-based catalysts are not active enough, while Ru-based ones are more active but dissolve — which is related to <strong>LOM</strong>.</li>
+<li>A <strong>Sr–Ru–Ir ternary oxide</strong> was developed: its overpotential at 10 mA/cm² in acid is <strong>190 mV</strong> and remains &lt;225 mV after <strong>1500 h</strong>.</li>
+<li>XAS and <strong>¹⁸O isotope labeling with online mass spectrometry</strong> showed that <strong>the Ru–O–Ir local structure suppresses lattice oxygen participation</strong>; Sr and Ir modulate the electronic structure of Ru and optimize the adsorption of oxygenated intermediates.</li>
+</ul>
+<h3 id="catalysis-s10">2.4 Low-cost acidic OER (Voznyy: corresponding author)</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Paper</th>
+<th>Results <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acsmaterialslett.0c00123" target="_blank" rel="noopener">Singh et al., <em>ACS Mater. Lett.</em> 2020 — Manganese MOF Enables Efficient OER in Acid</a></td>
+<td data-l="Results"><span class="lab">Results</span>First demonstration of the OER capability of a Mn-MOF in acid (pH 1.3); the MOF/carbon-black composite shows overpotentials of <strong>539 / 764 mV</strong> at 10 and 50 mA/cm², better than the 715 / 898 mV of MnO₂</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1016/j.rinma.2022.100303" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Results Mater.</em> 2022 — FeAlCr is an economical catalyst for OER in acid</a></td>
+<td data-l="Results"><span class="lab">Results</span>Costs about <strong>1/670</strong> as much as IrO₂; reaches 10 mA/cm² at an overpotential of 652 mV with a Faradaic efficiency of about 70%, and maintains it for <strong>100 h</strong> at pH 1.3</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The Pourbaix-diagram view: at oxidizing potentials in acid, most 3d metals are thermodynamically driven to dissolve ($\mathrm{M \to M^{n+}}$); only Ir/Ru oxides and a few passivating alloys (e.g., those containing Cr or Al, which form dense oxide films) can be kinetically stable.</p>
+<h3 id="catalysis-s11">2.5 Hydrogen evolution (HER)</h3>
+<p><strong><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site electrocatalysts for hydrogen evolution in neutral media by destabilization of water molecules</a></strong>: in neutral media, water dissociation is the rate-determining step of the HER; multi-site catalysts accelerate the Volmer step by "destabilizing" water molecules (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the specific materials). Photoelectrochemical water splitting: ZnFe₂O₄ "leaves" grown on TiO₂ "trees" <a href="https://doi.org/10.1002/smll.201600534" target="_blank" rel="noopener">Zheng, <em>Small</em> 2016</a>.</p>
+<hr>
+<h2 id="catalysis-s12">3. CO₂ electroreduction (CO₂RR)</h2>
+<h3 id="catalysis-s13">3.1 Reaction network <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Half-reaction</th>
+<th>Electrons $z$</th>
+<th>$E^0$ (V vs RHE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>CO</td>
+<td data-l="Half-reaction"><span class="lab">Half-reaction</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to CO + H_2O}$</td>
+<td data-l="Electrons $z$"><span class="lab">Electrons $z$</span>2</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.10</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Formic acid (HCOOH)</td>
+<td data-l="Half-reaction"><span class="lab">Half-reaction</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to HCOOH}$</td>
+<td data-l="Electrons $z$"><span class="lab">Electrons $z$</span>2</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.12</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Methane (CH₄)</td>
+<td data-l="Half-reaction"><span class="lab">Half-reaction</span>$\mathrm{CO_2 + 8H^+ + 8e^- \to CH_4 + 2H_2O}$</td>
+<td data-l="Electrons $z$"><span class="lab">Electrons $z$</span>8</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.17</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Ethylene (C₂H₄)</td>
+<td data-l="Half-reaction"><span class="lab">Half-reaction</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_4 + 4H_2O}$</td>
+<td data-l="Electrons $z$"><span class="lab">Electrons $z$</span>12</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.08</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Ethanol (C₂H₅OH)</td>
+<td data-l="Half-reaction"><span class="lab">Half-reaction</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_5OH + 3H_2O}$</td>
+<td data-l="Electrons $z$"><span class="lab">Electrons $z$</span>12</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>Selectivity is determined by the adsorption of key intermediates: $^*\mathrm{COOH}$ binds weakly and $^*\mathrm{CO}$ desorbs easily → CO (Au, Ag); $^*\mathrm{OCHO}$ is stable → formic acid (Sn, Pd, Bi); $^*\mathrm{CO}$ binds moderately and can undergo C–C coupling → C₂₊ (Cu only).</p>
+<h3 id="catalysis-s14">3.2 Field-induced reagent concentration</h3>
+<p><strong><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Enhanced electrocatalytic CO₂ reduction via field-induced reagent concentration</a></strong> (Voznyy: 5th author, ~2100 citations): the high curvature of nanotips produces strong local electric fields that attract and concentrate hydrated cations, which in turn raises the CO₂ concentration near the tips (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the system and data).</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Physics: the surface field of a conducting tip of radius $r$ is $E\approx \phi/r$; ion concentrations follow the Boltzmann distribution $c(x) = c_\infty\exp(-z e\phi(x)/k_BT)$; the thickness of the diffuse layer is given by the Debye length</p>
+<p>$$\lambda_D = \sqrt{\frac{\varepsilon_r\varepsilon_0 k_BT}{2N_Ae^2 I}}$$</p>
+<p>In 1 M electrolyte, $\lambda_D\approx0.3$ nm, so the local field is significantly amplified only when the radius of curvature approaches the nanometer scale.</p>
+<h3 id="catalysis-s15">3.3 Designing for selectivity</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Product</th>
+<th>Paper</th>
+<th>Key points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Formic acid</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acscatal.6b01719" target="_blank" rel="noopener">Klinkova, <em>ACS Catal.</em> 2016</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Rational design of Pd catalysts</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Formic acid</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng, <em>Joule</em> 2017</a></td>
+<td data-l="Key points"><span class="lab">Key points</span><strong>Sulfur-modulated Sn sites</strong> for highly selective formate production (~530 citations)</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Formic acid</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/aenm.202300402" target="_blank" rel="noopener">Abdinejad, <em>Adv. Energy Mater.</em> 2023</a>; <a href="https://doi.org/10.1016/j.apcata.2026.121140" target="_blank" rel="noopener">Fang, <em>Appl. Catal. A</em> 2026</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>MXene inserted into a Cu–Pd aerogel; a CuSn aerogel supported on B,N-co-doped graphene oxide</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Ethanol</td>
+<td data-l="Paper"><span class="lab">Paper</span><strong><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding Site Diversity Promotes CO₂ Electroreduction to Ethanol</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></td>
+<td data-l="Key points"><span class="lab">Key points</span>Introducing <strong>diverse binding sites</strong> into Cu destabilizes intermediates of the ethylene pathway and thereby promotes ethanol production; an Ag/Cu bimetallic catalyst reaches an ethanol FE of <strong>41%</strong> at 250 mA/cm² and −0.67 V vs RHE, with a cathodic half-cell energy efficiency of <strong>24.7%</strong>; in situ Raman spectra show a CO stretching band markedly broader than that on pure Cu, corresponding to the diversity of binding configurations</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>CO</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1016/j.jechem.2025.07.084" target="_blank" rel="noopener">Wang, <em>J. Energy Chem.</em> 2025</a>; <a href="https://doi.org/10.1016/j.jcis.2026.140712" target="_blank" rel="noopener">Wang, <em>JCIS</em> 2026</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Re-oxide-doped Ag aerogel + surface ionic liquid; lanthanide-doped Ag aerogels for tuning CO/syngas</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>CH₄/CO, acetic acid</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acssuschemeng.0c02791" target="_blank" rel="noopener">Abdinejad, <em>ACS Sustain. Chem. Eng.</em> 2020</a>; <a href="https://doi.org/10.1002/chem.202203977" target="_blank" rel="noopener">Abdinejad, <em>Chem. Eur. J.</em> 2023</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Pyridine-porphyrins on carbon nanotubes; a heterogenized hydrophilic Mn porphyrin</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Direct carbonate reduction</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acsenergylett.9b00975" target="_blank" rel="noopener">Li et al., <em>ACS Energy Lett.</em> 2019</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Reduction directly from carbonate electrolyte, avoiding CO₂ gas purification (~310 citations)</td>
+</tr>
+<tr>
+<td data-l="Product"><span class="lab">Product</span>Photothermal/vibrational activation</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acsnano.6c03111" target="_blank" rel="noopener">Loh et al., <em>ACS Nano</em> 2026</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>A superblackbody metasurface activates a CO₂ vibrational mode to improve selectivity</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Checking the energy efficiency of Li 2019 with the formula</strong> <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span>: for ethanol, $E^0=0.09$ V,</p>
+<p>$$\text{EE}_{\text{half}} = \frac{(1.23-0.09)\times0.41}{1.23-(-0.67)} = \frac{1.14\times0.41}{1.90} \approx 24.6\%$$</p>
+<p>This agrees with the 24.7% reported in the paper (the difference comes from rounding).</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The carbonate problem: in alkaline/neutral GDEs, $\mathrm{CO_2 + 2OH^- \to CO_3^{2-} + H_2O}$ consumes large amounts of CO₂ (for CO, the theoretical upper limit of single-pass carbon utilization is about 50%); carbonate electrolysis and acidic CO₂RR both address this problem.</p>
+<h3 id="catalysis-s16">3.4 Discovering CO₂ catalysts with active machine learning</h3>
+<p><strong><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Accelerated discovery of CO₂ electrocatalysts using active machine learning</a></strong> (Voznyy: 12th author, ~1700 citations)</p>
+<p><span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> The following details come from what is commonly known about this paper; the abstract could not be obtained in this search to check them; see the original paper: an active-learning loop of DFT + machine learning screened the surfaces/sites of a large number of Cu-containing intermetallic compounds for candidates with CO adsorption energies close to the optimal value and identified the <strong>Cu–Al</strong> system, which experimentally achieved a very high ethylene Faradaic efficiency at high current density.</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The active-learning loop: a surrogate model $\hat f(\mathbf x)$ predicts adsorption energies → the sites "closest to the optimal descriptor" or "with the largest uncertainty" are selected for DFT → the results are added to the training set → the model is retrained. See <a href="#ml-active-learning">Machine learning</a> for details.</p>
+<h3 id="catalysis-s17">3.5 "Adsorption energies are necessary but not sufficient"</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.6c04297" target="_blank" rel="noopener">Chatterjee et al., <em>ACS Catal.</em> 2026 — Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts</a></strong> (Voznyy: 7th author): the title is the conclusion — screening with adsorption-energy descriptors alone is not enough to identify good catalysts (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the additional criteria it proposes). <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Commonly overlooked factors include kinetic barriers (as opposed to thermodynamics), surface restructuring and coverage under operating conditions, solvent and electric-field effects, and mass transport.</p>
+<h3 id="catalysis-s18">3.6 The OC22 open dataset</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — The Open Catalyst 2022 (OC22) Dataset and Challenges for Oxide Electrocatalysts</a></strong> (Voznyy: 14th author, ~525 citations) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Addresses the lack of training data for <strong>oxides</strong>, which are key to the OER: <strong>62,331</strong> DFT relaxations (about <strong>9.85 million</strong> single-point calculations), covering a variety of oxides, coverages, and adsorbates.</li>
+<li>Defines generalized total-energy tasks (going beyond adsorption-energy prediction), tests several GNN baselines, and provides standard splits.</li>
+<li>Combining the chemically very different OC20 and OC22 for fine-tuning improves GemNet-OC energy predictions by about <strong>36%</strong>; joint training improves OC20 total-energy predictions by about 19% and OC22 force predictions by about 9%; literature adsorption energies and OER scaling relations can be reproduced.</li>
+</ul>
+<hr>
+<h2 id="catalysis-s19">4. The nitrogen cycle: NRR, nitrate, and urea</h2>
+<h3 id="catalysis-s20">4.1 Nitrogen electroreduction (NRR)</h3>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> $\mathrm{N_2 + 6H^+ + 6e^- \to 2NH_3}$, $E^0\approx+0.09$ V vs RHE, but this is almost the same potential as the HER (0 V); moreover, the N≡N bond energy is 941 kJ/mol, and weak adsorption gives the HER an overwhelming advantage.</p>
+<p><strong><a href="https://doi.org/10.1021/acsmaterialslett.0c00611" target="_blank" rel="noopener">Hao et al., <em>ACS Mater. Lett.</em> 2021 — Underappreciated Role of Low-Energy Facets in Nitrogen Electroreduction</a></strong> (Voznyy: corresponding author) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Challenges the conventional wisdom that only high-index facets, grain boundaries, or edge sites are active, bringing <strong>low-energy smooth facets</strong> into NRR design rules.</li>
+<li><strong>Ni₃S₄</strong> with low-energy facets has an NRR Faradaic efficiency of <strong>6.8 ± 3.3%</strong>, versus <strong>1.9 ± 3.6%</strong> for a control with the same structure and composition but a more disordered surface.</li>
+<li>First-principles calculations: the synthesis conditions determine whether Ni-rich or S-rich surfaces are more stable, which affects the coordination and reactivity of the active Ni sites.</li>
+<li>The combination of <strong>Lewis acid sites and Lewis base sites</strong> lets different reactants adsorb separately, suppressing the competing HER.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Note the error bars: the errors on 6.8 ± 3.3% and 1.9 ± 3.6% are large, which is exactly why the NRR field needs rigorous controls and isotope-labeling experiments (¹⁵N₂) — see the emphasis on detection methods in §4.3.</p>
+<h3 id="catalysis-s21">4.2 Nitrate reduction to ammonia</h3>
+<p><strong><a href="https://doi.org/10.1016/j.xcrp.2024.101977" target="_blank" rel="noopener">Yuan et al., <em>Cell Rep. Phys. Sci.</em> 2024 — Sequential electrocatalytic reactions along a membrane electrode assembly drive efficient nitrate-to-ammonia conversion</a></strong>: electrocatalytic reactions are arranged in sequence along the flow direction in a membrane electrode assembly (MEA). <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> $\mathrm{NO_3^- + 9H^+ + 8e^- \to NH_3 + 3H_2O}$ (8 electrons), proceeding via $\mathrm{NO_2^-}$ as an intermediate; the sequential design lets NO₃⁻→NO₂⁻ and NO₂⁻→NH₃ each take place in the catalyst section best suited to it (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> this interpretation of the design is inferred from the title).</p>
+<h3 id="catalysis-s22">4.3 Reliable urea detection</h3>
+<p><strong><a href="https://doi.org/10.1016/j.xcrp.2023.101521" target="_blank" rel="noopener">Yuan &amp; Voznyy, <em>Cell Rep. Phys. Sci.</em> 2023 — Guidelines for reliable urea detection in electrocatalysis</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Electrochemical urea synthesis (C–N coupling of CO₂ with nitrogen-containing species) could replace fossil-based routes, but conventional detection methods (e.g., the diacetyl monoxime colorimetric method and the urease method) give inconsistent results, with <strong>false positives and false negatives</strong>.</li>
+<li>Proposes rigorous <strong>¹³C NMR</strong> and <strong>LC-MS</strong> protocols: in ¹³C NMR, <strong>interference from HCO₃⁻/CO₃²⁻</strong> must be identified, appropriate controls run, and an internal standard added.</li>
+<li>Recommends <strong>LC-MS</strong>: a low limit of detection, fast measurement, and compatibility with ¹⁵N and ¹³C isotope-labeling experiments.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> $\mathrm{CO_2 + 2NO_3^- + 18H^+ + 16e^- \to CO(NH_2)_2 + 7H_2O}$ (16 electrons). When the CO₂ is ¹³C-labeled, the urea carbonyl ¹³C appears at about 160 ppm, whereas bicarbonate/carbonate ¹³C appears at about 160–168 ppm and shifts with pH, so the two are easily confused — which is why the paper emphasizes identifying the interference.</p>
+<hr>
+<h2 id="catalysis-s23">5. Electrochemical CO₂ capture</h2>
+<p><strong><a href="https://doi.org/10.1021/acs.jpclett.6c01786" target="_blank" rel="noopener">Morozova &amp; Voznyy, <em>J. Phys. Chem. Lett.</em> 2026 — High-Throughput Computational Screening of Quinones for Electrochemical CO₂ Capture</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Quinone-based electrochemical carbon capture (ECC) is more energy-efficient than thermal methods but is <strong>oxygen-sensitive</strong>.</li>
+<li>There is a persistent <strong>trade-off</strong> between the CO₂ affinity $K_{\mathrm{CO_2}}$ and the reduction potential $E_{\text{red}}$, so system-level optimization requires finding species at the critical threshold.</li>
+<li>DFT screening of <strong>31,000</strong> quinones found <strong>681</strong> candidates suitable for oxygen-tolerant ECC; it revealed unexplored structural motifs such as heterocycles, extended aromatic systems, and intramolecular hydrogen bonds, and identified functional groups prone to <strong>fragmentation</strong> upon binding CO₂ (unsuitable for long-term operation).</li>
+<li>Synthetic accessibility was assessed with two metrics, finally narrowing the list to <strong>20</strong> quinones prioritized for experimental validation.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Principle:</p>
+<p>$$\mathrm{Q} + 2e^- \rightleftharpoons \mathrm{Q^{2-}},\qquad \mathrm{Q^{2-}} + \mathrm{CO_2} \rightleftharpoons \mathrm{Q(CO_2)^{2-}}\ (K_{\mathrm{CO_2}})$$</p>
+<p>The reduced quinone is a nucleophile that captures CO₂ to form a carbonate adduct; CO₂ is released upon oxidation. The trade-off comes from a linear free-energy relationship: the more negative $E_{\text{red}}$, the more electron-rich $\mathrm{Q^{2-}}$ and the larger $\log K_{\mathrm{CO_2}}$; but when $E_{\text{red}}$ is too negative, $\mathrm{Q^{2-}}$ reduces O₂ to superoxide (causing failure). The Nernst equation relates the equilibrium potential to concentration:</p>
+<p>$$E = E^0 - \frac{RT}{nF}\ln\frac{[\mathrm{Q^{2-}}]}{[\mathrm{Q}]}$$</p>
+<p>The theoretical minimum work for separating CO₂ from air at 400 ppm is approximately $W_{\min}\approx RT\ln(1/x) = 8.314\times298\times\ln 2500 \approx 19$ kJ/mol (neglecting mixing-term corrections); the goal of electrochemical capture is to approach this limit.</p>
+<hr>
+<h2 id="catalysis-s24">6. Takeaways</h2>
+<ol>
+<li>The progression from <strong>tuning adsorption energies</strong> (FeCoW: high-valence W modulates 3d oxides, bringing adsorption energies close to optimal), through <strong>suppressing lattice oxygen participation to stabilize active sites</strong> (Sr–Ru–Ir) and <strong>using diverse binding sites to control product selectivity</strong> (Ag/Cu for ethanol), to <strong>"adsorption energies are not sufficient"</strong> reflects the field's shift from thermodynamic descriptors toward kinetics and realism under operating conditions.</li>
+<li>Since becoming independent, Voznyy has placed strong emphasis on <strong>measurement reliability</strong> (the urea detection guidelines, the NRR error bars), a pain point in nitrogen electrochemistry.</li>
+<li>Combining computational screening (OC22, quinone ECC) with ML (<a href="#ml">Machine learning</a>) is his path to extending "materials discovery" to molecular systems.</li>
+</ol>

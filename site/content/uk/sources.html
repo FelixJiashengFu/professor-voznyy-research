@@ -1,0 +1,57 @@
+<h2 id="sources-s1">1. Джерела даних</h2>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Джерело</th>
+<th>Призначення</th>
+<th>Посилання</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Джерело"><span class="lab">Джерело</span><strong>OpenAlex</strong>, автор A5051815230 (ORCID 0000-0002-8656-5074)</td>
+<td data-l="Призначення"><span class="lab">Призначення</span>Метадані всіх статей (назва, рік, журнал, DOI, позиція серед авторів, кількість цитувань) і доступні анотації; знімок даних станом на 2026-12-04</td>
+<td data-l="Посилання"><span class="lab">Посилання</span><code>https://api.openalex.org/works?filter=author.id:A5051815230</code></td>
+</tr>
+<tr>
+<td data-l="Джерело"><span class="lab">Джерело</span>CV (резюме) Voznyy — загальнодоступний PDF на платформі «Українська наукова діаспора»; у назві файлу зазначено 2025, дата в колонтитулі — 2024-04</td>
+<td data-l="Призначення"><span class="lab">Призначення</span>Освіта, професійна діяльність, огляд досліджень, нагороди, викладання, організаційна діяльність</td>
+<td data-l="Посилання"><span class="lab">Посилання</span><a href="https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td data-l="Джерело"><span class="lab">Джерело</span>U of T News (2023-02-07)</td>
+<td data-l="Призначення"><span class="lab">Призначення</span>Clean Energy Lab, прискорення в 1000 разів завдяки машинному навчанню (ML), суперкомп’ютер Niagara, фінансування Ради з природничих та інженерних досліджень Канади (NSERC)</td>
+<td data-l="Посилання"><span class="lab">Посилання</span><a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">Посилання</a></td>
+</tr>
+<tr>
+<td data-l="Джерело"><span class="lab">Джерело</span>Сторінка проєкту на сайті Lawson Climate Institute</td>
+<td data-l="Призначення"><span class="lab">Призначення</span>Аспірантський проєкт: передбачення проєкційної густини станів (PDOS) методами ML для прискореного пошуку акумуляторних матеріалів</td>
+<td data-l="Посилання"><span class="lab">Посилання</span><a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Посилання</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Інші загальнодоступні сторінки, які трапилися під час пошуку, але не були докладно опрацьовані: <a href="https://utsc.utoronto.ca/physsci/node/700" target="_blank" rel="noopener">персональна сторінка на сайті Торонтського університету у Скарборо (UTSC)</a>, <a href="https://discover.research.utoronto.ca/24655-oleksandr-voznyy" target="_blank" rel="noopener">U of T Discover Research</a>, <a href="https://acceleration.utoronto.ca/researcher/oleksandr-voznyy" target="_blank" rel="noopener">сторінка дослідника в Acceleration Consortium</a>, <a href="https://lci.utoronto.ca/member/alex-voznyy/" target="_blank" rel="noopener">сторінка члена LCI</a>.</p>
+<h2 id="sources-s2">2. Обробка даних</h2>
+<ol>
+<li>З OpenAlex завантажено всі 293 роботи (works) цього автора; після вилучення виправлень (erratum) і супровідних матеріалів (paratext) залишилося <strong>284 записи</strong>, збережені у файлі <code>data/openalex_works.psv</code> (дані сторінки «<a href="#papers">Публікації</a>» цього сайту);</li>
+<li><code>scripts/build_index.py</code> вилучає дублікати (різні версії з однаковою назвою, німецькомовне видання Angewandte, кілька версій препринтів), зараховує записи типів article/review/letter до журнальних статей (<strong>234 статті</strong>), а решту відносить до препринтів, конференційних матеріалів і наборів даних;</li>
+<li>Виконано багатоміткову класифікацію (QD, PVK, CAT, BAT, ML, SURF, THEORY, OTHER) на основі <strong>правил за ключовими словами в назві</strong>; правила можна переглянути та змінити в скрипті;</li>
+<li>Для статей, де Voznyy — перший або останній автор, і статей із кількістю цитувань ≥400 прочитано анотації з OpenAlex (загалом анотації мають 55 статей); на їхній основі написано докладні розбори та <a href="#key-papers">Ключові статті</a>;</li>
+<li>Частини про принципи та математику — це довідкові знання рівня підручника (<span class="ev bg" title="Знання рівня підручника, а не твердження про цю статтю">Довідка</span>), незалежні від конкретних статей.</li>
+</ol>
+<h2 id="sources-s3">3. Обмеження (обов’язково прочитайте)</h2>
+<ul>
+<li><strong>Розрізнення авторів</strong>: автоматичне розрізнення авторів у базі OpenAlex може пропустити або помилково включити окремі статті. Показники Google Scholar (за даними CV: h-індекс 102, близько 47,500 цитувань, станом на 2025-04) відрізняються від знімка даних OpenAlex у цій збірці як методикою підрахунку, так і датою, тому їх не можна порівнювати безпосередньо. Виявивши пропущену статтю, можна просто додати рядок у <code>data/openalex_works.psv</code> і повторно запустити скрипт.</li>
+<li><strong>Відсутність анотацій</strong>: в OpenAlex немає анотацій для частини статей у журналах сімейства Nature (наприклад, Zhong 2020 <em>Nature</em>, Dong 2020 <em>Nat. Nanotechnol.</em>); такі записи позначено <span class="ev wa" title="Припущення або деталь, не звірена з оригінальною статтею">Не перевірено</span>: подробиці в них не вдалося звірити з анотацією (частково вони спираються на загальні знання), тож орієнтуйтеся на оригінальну статтю; <strong>жодних вигаданих даних</strong>.</li>
+<li><strong>«Останній автор» ≠ «автор для листування»</strong>: позиція серед авторів — лише статистичний факт; автора для листування в кожній статті окремо не перевіряли.</li>
+<li><strong>Тематична класифікація евристична</strong>: вона ґрунтується на ключових словах у назвах і може містити помилкові мітки; статті, що стосуються кількох напрямів, потрапляють одразу до кількох тем.</li>
+<li><strong>Кількість цитувань змінюється</strong>: цитування наведено за знімком даних від 2026-12-04.</li>
+<li><strong>Не охоплено</strong>: гранти, списки студентів, запрошені доповіді (щодо них у CV лише зазначено: «актуальний перелік наведено у формі PTR»; ця форма не оприлюднена); патентів у CV не наведено.</li>
+</ul>
+<h2 id="sources-s4">4. Як оновити</h2>
+<pre><code class="language-bash"># 1) Повторно експортуйте дані через OpenAlex API (підійде браузер або curl)
+#    https://api.openalex.org/works?filter=author.id:A5051815230&amp;per_page=200&amp;page=1
+# 2) Оновіть дані відповідно до формату стовпців data/openalex_works.psv
+# 3) Заново згенеруйте індекс
+python3 scripts/build_index.py
+</code></pre>

@@ -1,0 +1,295 @@
+<blockquote>
+<p>Legend: <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span> verified against the abstract · <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> textbook background · <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> inference / unverified.</p>
+</blockquote>
+<p>Perovskites are one of Voznyy's most highly cited research areas (about 70 journal articles carry the PVK tag in the index). His role is mainly <strong>DFT-based theoretical support</strong>: explaining which defects are deep levels, why certain synthesis routes are "intrinsically trap-free," how organic spacer cations stabilize quasi-2D structures, and how dopants stabilize the cubic black phase of CsPbI₃. After starting his independent group in 2018, he has continued to study phase stability and lead-free systems as corresponding author.</p>
+<hr>
+<h2 id="perovskite-s1">1. Crystal chemistry</h2>
+<h3 id="perovskite-s2">1.1 ABX₃ structure and tolerance factor <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>Perovskite ABX₃: the B-site cation (Pb²⁺, Sn²⁺, Ge²⁺) and six halide anions X (I⁻/Br⁻/Cl⁻) form a corner-sharing network of [BX₆]⁴⁻ octahedra, and the A-site cation (Cs⁺, methylammonium MA⁺, formamidinium FA⁺) occupies the voids. Geometric stability is assessed with the <strong>Goldschmidt tolerance factor</strong> and the <strong>octahedral factor</strong>:</p>
+<p>$$t = \frac{r_A + r_X}{\sqrt{2}\,(r_B + r_X)},\qquad \mu = \frac{r_B}{r_X}$$</p>
+<p>Empirically, three-dimensional perovskites tend to form when $0.8 \lesssim t \lesssim 1.0$ and $0.44 \lesssim \mu \lesssim 0.90$. Estimates with Shannon radii ($r_{\mathrm{Pb}}=1.19$ Å, $r_{\mathrm{I}}=2.20$ Å):</p>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>A cation</th>
+<th>$r_A$ (Å)</th>
+<th>$t$</th>
+<th>Room-temperature tendency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="A cation"><span class="lab">A cation</span>Cs⁺</td>
+<td data-l="$r_A$ (Å)"><span class="lab">$r_A$ (Å)</span>1.88</td>
+<td data-l="$t$"><span class="lab">$t$</span><strong>0.85</strong></td>
+<td data-l="Room-temperature tendency"><span class="lab">Room-temperature tendency</span>Non-perovskite "yellow phase" δ-CsPbI₃ (orthorhombic)</td>
+</tr>
+<tr>
+<td data-l="A cation"><span class="lab">A cation</span>MA⁺</td>
+<td data-l="$r_A$ (Å)"><span class="lab">$r_A$ (Å)</span>≈2.17</td>
+<td data-l="$t$"><span class="lab">$t$</span>0.91</td>
+<td data-l="Room-temperature tendency"><span class="lab">Room-temperature tendency</span>Tetragonal/cubic perovskite</td>
+</tr>
+<tr>
+<td data-l="A cation"><span class="lab">A cation</span>FA⁺</td>
+<td data-l="$r_A$ (Å)"><span class="lab">$r_A$ (Å)</span>≈2.53</td>
+<td data-l="$t$"><span class="lab">$t$</span>0.99</td>
+<td data-l="Room-temperature tendency"><span class="lab">Room-temperature tendency</span>Black phase α-FAPbI₃, but readily converts to the hexagonal δ phase</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Hence <strong>all-inorganic CsPbI₃ (bandgap ~1.7 eV, good thermal stability) thermodynamically prefers the yellow phase at room temperature</strong>; the black phase is stable only at high temperature (above about 300 °C) and, after cooling, quickly reverts to the yellow phase in the presence of moisture. This is the starting point of the "phase stability" work in §4.</p>
+<h3 id="perovskite-s3">1.2 Electronic structure and defect tolerance <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<ul>
+<li>The valence band maximum (VBM) consists of <strong>antibonding Pb 6s–I 5p states</strong>, and the conduction band minimum (CBM) has mainly Pb 6p character.</li>
+<li>Because the VBM is antibonding, the levels created when "broken-bond" defects such as vacancies form tend to fall <strong>inside the valence band or near the band edges</strong> (shallow levels); this is what is known as "defect tolerance".</li>
+<li>But not all defects are shallow: <strong>antisite defects (such as I on a Pb site, written $\mathrm{I_{Pb}}$)</strong> and I interstitials can form deep levels.</li>
+</ul>
+<h3 id="perovskite-s4">1.3 Defect formation energy <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>The formation energy of a charged defect $X^q$ in DFT (see <a href="#methods-defect">DFT methods</a> for details):</p>
+<p>$$E_f[X^q] = E_{\text{tot}}[X^q] - E_{\text{tot}}[\text{bulk}] - \sum_i n_i\mu_i + q\,(E_F + E_{\text{VBM}} + \Delta V) + E_{\text{corr}}$$</p>
+<p>where $\mu_i$ are the atomic chemical potentials, which are constrained by the growth conditions. For MAPbI₃:</p>
+<p>$$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm{MAPbI_3}),\quad \mu_{\mathrm{Pb}}+2\mu_{\mathrm{I}} &lt; \Delta H_f(\mathrm{PbI_2}),\quad \mu_{\mathrm{MA}}+\mu_{\mathrm{I}} &lt; \Delta H_f(\mathrm{MAI})$$</p>
+<p>"I-rich" corresponds to $\mu_{\mathrm{I}}$ close to its upper limit, where <strong>iodine-containing defects (I interstitials, $\mathrm{I_{Pb}}$ antisites) have low formation energies</strong>; "I-poor" is the opposite.</p>
+<hr>
+<h2 id="perovskite-s5">2. Defect theory: Voznyy's theoretical explanations</h2>
+<h3 id="perovskite-s6">2.1 Why chloride and lead acetate routes can produce trap-free perovskites</h3>
+<p><strong><a href="https://doi.org/10.1021/nl502612m" target="_blank" rel="noopener">Buin et al., <em>Nano Lett.</em> 2014 — Materials Processing Routes to Trap-Free Halide Perovskites</a></strong> (Voznyy: 4th author, &gt;800 citations) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Films grown under <strong>I-rich conditions</strong> tend to form a high density of <strong>deep traps</strong> (recombination centers).</li>
+<li>Using <strong>chloride precursors</strong> avoids the key defect — <strong>I substituted on a Pb site (antisite)</strong> — which is the culprit behind short diffusion lengths and poor device performance.</li>
+<li><strong>The lowest-energy surfaces are completely trap-free</strong>, and electrons and holes remain very well delocalized, which helps explain why polycrystalline perovskite films perform so well.</li>
+<li>Films were made from a <strong>lead acetate precursor</strong> under I-poor conditions, and a long diffusion length of <strong>600 ± 40 nm</strong> was measured, confirming this picture.</li>
+</ul>
+<h3 id="perovskite-s7">2.2 Fullerenes passivate antisite defects and suppress hysteresis</h3>
+<p><strong><a href="https://doi.org/10.1038/ncomms8081" target="_blank" rel="noopener">Xu et al., <em>Nat. Commun.</em> 2015 — Perovskite–fullerene hybrid materials suppress hysteresis in planar diodes</a></strong> (~1200 citations) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>The first perovskite–PCBM hybrid solid made in a single step, with PCBM distributed uniformly at the grain boundaries.</li>
+<li>Theory and experiment show that <strong>PCBM passivates the key PbI₃⁻ antisite defects</strong>.</li>
+<li>PCBM is proposed to "bind" both the halide-rich antisites and the unincorporated halides, <strong>suppressing electric-field-induced anion migration</strong> — which is thought to be the root cause of J–V hysteresis and unstable diode behavior; conductive AFM reveals the memristive behavior of the perovskite films.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Ion migration and hysteresis: the migration barrier of halide vacancies is about 0.1–0.6 eV; ions move on the time scale of a bias sweep (seconds), changing the built-in electric field → the forward- and reverse-scan J–V curves do not coincide. Ionic conductivity follows the Arrhenius relation $\sigma_{\text{ion}}T = A\exp(-E_a/k_BT)$.</p>
+<h3 id="perovskite-s8">2.3 Contact passivation: chlorine-capped TiO₂</h3>
+<p><strong><a href="https://doi.org/10.1126/science.aai9081" target="_blank" rel="noopener">Tan et al., <em>Science</em> 2017 — Efficient and stable solution-processed planar perovskite solar cells via contact passivation</a></strong> (Voznyy: 3rd author, ~2400 citations, the second most cited paper in this collection) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>A <strong>chlorine-capped TiO₂ colloidal nanocrystal film</strong> serves as the electron-selective layer, reducing interfacial recombination and strengthening interfacial binding.</li>
+<li>Low-temperature (&lt;150 °C), fully solution-based processing; certified efficiencies of <strong>20.1% (0.049 cm²)</strong> and <strong>19.5% (1.1 cm²)</strong>.</li>
+<li>Devices with efficiencies &gt;20%, operated continuously at the maximum power point under 1 sun, <strong>retained 90% after 500 h</strong> (97% after recovery in the dark).</li>
+</ul>
+<h3 id="perovskite-s9">2.4 Other defect-engineering studies (co-authored by Voznyy)</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Paper</th>
+<th>Key points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Heterovalent doping (Bi³⁺/Au³⁺/In³⁺)</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acs.jpclett.5b02681" target="_blank" rel="noopener">Abdelhady, <em>JPCL</em> 2016</a> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></td>
+<td data-l="Key points"><span class="lab">Key points</span>Exploits the <strong>retrograde solubility</strong> of perovskites (solubility falls as temperature rises) to incorporate trivalent cations in situ; Bi³⁺ gives about 300 meV of bandgap tuning, a $10^4$-fold increase in conductivity, and a switch in the sign of the majority carriers from positive to negative</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Small isovalent ions suppress vacancies</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41560-018-0192-2" target="_blank" rel="noopener">Saidaminov, <em>Nat. Energy</em> 2018</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Introducing small-radius isovalent ions relieves lattice strain and suppresses vacancies, improving stability in air (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the specific ions)</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Dipolar cations confer defect tolerance</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41467-018-05531-8" target="_blank" rel="noopener">Tan, <em>Nat. Commun.</em> 2018</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Screening by dipolar A-site cations in wide-bandgap perovskites</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Amide-catalyzed phase-selective crystallization</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/adma.201706275" target="_blank" rel="noopener">Kim, <em>Adv. Mater.</em> 2018</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Lowers the defect density of wide-bandgap perovskites</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Perovskite seeded growth</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41467-018-04029-7" target="_blank" rel="noopener">Zhao, <em>Nat. Commun.</em> 2018</a> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></td>
+<td data-l="Key points"><span class="lab">Key points</span>The seeds act as both the Cs source and nucleation centers; stabilized efficiency <strong>21.5%</strong>, Voc <strong>1.13 V</strong>, FF &gt; 80%; retains 60% after 140 h under 1 sun</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>In situ back-contact passivation</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/adma.201807435" target="_blank" rel="noopener">Tan, <em>Adv. Mater.</em> 2019</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Improves Voc and FF</td>
+</tr>
+<tr>
+<td data-l="Strategy"><span class="lab">Strategy</span>Ultrathin 2D layers capping tin–lead grains</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/adma.201907058" target="_blank" rel="noopener">Wei, <em>Adv. Mater.</em> 2020</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Achieves both efficiency and stability</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="perovskite-s10">3. Reduced dimensionality: quasi-2D perovskites and energy funnels</h2>
+<h3 id="perovskite-s11">3.1 Structure <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>Ruddlesden–Popper quasi-2D perovskites $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n\mathrm{X}_{3n+1}$: bulky organic spacer cations L (e.g., phenethylammonium PEA⁺, butylammonium BA⁺) slice the octahedral framework into "quantum wells" $n$ layers thick.</p>
+<ul>
+<li><strong>Quantum confinement</strong>: the well width is about $n\times 0.63$ nm, and the bandgap increases as $n$ decreases (≈2.4 eV for PEA₂PbI₄ with $n=1$, ≈1.6 eV for MAPbI₃ with $n=\infty$).</li>
+<li><strong>Dielectric confinement</strong>: the organic layers have a low dielectric constant and screen weakly, so exciton binding energies can reach several hundred meV ($n=1$).</li>
+<li><strong>Stability</strong>: the hydrophobic organic layers block moisture.</li>
+</ul>
+<h3 id="perovskite-s12">3.2 Ligand-stabilized reduced-dimensional perovskites</h3>
+<p><strong><a href="https://doi.org/10.1021/jacs.5b11740" target="_blank" rel="noopener">Quan et al., <em>JACS</em> 2016 — Ligand-Stabilized Reduced-Dimensionality Perovskites</a></strong> (Voznyy: 4th author, ~1500 citations) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>DFT shows that perovskites have a <strong>low formation energy</strong>, lower still in the presence of moisture, which explains their tendency to decompose back into their precursors.</li>
+<li><strong>PEA intercalation introduces substantial van der Waals interactions</strong> and raises the formation energy → this should improve stability.</li>
+<li>Dimensionality is tuned continuously through the stoichiometry; this yielded <strong>the first certified hysteresis-free planar perovskite solar cell, with a certified efficiency of 15.3%</strong>, and the lifetime improved markedly.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The more negative the formation energy $\Delta H_f = E[\mathrm{ABX_3}] - E[\mathrm{AX}] - E[\mathrm{BX_2}]$, the more stable the compound; van der Waals dispersion corrections (e.g., DFT-D3, vdW-DF) can contribute ~0.1 eV per formula unit of additional stabilization at organic–inorganic interfaces.</p>
+<h3 id="perovskite-s13">3.3 Energy funnels: concentrating excited states in a few emissive domains</h3>
+<ul>
+<li><strong><a href="https://doi.org/10.1038/nnano.2016.110" target="_blank" rel="noopener">Yuan et al., <em>Nat. Nanotechnol.</em> 2016 — Perovskite energy funnels for efficient light-emitting diodes</a></strong> (~2400 citations): in quasi-2D films, domains with different $n$ form an energy gradient, and the excitation energy is funneled step by step to the smallest-bandgap domains, which emit light (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the specific EQE values).</li>
+<li><strong><a href="https://doi.org/10.1021/acs.nanolett.7b00976" target="_blank" rel="noopener">Quan et al., <em>Nano Lett.</em> 2017 — Tailoring the Energy Landscape in Quasi-2D Halide Perovskites</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: the composition is tuned so that energy transfer <strong>flows to the lowest-bandgap minority phase faster than it is lost to nonradiative centers</strong>; the PLQY reaches <strong>60%</strong> under excitation of only <strong>1.8 mW/cm²</strong> (a ratio of 0.3 cm²/mW; the required excitation power is two orders of magnitude lower than in the previous best results); green LEDs reach an EQE of <strong>7.4%</strong> and a luminance of <strong>8400 cd/m²</strong>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Rate equation for the funnel efficiency: with an energy-transfer rate $k_{\text{ET}}$ and a nonradiative rate $k_{\text{nr}}$, the fraction of excitations that reach the emissive domains is</p>
+<p>$$\eta_{\text{funnel}} = \frac{k_{\text{ET}}}{k_{\text{ET}} + k_{\text{nr}}}$$</p>
+<p>whereas in a single phase the PLQY is determined by the ABC recombination model:</p>
+<p>$$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn + Cn^2}$$</p>
+<p>At low excitation $n$ is small, monomolecular trap recombination $A$ dominates, and the PLQY is low; the funnel <strong>locally concentrates</strong> the excited states in a few domains, which amounts to raising the effective $n$ in the emissive domains, so that even at low power bimolecular radiative recombination $B n$ can outcompete $A$.</p>
+<h3 id="perovskite-s14">3.4 Blue emission: the hardest color</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Paper</th>
+<th>Key points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41467-018-05909-8" target="_blank" rel="noopener">Xing et al., <em>Nat. Commun.</em> 2018</a> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></td>
+<td data-l="Key points"><span class="lab">Key points</span>The choice of cation combination controls crystallization and the layer-thickness distribution, improving phase monodispersity; PLQY <strong>88% (477 nm)</strong>; <strong>maximum luminance of 2480 cd/m² at 490 nm</strong>, an order of magnitude above the previous quasi-2D blue record; stable color at high voltage</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41563-018-0081-x" target="_blank" rel="noopener">Gong et al., <em>Nat. Mater.</em> 2018</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Electron–phonon interaction and blue emission efficiency (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for details)</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41467-020-17482-0" target="_blank" rel="noopener">Wang et al., <em>Nat. Commun.</em> 2020</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>A chelating agent controls the growth of CsPbBr₃ quantum wells</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/jacs.9b12323" target="_blank" rel="noopener">Ma et al., <em>JACS</em> 2020</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Chloride insertion–immobilization for narrowband, stable blue emission</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41565-020-0714-5" target="_blank" rel="noopener">Dong et al., <em>Nat. Nanotechnol.</em> 2020</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>"Bipolar-shell" resurfacing of strongly confined perovskite QDs for blue LEDs (~860 citations, <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for details)</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/jacs.1c12556" target="_blank" rel="noopener">Liu et al., <em>JACS</em> 2022</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Wide-bandgap perovskite QDs embedded in a perovskite matrix for sky-blue LEDs</td>
+</tr>
+<tr>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41566-019-0557-5" target="_blank" rel="noopener">Yuan et al., <em>Nat. Photon.</em> 2019</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>(Not a perovskite) deep-blue LEDs based on edge-aminated carbon dots</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Mixed-halide (Br/Cl) blue emitters undergo <strong>halide segregation (the Hoke effect)</strong> under illumination or an electric field; the Br-rich regions have a smaller bandgap, so the emission redshifts. This is why many of the works in the table above turn to <strong>quantum confinement</strong> rather than <strong>composition</strong> to tune the emission into the blue.</p>
+<h3 id="perovskite-s15">3.5 Other functionalities</h3>
+<ul>
+<li>Spin control in chiral quasi-2D perovskites <a href="https://doi.org/10.1038/s41566-018-0220-6" target="_blank" rel="noopener">Long, <em>Nat. Photon.</em> 2018</a>.</li>
+<li>Quantum-confined Stark effect in layered perovskites mediated by the orientational polarizability of confined dipoles <a href="https://doi.org/10.1038/s41467-018-06746-5" target="_blank" rel="noopener">Walters, <em>Nat. Commun.</em> 2018</a>.</li>
+<li>Linear electro-optic modulation <a href="https://doi.org/10.1002/adma.202006368" target="_blank" rel="noopener">Sun, <em>Adv. Mater.</em> 2020</a> and electro-optic modulation in metal-free perovskites <a href="https://doi.org/10.1021/acsami.1c03406" target="_blank" rel="noopener">Gao, <em>ACS AMI</em> 2021</a>.</li>
+<li>Edge stabilization of reduced-dimensional perovskites <a href="https://doi.org/10.1038/s41467-019-13944-2" target="_blank" rel="noopener">Quan, <em>Nat. Commun.</em> 2020</a>; control of the quantum-well width distribution in quasi-2D perovskites <a href="https://doi.org/10.1021/jacs.7b12551" target="_blank" rel="noopener">Proppe, <em>JACS</em> 2018</a>.</li>
+</ul>
+<hr>
+<h2 id="perovskite-s16">4. Perovskite quantum dots and all-inorganic perovskite phases</h2>
+<h3 id="perovskite-s17">4.1 Surface chemistry of CsPbX₃ quantum dots</h3>
+<ul>
+<li><strong><a href="https://doi.org/10.1002/adfm.201604580" target="_blank" rel="noopener">Yassitepe et al., <em>Adv. Funct. Mater.</em> 2016 — Amine-Free Synthesis of CsPbX₃ QDs</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: perovskite QDs degrade during purification because <strong>proton transfer between oleic acid and oleylamine</strong> makes the ligands prone to detaching; using <strong>quaternary ammonium halides</strong> as precursors and capping with oleic acid alone enhanced colloidal stability and enabled the first inverted RGB perovskite QD LEDs based on a solution-processed polymer hole layer, raising the blue and green EQE 3-fold and 10-fold, respectively.</li>
+<li><strong><a href="https://doi.org/10.1002/adma.201600784" target="_blank" rel="noopener">Pan et al., <em>Adv. Mater.</em> 2016</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: a two-step ligand exchange replaces the long-chain ligands with <strong>halide ion-pair ligands</strong>, improving the EQE of green and blue LEDs.</li>
+<li><strong><a href="https://doi.org/10.1021/acsami.5b09084" target="_blank" rel="noopener">Kim et al., <em>ACS AMI</em> 2015</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: solution chemistry was developed that enables one-step centrifugal casting of dense, uniform perovskite nanocrystal films that retain bright PL.</li>
+<li>In situ inorganic ligand replenishment keeps the bandgap of mixed-halide QD solids stable <a href="https://doi.org/10.1002/adma.202200854" target="_blank" rel="noopener">Wang, <em>Adv. Mater.</em> 2022</a>; bright, stable LEDs based on perovskite QDs embedded in a perovskite matrix <a href="https://doi.org/10.1021/jacs.1c02148" target="_blank" rel="noopener">Liu, <em>JACS</em> 2021</a>.</li>
+<li>Voznyy's own conference talk: a first-principles study of the exciton fine structure of CsPbBr₃ perovskite QDs <a href="https://doi.org/10.29363/nanoge.nfm.2021.168" target="_blank" rel="noopener">nanoGe 2021</a>.</li>
+</ul>
+<h3 id="perovskite-s18">4.2 QD-in-perovskite heteroepitaxy</h3>
+<p><strong><a href="https://doi.org/10.1038/nature14563" target="_blank" rel="noopener">Ning et al., <em>Nature</em> 2015 — Quantum-dot-in-perovskite solids</a></strong>: PbS QDs are lattice-matched to MAPbI₃ and can be embedded epitaxially in a perovskite matrix, combining the infrared absorption/emission of the QDs with the excellent transport of the perovskite (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for specific data). Follow-up work: perovskite shells <a href="https://doi.org/10.1021/acs.nanolett.5b03271" target="_blank" rel="noopener">Yang, <em>Nano Lett.</em> 2015</a>, green perovskite nanocrystals embedded in a solid-state crystal matrix <a href="https://doi.org/10.1002/adma.201605945" target="_blank" rel="noopener">Quan, <em>Adv. Mater.</em> 2017</a>, near-infrared LEDs from QDs in layered perovskites <a href="https://doi.org/10.1038/s41566-019-0577-1" target="_blank" rel="noopener">Gao, <em>Nat. Photon.</em> 2020</a>, and QD-in-perovskite field emission <a href="https://doi.org/10.1038/ncomms14757" target="_blank" rel="noopener">García de Arquer, <em>Nat. Commun.</em> 2017</a>.</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Conditions for epitaxy: the lattice mismatch $f = (a_{\text{QD}} - a_{\text{host}})/a_{\text{host}}$ must be small enough (rock-salt PbS, $a=5.94$ Å, is close to the Pb–Pb distance of pseudocubic MAPbI₃, $a\approx6.3$ Å), and the facet orientations must match.</p>
+<h3 id="perovskite-s19">4.3 Stabilizing black-phase CsPbI₃ (Voznyy's independent group)</h3>
+<ul>
+<li><strong><a href="https://doi.org/10.1016/j.joule.2018.07.001" target="_blank" rel="noopener">Voznyy, <em>Joule</em> 2018 — Black and Stable: A Path to All-Inorganic Halide Perovskite Solar Cells</a></strong> (sole-authored commentary): discusses routes to stabilizing all-inorganic black-phase perovskites (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for the specific arguments).</li>
+<li><strong><a href="https://doi.org/10.1038/s41586-019-1239-7" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2019 — Lattice anchoring stabilizes solution-processed semiconductors</a></strong> (Voznyy: 8th author): <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> based on the title and background knowledge of the field, "lattice anchoring" refers to the use of lattice-matched heterogeneous components to mutually stabilize metastable phases; see the original paper for the specific system.</li>
+<li><strong><a href="https://doi.org/10.1021/acs.chemmater.2c03159" target="_blank" rel="noopener">Pansa-Ngat et al., <em>Chem. Mater.</em> 2022 — Stereoelectronic Effect from B-Site Dopants Stabilizes Black Phase of CsPbI₃</a></strong> (last/corresponding author) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>:<ul>
+<li>A single dopant is difficult to incorporate into the lattice in large amounts → <strong>dual doping</strong> is proposed: introducing suitable amounts of <strong>Ca²⁺ and Mn²⁺</strong> simultaneously.</li>
+<li>DFT reveals the importance of the <strong>stereoelectronic effect of the dopants</strong> for phase stability.</li>
+<li>CaMn co-doped films <strong>remain in the black phase for up to 16 days</strong> at room temperature and 40–60% RH, whereas singly doped and undoped samples revert to the yellow phase <strong>within seconds</strong>.</li>
+</ul>
+</li>
+<li>Bismuth-stabilized α-FAPbI₃ single crystals <a href="https://doi.org/10.1021/acsmaterialslett.1c00778" target="_blank" rel="noopener">Kundu, <em>ACS Mater. Lett.</em> 2022</a>; conversely, the use of orthorhombic non-perovskite CsPbI₃ microwires to make stable X-ray detectors <a href="https://doi.org/10.1002/adom.202200516" target="_blank" rel="noopener">Kundu, <em>Adv. Opt. Mater.</em> 2022</a>.</li>
+<li>Experimental and theoretical study of mixed ionic–electronic conduction in cesium metal halides before and after a solid–solid phase transition <a href="https://doi.org/10.1149/ma2025-02602836mtgabs" target="_blank" rel="noopener">Cheung &amp; Voznyy, ECS 2025</a>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Thermodynamics of phase stability: $\Delta G_{\alpha\to\delta}(T) = \Delta H - T\Delta S$. The black phase has higher entropy (its octahedral tilting and Cs vibrations are "softer"), so it is stable at high temperature; by changing $\Delta H$ (bond strength, octahedral distortion, stereoelectronic effects) or introducing strain, doping makes $\Delta G$ change sign near room temperature or raises the kinetic barrier of the phase transition.</p>
+<hr>
+<h2 id="perovskite-s20">5. Lead-free and novel perovskites</h2>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>System</th>
+<th>Paper</th>
+<th>Key points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="System"><span class="lab">System</span>High-throughput screening of lead-free perovskite-like materials</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acs.jpcc.7b02221" target="_blank" rel="noopener">Jain, Voznyy, Sargent, <em>JPCC</em> 2017</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>High-throughput DFT screening of lead-free candidates for optoelectronics</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>AgBi₂I₇</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/anie.201603608" target="_blank" rel="noopener">Kim, <em>Angew.</em> 2016</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Photovoltaics based on pure cubic-phase iodobismuthate thin films</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>Rb₃Sb₂I₉</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/adom.201901606" target="_blank" rel="noopener">Johnston, <em>Adv. Opt. Mater.</em> 2019</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Nanoparticles with narrow emission</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>2D tin-based perovskites</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1126/sciadv.abb0253" target="_blank" rel="noopener">Yuan, <em>Sci. Adv.</em> 2020</a>; <a href="https://doi.org/10.1007/s12598-020-01402-8" target="_blank" rel="noopener">Voznyy, <em>Rare Metals</em> 2020</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Color-pure red LEDs; the latter is a highlight written by Voznyy</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>Rb₂HfCl₆ double perovskite</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1021/acs.chemmater.2c02673" target="_blank" rel="noopener">Wan, <em>Chem. Mater.</em> 2023</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Bi³⁺ doping + Cs⁺ alloying enhance blue emission</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>Octahedral germanium perovskites</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1038/s41586-023-06209-y" target="_blank" rel="noopener">Najarian, <em>Nature</em> 2023</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Homomeric chains of intermolecular bonds "scaffold" octahedral Ge perovskites (<span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> see the original paper for details)</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>2D layered germanium halides</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.1002/adma.202419879" target="_blank" rel="noopener">VanOrman, <em>Adv. Mater.</em> 2025</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Narrow-linewidth emission and weak exciton–phonon coupling</td>
+</tr>
+<tr>
+<td data-l="System"><span class="lab">System</span>Review talk</td>
+<td data-l="Paper"><span class="lab">Paper</span><a href="https://doi.org/10.29363/nanoge.matsusfall.2026.277" target="_blank" rel="noopener">VanOrman … Voznyy, MATSUS 2026</a></td>
+<td data-l="Key points"><span class="lab">Key points</span>Lead-free halide perovskites for optoelectronic applications</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Chemical challenges of lead-free substitution: Sn²⁺/Ge²⁺ are easily oxidized to the +4 state ($\mathrm{Sn^{2+}\to Sn^{4+}}$ produces p-type self-doping); Bi³⁺/Sb³⁺ are trivalent and require double perovskites $\mathrm{A_2B^+B^{3+}X_6}$ or low-dimensional structures to maintain charge neutrality, which often results in indirect bandgaps or strong localization.</p>
+<hr>
+<h2 id="perovskite-s21">6. High-throughput experimentation and data</h2>
+<ul>
+<li>High-throughput exploration of composition-gradient films and their degradation mechanisms <a href="https://doi.org/10.1038/s43246-022-00235-5" target="_blank" rel="noopener">Moradi, <em>Commun. Mater.</em> 2022</a></li>
+<li>High-throughput evaluation of the emission and structure of reduced-dimensional perovskites <a href="https://doi.org/10.1021/acscentsci.2c00041" target="_blank" rel="noopener">Anwar, <em>ACS Cent. Sci.</em> 2022</a></li>
+<li>Inkjet-printed epitaxial perovskites <a href="https://doi.org/10.1002/adfm.202004612" target="_blank" rel="noopener">Sytnyk, <em>Adv. Funct. Mater.</em> 2020</a></li>
+</ul>
+<p>These works tie in with the <a href="#ml">Machine learning</a> research area: large-scale, standardized experimental data are a prerequisite for training materials models.</p>
+<hr>
+<h2 id="perovskite-s22">7. Takeaways</h2>
+<ol>
+<li><strong>"Growth conditions = chemical potentials = defect spectrum"</strong>: the I-rich/I-poor analysis of Buin 2014 is the classic paradigm of perovskite defect chemistry.</li>
+<li><strong>Dimensionality is a tuning knob</strong>: spacer cations simultaneously tune stability (van der Waals), bandgap (quantum confinement), and the direction of energy flow (funnel).</li>
+<li><strong>Phase stability is the central problem of all-inorganic perovskites</strong>; after starting his independent group, Voznyy offered a viable solution with DFT + dual doping.</li>
+</ol>

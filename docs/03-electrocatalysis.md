@@ -71,7 +71,7 @@ $$\begin{aligned}
 - 碱性电解液中 10 mA/cm² 下过电位 **191 mV**（当时报道最低），运行 **>500 h** 无衰减；
 - X 射线吸收与计算揭示 W、Fe、Co 之间的协同作用优化了局域配位和电子结构。
 
-📘 为什么要"原子级均匀"：若用高温退火，W 会相分离成 WO₃，Fe/Co/W 不再处于同一局域环境，协同效应消失；室温凝胶法动力学上"冻结"了均匀分布。
+📘 为什么要"原子级均匀"：若用高温退火，W 会相分离成 WO₃，Fe/Co/W 不再处于同一局域环境，协同效应消失；室温溶胶-凝胶法动力学上"冻结"了均匀分布。
 
 后续：理论驱动设计高价金属位并用原位软 X 射线吸收确认 [Zheng et al., *Nat. Chem.* 2017](https://doi.org/10.1038/nchem.2886)；高价金属调制 3d 金属氧化循环能量学 [Zhang et al., *Nat. Catal.* 2020](https://doi.org/10.1038/s41929-020-00525-6)（⚠️ 两篇细节见原文）。
 
@@ -127,8 +127,8 @@ $$\lambda_D = \sqrt{\frac{\varepsilon_r\varepsilon_0 k_BT}{2N_Ae^2 I}}$$
 | 产物 | 论文 | 要点 |
 |---|---|---|
 | 甲酸 | [Klinkova, *ACS Catal.* 2016](https://doi.org/10.1021/acscatal.6b01719) | 理性设计 Pd 催化剂 |
-| 甲酸 | [Zheng, *Joule* 2017](https://doi.org/10.1016/j.joule.2017.09.014) | **硫调制 Sn 位**高选择性生成甲酸（引用 ~530） |
-| 甲酸 | [Abdinejad, *Adv. Energy Mater.* 2023](https://doi.org/10.1002/aenm.202300402)；[Fang, *Appl. Catal. A* 2026](https://doi.org/10.1016/j.apcata.2026.121140) | MXene 插入 Cu–Pd 气凝胶；B,N 共掺石墨烯负载 CuSn 气凝胶 |
+| 甲酸 | [Zheng, *Joule* 2017](https://doi.org/10.1016/j.joule.2017.09.014) | **硫调制 Sn 位**高选择性生成甲酸盐（引用 ~530） |
+| 甲酸 | [Abdinejad, *Adv. Energy Mater.* 2023](https://doi.org/10.1002/aenm.202300402)；[Fang, *Appl. Catal. A* 2026](https://doi.org/10.1016/j.apcata.2026.121140) | MXene 插入 Cu–Pd 气凝胶；B,N 共掺氧化石墨烯负载 CuSn 气凝胶 |
 | 乙醇 | **[Li et al., *JACS* 2019 — Binding Site Diversity Promotes CO₂ Electroreduction to Ethanol](https://doi.org/10.1021/jacs.9b02945)** ✅ | 在 Cu 中引入**多样化结合位点**，去稳定乙烯路径中间体，从而促进乙醇；Ag/Cu 双金属在 250 mA/cm²、−0.67 V vs RHE 下乙醇 FE **41%**，阴极半电池能量效率 **24.7%**；原位 Raman 的 CO 伸缩带显著宽于纯 Cu，对应结合构型多样性 |
 | CO | [Wang, *J. Energy Chem.* 2025](https://doi.org/10.1016/j.jechem.2025.07.084)；[Wang, *JCIS* 2026](https://doi.org/10.1016/j.jcis.2026.140712) | Re 氧化物掺杂 Ag 气凝胶 + 表面离子液体；镧系掺杂 Ag 气凝胶调控 CO/合成气 |
 | CH₄/CO、乙酸 | [Abdinejad, *ACS Sustain. Chem. Eng.* 2020](https://doi.org/10.1021/acssuschemeng.0c02791)；[Abdinejad, *Chem. Eur. J.* 2023](https://doi.org/10.1002/chem.202203977) | 碳纳米管上的吡啶卟啉；异相化亲水 Mn 卟啉 |

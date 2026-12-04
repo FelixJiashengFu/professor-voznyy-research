@@ -29,7 +29,7 @@ $$\left[-\frac12\nabla^2 + v_{\text{ext}}(\mathbf r) + v_H(\mathbf r) + v_{xc}(\
 | GGA | $E_{xc}[n,\nabla n]$ | **PBE** | 大多数材料数据库（Materials Project）与 ML 训练数据的默认 |
 | meta-GGA | + 动能密度 $\tau$ | SCAN, r²SCAN | 更好的形成能 |
 | 杂化 | 混入精确交换 $E_x^{\text{HF}}$ | PBE0, **HSE06**, B3LYP | 带隙、缺陷能级 |
-| 范围分离杂化 + 非局域关联 | | **ωB97M-V** | 分子总能（见 Gameel & Voznyy 的 QM9 数据集） |
+| 范围分离杂化 + 非局域关联 | | **ωB97M-V** | 分子总能（见 Gameel & Voznyy 的 QM9 ωB97M-V 数据集） |
 
 **带隙问题**：KS 本征值差 $\varepsilon_{\text{LUMO}}-\varepsilon_{\text{HOMO}}$ 系统性低估基本带隙，原因是近似泛函缺少导数不连续 $\Delta_{xc}$：$E_g = \varepsilon_{N+1}^{KS} - \varepsilon_N^{KS} + \Delta_{xc}$。PBE 对半导体通常低估 30–50%。这对 [04 §6](04-machine-learning-materials.md) 讨论的"带隙 ML 误差地板"也有影响：训练标签本身就带有泛函误差。
 

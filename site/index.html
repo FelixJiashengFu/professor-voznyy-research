@@ -35,10 +35,10 @@ h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.25;letter-s
 .brand{font:700 19px/1.2 "Noto Serif SC",serif;color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0}
 .brand[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .brand small{font:500 13px "Noto Sans SC",sans-serif;color:var(--mute);margin-left:6px}
-nav.scroll{--fl:0px;--fr:48px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1;scroll-padding-inline:48px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+nav.scroll{--fl:0px;--fr:48px;display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;flex:1;scroll-padding-inline:48px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
 nav.scroll:focus-within{-webkit-mask-image:none;mask-image:none}
 nav.scroll a:focus-visible{outline-offset:-2px}
-nav.scroll a{flex:none;padding:8px 8px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap}
+nav.scroll a{flex:none;padding:7px 6px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:14px;line-height:1.45;white-space:nowrap}
 nav.scroll a:hover{color:var(--ink);background:var(--panel)}
 nav.scroll a[aria-current=page]{color:var(--ink);background:var(--panel);font-weight:700}
 @media(min-width:900px){.top{position:sticky;top:0}html{scroll-padding-top:calc(var(--hh,62px) + 12px)}nav.scroll{flex-wrap:wrap;justify-content:flex-end;overflow:visible;-webkit-mask-image:none;mask-image:none;row-gap:2px}}
@@ -157,15 +157,27 @@ footer p{margin:.3em 0}
 @media(max-width:700px){article .scroll:has(> table.stk){overflow:visible;background:none}article table.stk,article .stk tbody,article .stk tr,article .stk td{display:block;width:auto}article .stk thead{display:none}article .stk tr{padding:10px 0;border-bottom:1px solid var(--rule)}article .stk td{border:0;padding:2px 0;text-align:left!important;min-width:0!important}article .stk .lab{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:12.5px;line-height:1.5;color:var(--mute)}}
 .mjnote{background:color-mix(in srgb,var(--QD) 12%,var(--bg));border-radius:10px;padding:10px 14px;font-size:14.5px}
 @media(prefers-reduced-motion:no-preference){.demo .dot{transition:r .25s ease}}
+.lang{display:flex;flex:none;gap:2px;padding:2px;border:1px solid var(--ctl);border-radius:8px}
+.lang button{font:500 13px/1 "Noto Sans SC",system-ui,sans-serif;padding:7px 9px;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer}
+.lang button:hover{color:var(--ink);background:var(--panel)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top .wrap{position:relative}
+@media(max-width:700px){.lang{position:absolute;right:max(5vw,16px);top:8px}.brand{padding-right:150px}}
+@media(max-width:420px){.brand small{display:none}}
+:root:not([lang=zh-CN]) .hero h1{font-size:clamp(44px,6.6vw,80px)}
+.trnote{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:62em}
+.trnote .tl{font:inherit;color:var(--link);background:none;border:0;padding:0;margin-left:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){.top.two .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:6px}.top.two nav.scroll{order:3;flex:1 0 100%;justify-content:flex-start;margin-inline:-8px}.top.two .lang{margin-left:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#" id="skip">跳到正文</a>
+<a class="skip" href="#" id="skip" data-i="skip">跳到正文</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="#home">光与晶格<small>Lumen &amp; Lattice</small></a>
-<nav class="scroll" id="nav" aria-label="章节">
+<a class="brand" href="#home" data-i="brand">光与晶格<small>Lumen &amp; Lattice</small></a>
+<nav class="scroll" id="nav" aria-label="章节" data-ia="aria-label:navAria">
 <a href="#bio">履历</a><a href="#qd">量子点</a><a href="#perovskite">钙钛矿</a><a href="#catalysis">电催化</a><a href="#ml">机器学习</a><a href="#batteries">电池</a><a href="#early">早期工作</a><a href="#methods">DFT 方法</a><a href="#math">数学推导</a><a href="#papers">论文库</a><a href="#key-papers">关键论文</a><a href="#stats">统计</a><a href="#glossary">术语表</a><a href="#sources">来源与方法</a>
 </nav>
+<div class="lang" id="lang" role="group" aria-label="语言 · Language · Мова"><button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="true">中文</button><button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button><button type="button" data-lang="uk" lang="uk" title="Українська" aria-pressed="false">УКР</button></div>
 </div></header>
 
 <main id="main">
@@ -173,9 +185,9 @@ footer p{margin:.3em 0}
  <div class="band hero"><div class="wrap">
   <div class="heroGrid">
    <div>
-    <h1 tabindex="-1">光与晶格</h1>
-    <p class="en">Lumen &amp; Lattice</p>
-    <p class="lead"><b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。</p>
+    <h1 tabindex="-1" data-i="heroTitle">光与晶格</h1>
+    <p class="en" data-i="heroSub">Lumen &amp; Lattice</p>
+    <p class="lead" data-i="lead"><b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。</p>
    </div>
    <div class="figs" id="figs" aria-live="polite">
     <div><b>234</b><span>篇期刊论文（去重）</span></div>
@@ -186,57 +198,57 @@ footer p{margin:.3em 0}
   </div>
   <div class="riverBox">
    <ul class="legend" id="legend"></ul>
-   <div class="fig" id="river" role="img" aria-label="2003 至 2026 年每年发表的期刊论文数，按研究方向堆叠"><svg id="riverSvg"></svg><div class="tip" id="tip"></div></div>
-   <div class="career" id="career" aria-label="职业经历时间轴"></div>
-   <p class="caption">每年期刊论文数按研究方向堆叠，一篇只计入一个主方向：2011 年及以前带表面科学或电子结构理论标签的计入这两类，其余多标签论文按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个。图上可点按或悬停查看当年数字。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-04。</p>
+   <div class="fig" id="river" role="img" aria-label="2003 至 2026 年每年发表的期刊论文数，按研究方向堆叠" data-ia="aria-label:riverAria"><svg id="riverSvg"></svg><div class="tip" id="tip"></div></div>
+   <div class="career" id="career" aria-label="职业经历时间轴" data-ia="aria-label:careerAria"></div>
+   <p class="caption" data-i="caption">每年期刊论文数按研究方向堆叠，一篇只计入一个主方向：2011 年及以前带表面科学或电子结构理论标签的计入这两类，其余多标签论文按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个。图上可点按或悬停查看当年数字。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-04。</p>
   </div>
  </div></div>
 
  <div class="band panelBand sec"><div class="wrap">
-  <h2>五条研究主线与早期工作</h2>
-  <p class="sub">点开任一方向，按“问题 → 化学原理 → 器件原理 → 公式 → 代表论文”阅读。卡片里的篇数按主题标签统计，一篇可属多个方向。</p>
+  <h2 data-i="threadsH">五条研究主线与早期工作</h2>
+  <p class="sub" data-i="threadsSub">点开任一方向，按“问题 → 化学原理 → 器件原理 → 公式 → 代表论文”阅读。卡片里的篇数按主题标签统计，一篇可属多个方向。</p>
   <div class="threads" id="threads"></div>
  </div></div>
 
  <div class="band sec"><div class="wrap">
-  <h2>底层方法与数学</h2>
-  <p class="sub">读懂计算部分所需的工具，以及正文主要公式的逐步推导。</p>
+  <h2 data-i="methodsH">底层方法与数学</h2>
+  <p class="sub" data-i="methodsSub">读懂计算部分所需的工具，以及正文主要公式的逐步推导。</p>
   <div class="cols">
-   <div><h3><a href="#methods">密度泛函理论与计算方法</a></h3><p>Kohn–Sham 方程、交换关联泛函、自旋–轨道耦合、DFT+U、缺陷形成能与跃迁能级、NEB、AIMD、电荷划分。据 CV，Voznyy 2019–2024 年在多伦多大学讲授研究生课 CHM 1453《密度泛函理论》。</p></div>
-   <div><h3><a href="#math"><span data-count="derivations">14</span> 节逐步推导</a></h3><ul id="mathList"></ul></div>
-   <div><h3><a href="#glossary">中英术语表</a></h3><p>从量子限域、L/X/Z 型配体到计算氢电极、等变性、枝晶，共 <span data-count="glossary">79</span> 条，每条都链接到出现它的章节。</p><h3><a href="#papers">论文库</a></h3><p>本库 <span data-count="records">284</span> 条记录可按关键词、方向、作者位次检索和排序。</p></div>
+   <div><h3><a href="#methods" data-i="dftH">密度泛函理论与计算方法</a></h3><p data-i="dftP">Kohn–Sham 方程、交换关联泛函、自旋–轨道耦合、DFT+U、缺陷形成能与跃迁能级、NEB、AIMD、电荷划分。据 CV，Voznyy 2019–2024 年在多伦多大学讲授研究生课 CHM 1453《密度泛函理论》。</p></div>
+   <div><h3><a href="#math" data-i="mathH"><span data-count="derivations">14</span> 节逐步推导</a></h3><ul id="mathList"></ul></div>
+   <div><h3><a href="#glossary" data-i="glossH">中英术语表</a></h3><p data-i="glossP">从量子限域、L/X/Z 型配体到计算氢电极、等变性、枝晶，共 <span data-count="glossary">79</span> 条，每条都链接到出现它的章节。</p><h3><a href="#papers" data-i="libH">论文库</a></h3><p data-i="libP">本库 <span data-count="records">284</span> 条记录可按关键词、方向、作者位次检索和排序。</p></div>
   </div>
  </div></div>
 
  <div class="band panelBand sec"><div class="wrap">
-  <h2>怎样判断一句话可不可信</h2>
-  <p class="sub">本站只引用真实文献。正文中的具体论断大多带有以下标记：</p>
+  <h2 data-i="evH">怎样判断一句话可不可信</h2>
+  <p class="sub" data-i="evSub">本站只引用真实文献。正文中的具体论断大多带有以下标记：</p>
   <div class="cols">
-   <p><span class="ev ok">已核实</span> 对照论文摘要（经 OpenAlex 获取）或官方页面核对过。</p>
-   <p><span class="ev bg">背景</span> 教科书级知识，用来解释原理，不是对某篇论文内容的断言。</p>
-   <p><span class="ev wa">待核实</span> 推断，或没能对照摘要原文核对的细节（部分出自一般认知），请以原文为准。</p>
+   <p data-i="evOk"><span class="ev ok">已核实</span> 对照论文摘要（经 OpenAlex 获取）或官方页面核对过。</p>
+   <p data-i="evBg"><span class="ev bg">背景</span> 教科书级知识，用来解释原理，不是对某篇论文内容的断言。</p>
+   <p data-i="evWa"><span class="ev wa">待核实</span> 推断，或没能对照摘要原文核对的细节（部分出自一般认知），请以原文为准。</p>
   </div>
-  <p>数据来源、处理流程与局限见 <a href="#sources">来源与方法</a>。</p>
+  <p data-i="evMore">数据来源、处理流程与局限见 <a href="#sources">来源与方法</a>。</p>
  </div></div>
 </section>
 
 <section class="view" id="v-papers" hidden>
  <div class="chHead band" style="--c:var(--ML)"><div class="wrap">
-  <p class="crumb"><a href="#home">光与晶格</a></p>
-  <h1 tabindex="-1">论文库</h1>
-  <p class="en">本库 <span data-count="records">284</span> 条记录：OpenAlex 返回该作者 293 条作品，去掉勘误与附文后保留（作者 A5051815230，快照 2026-12-04）。标题链接到 DOI。</p>
+  <p class="crumb"><a href="#home" data-i="crumb">光与晶格</a></p>
+  <h1 tabindex="-1" data-i="libTitle">论文库</h1>
+  <p class="en" data-i="libIntro">本库 <span data-count="records">284</span> 条记录：OpenAlex 返回该作者 293 条作品，去掉勘误与附文后保留（作者 A5051815230，快照 2026-12-04）。标题链接到 DOI。</p>
  </div></div>
  <div class="band"><div class="wrap">
   <div class="ctrls">
-   <input type="search" id="q" aria-label="搜索论文" placeholder="搜索标题、期刊、作者，例如 InSb、Nature、Sargent" autocomplete="off">
-   <select id="ty" aria-label="条目类型"><option value="j">期刊论文（去重）</option><option value="all">全部条目</option><option value="o">预印本、会议、数据集</option></select>
-   <select id="ro" aria-label="作者位次"><option value="">全部位次</option><option value="first">Voznyy 第一作者</option><option value="last">Voznyy 末位作者（含独著）</option></select>
-   <select id="so" aria-label="排序"><option value="year">按年份</option><option value="cites">按引用</option></select>
+   <input type="search" id="q" aria-label="搜索论文" placeholder="搜索标题、期刊、作者，例如 InSb、Nature、Sargent" autocomplete="off" data-ia="aria-label:qAria,placeholder:qPh">
+   <select id="ty" aria-label="条目类型" data-ia="aria-label:tyAria"><option value="j" data-i="tyJ">期刊论文（去重）</option><option value="all" data-i="tyAll">全部条目</option><option value="o" data-i="tyO">预印本、会议、数据集</option></select>
+   <select id="ro" aria-label="作者位次" data-ia="aria-label:roAria"><option value="" data-i="roAll">全部位次</option><option value="first" data-i="roFirst">Voznyy 第一作者</option><option value="last" data-i="roLast">Voznyy 末位作者（含独著）</option></select>
+   <select id="so" aria-label="排序" data-ia="aria-label:soAria"><option value="year" data-i="soYear">按年份</option><option value="cites" data-i="soCites">按引用</option></select>
   </div>
   <div class="chips" id="chips"></div>
   <p class="count" id="count"></p>
-  <div class="scroll"><table class="plist stack"><thead><tr><th>年份</th><th>论文</th><th>Voznyy 位次</th><th>引用</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="more" id="moreBox" hidden><button id="more" type="button">显示更多</button></p>
+  <div class="scroll"><table class="plist stack"><thead><tr><th data-i="thYear">年份</th><th data-i="thPaper">论文</th><th data-i="thPos">Voznyy 位次</th><th data-i="thCites">引用</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="more" id="moreBox" hidden><button id="more" type="button" data-i="more">显示更多</button></p>
  </div></div>
 </section>
 
@@ -244,8 +256,8 @@ footer p{margin:.3em 0}
 </main>
 
 <footer class="band"><div class="wrap">
- <p><b>光与晶格 · Lumen &amp; Lattice</b>。独立整理的学习资料，与 Voznyy 教授及多伦多大学无隶属关系。</p>
- <p>源文件与构建脚本在私有 GitHub 仓库 professor-voznyy-research 中维护。论文数据：OpenAlex，2026-12-04 快照；引用数会随时间变化。</p>
+ <p data-i="foot1"><b>光与晶格 · Lumen &amp; Lattice</b>。独立整理的学习资料，与 Voznyy 教授及多伦多大学无隶属关系。</p>
+ <p data-i="foot2">源文件与构建脚本在 GitHub 公开仓库 <a href="https://github.com/FelixJiashengFu/professor-voznyy-research" target="_blank" rel="noopener">professor-voznyy-research</a> 中维护。论文数据：OpenAlex，2026-12-04 快照；引用数会随时间变化。</p>
 </div></footer>
 
 <script>
@@ -259,6 +271,162 @@ window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEsc
 </script>
 <script>
 {
+/* 界面文字 · interface strings · рядки інтерфейсу. Chapter text is translated in the Markdown sources. */
+const LANGS=['zh','en','uk'],HTML_LANG={zh:'zh-CN',en:'en',uk:'uk'};
+const plUk=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]};
+const REPO_A='<a href="https://github.com/FelixJiashengFu/professor-voznyy-research" target="_blank" rel="noopener">professor-voznyy-research</a>';
+const I18N={
+zh:{
+ skip:'跳到正文',navAria:'章节',navPapers:'论文库',
+ brand:'光与晶格<small>Lumen &amp; Lattice</small>',crumb:'光与晶格',heroTitle:'光与晶格',heroSub:'Lumen &amp; Lattice',
+ lead:'<b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。',
+ figPapers:'篇期刊论文（去重）',figCites:'次引用（OpenAlex）',figH:'h 指数（按本库列表）',figRole:s=>`第一作者 / 末位作者（均含 ${s} 篇独著）`,
+ riverAria:'2003 至 2026 年每年发表的期刊论文数，按研究方向堆叠',careerAria:'职业经历时间轴',
+ caption:'每年期刊论文数按研究方向堆叠，一篇只计入一个主方向：2011 年及以前带表面科学或电子结构理论标签的计入这两类，其余多标签论文按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个。图上可点按或悬停查看当年数字。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-04。',
+ riverAnn:'2018 独立建组',tipN:n=>`${n} 篇`,
+ lbl:{QD:'胶体量子点',PVK:'钙钛矿',CAT:'电催化与碳捕集',ML:'机器学习',BAT:'电池与储能',SURF:'表面科学与自组装',THEORY:'电子结构理论',OTHER:'其他合作'},
+ career:[[2003,2004,'博士','2004','切尔诺夫策国立大学 · 2004 年获博士'],[2005,2008,'舍布鲁克','2005–08','舍布鲁克大学 · 2005–08 博士后'],[2008,2011,'NRC','2008–11','加拿大国家研究委员会 · 2008–11 博士后'],[2011,2018,'Sargent 组','2011–18 高级研究员','多伦多大学 Sargent 组 · 2011–18 高级研究员'],[2018,2024,'UTSC','2018–24 助理教授','多伦多大学士嘉堡校区 · 2018–24 助理教授'],[2024,2026,'副教授','2024–','2024 年起 副教授']],
+ threadsH:'五条研究主线与早期工作',threadsSub:'点开任一方向，按“问题 → 化学原理 → 器件原理 → 公式 → 代表论文”阅读。卡片里的篇数按主题标签统计，一篇可属多个方向。',
+ blurb:{
+  qd:['胶体量子点','用第一性原理把量子点表面化学和陷阱态联系起来：电荷-轨道平衡掺杂模型、动态陷阱、闪烁、Stokes 位移之谜，以及机器学习指导合成。'],
+  perovskite:['金属卤化物钙钛矿','富碘/贫碘生长条件如何决定深能级缺陷，间隔阳离子如何稳定准二维结构，掺杂物如何把 CsPbI₃ 留在黑相。'],
+  catalysis:['电催化与碳捕集','从高价金属调制吸附能的 FeCoW、抑制晶格氧参与以稳定 Ru 位点的 Sr–Ru–Ir，到多样化结合位点提高乙醇选择性、氮还原、可靠的尿素检测和醌类电化学碳捕集。'],
+  ml:['机器学习与计算发现','2018 年独立建组后的重点方向：PDOS 电子指纹、应变数据增强、轨道电荷多任务势函数（预印本），以及带隙预测为何存在约 0.4 eV 的误差地板（预印本）。'],
+  batteries:['电池与储能','无需锂化结构的电压预测、原位 CEI 稳定无钴富锂正极、NMC811 正极与电解液降解的解耦。'],
+  early:['早期工作（2003–2011）','III 族氮化物合金的带隙弯曲（bowing）、硫醇在 GaAs 与 Au(111) 上的自组装、三角形石墨烯量子点的磁性。']},
+ threadMeta:(n,y,c)=>`${n} 篇 · ${y} · ${c} 次引用`,mostCited:'被引最高：',citeSep:'，',enter:'进入章节 →',
+ methodsH:'底层方法与数学',methodsSub:'读懂计算部分所需的工具，以及正文主要公式的逐步推导。',
+ dftH:'密度泛函理论与计算方法',dftP:'Kohn–Sham 方程、交换关联泛函、自旋–轨道耦合、DFT+U、缺陷形成能与跃迁能级、NEB、AIMD、电荷划分。据 CV，Voznyy 2019–2024 年在多伦多大学讲授研究生课 CHM 1453《密度泛函理论》。',
+ mathH:'<span data-count="derivations">14</span> 节逐步推导',
+ mathList:['Brus 方程','尺寸分布与 Voc 损失','Shockley–Queisser 极限','Miller–Abrahams 与 Marcus 跳跃','Förster 能量转移','经典成核理论','Nernst、Butler–Volmer 与 Tafel','计算氢电极与 OER 最小过电位','Debye 屏蔽长度','Nernst–Einstein 与 MSD','正极平均电压','电负性均衡 QEq','GNN 输入梯度与反演','带隙的不可微性'],
+ glossH:'中英术语表',glossP:'从量子限域、L/X/Z 型配体到计算氢电极、等变性、枝晶，共 <span data-count="glossary">79</span> 条，每条都链接到出现它的章节。',
+ libH:'论文库',libP:'本库 <span data-count="records">284</span> 条记录可按关键词、方向、作者位次检索和排序。',
+ evH:'怎样判断一句话可不可信',evSub:'本站只引用真实文献。正文中的具体论断大多带有以下标记：',
+ evOk:'<span class="ev ok">已核实</span> 对照论文摘要（经 OpenAlex 获取）或官方页面核对过。',
+ evBg:'<span class="ev bg">背景</span> 教科书级知识，用来解释原理，不是对某篇论文内容的断言。',
+ evWa:'<span class="ev wa">待核实</span> 推断，或没能对照摘要原文核对的细节（部分出自一般认知），请以原文为准。',
+ evMore:'数据来源、处理流程与局限见 <a href="#sources">来源与方法</a>。',
+ libTitle:'论文库',libIntro:'本库 <span data-count="records">284</span> 条记录：OpenAlex 返回该作者 293 条作品，去掉勘误与附文后保留（作者 A5051815230，快照 2026-12-04）。标题链接到 DOI。',
+ qAria:'搜索论文',qPh:'搜索标题、期刊、作者，例如 InSb、Nature、Sargent',tyAria:'条目类型',tyJ:'期刊论文（去重）',tyAll:'全部条目',tyO:'预印本、会议、数据集',
+ roAria:'作者位次',roAll:'全部位次',roFirst:'Voznyy 第一作者',roLast:'Voznyy 末位作者（含独著）',soAria:'排序',soYear:'按年份',soCites:'按引用',
+ thYear:'年份',thPaper:'论文',thPos:'Voznyy 位次',thCites:'引用',more:'显示更多',
+ count:(n,l)=>`${n} 条结果${n>l?`，显示前 ${l} 条`:''}`,empty:'没有匹配的条目。换个关键词，或清除方向筛选。',dup:'重复版本',
+ types:{review:'综述',letter:'快报',preprint:'预印本',dataset:'数据集','conference-paper':'会议论文','conference-abstract':'会议摘要'},
+ role:p=>p.n===1?'独著':p.p===1?`一作（1/${p.n}）`:p.p===p.n?`末位（${p.n}/${p.n}）`:p.p?`第 ${p.p}/${p.n} 位`:'—',
+ foot1:'<b>光与晶格 · Lumen &amp; Lattice</b>。独立整理的学习资料，与 Voznyy 教授及多伦多大学无隶属关系。',
+ foot2:`源文件与构建脚本在 GitHub 公开仓库 ${REPO_A} 中维护。论文数据：OpenAlex，2026-12-04 快照；引用数会随时间变化。`,
+ trNote:'',
+ loading:'正在载入…',toc:'本章目录',prev:'上一章',next:'下一章',cont:'继续',
+ chErr:m=>`这一章没能载入（${m}）。刷新页面再试一次。`,dataErr:m=>`数据没能载入（${m}），图表与论文库暂不可用。`,
+ mjFail:'公式渲染脚本没能加载（可能是网络限制），下面的公式暂以 TeX 源码显示。刷新页面可重试。',
+ mjSlow:'公式渲染脚本还在加载，网络较慢时可能要多等一会儿；加载完成后公式会自动显示。',
+ docHome:'光与晶格 Lumen & Lattice',docPapers:'论文库 · 光与晶格',docCh:l=>`${l} · 光与晶格`,
+ demoH:'动手看：尺寸决定颜色',demoL:'CdSe 量子点直径',demoDt:['第一激子吸收峰','对应光子能量','Brus 模型估计'],nm:'nm',eV:'eV',sep:'，',
+ demoV:(d,l)=>`${d} nm，吸收峰约 ${l} nm`,
+ demoP:'颜色取自 CdSe 经验尺寸曲线（<a href="https://doi.org/10.1021/cm034081k" target="_blank" rel="noopener">Yu 等, Chem. Mater. 2003</a>）。光晕按吸收峰波长着色，近似代表发光颜色，实际发光峰还会略向红移（Stokes 位移）。Brus 有效质量模型（<span id="bp"></span>）在小尺寸下明显高估带隙，这正是<a href="#math-brus">数学推导第 1 节 (c)</a> 说实践中改用经验尺寸曲线的原因。虚线圈示意相对尺寸。'
+},
+en:{
+ skip:'Skip to content',navAria:'Chapters',navPapers:'Papers',
+ brand:'Lumen &amp; Lattice<small>光与晶格</small>',crumb:'Lumen &amp; Lattice',heroTitle:'Lumen &amp; Lattice',heroSub:'光与晶格',
+ lead:'A panorama of the research of Prof. <b>Oleksandr (Alex) Voznyy</b>, who leads the Clean Energy Lab at the University of Toronto Scarborough. From trap states on colloidal quantum-dot surfaces and defects and phase stability in perovskites to electrocatalysis, machine-learning materials discovery, and batteries, more than twenty years of work is organized here by research thread. Every conclusion drawn from a paper carries its DOI, and the derivations of the main formulas used in the text are collected in the <a href="#math">Derivations</a> chapter.',
+ figPapers:'journal papers (deduplicated)',figCites:'citations (OpenAlex)',figH:'h-index (based on this collection)',figRole:s=>`first / last author (both include ${s} sole-authored ${s===1?'paper':'papers'})`,
+ riverAria:'Journal papers published each year from 2003 to 2026, stacked by research thread',careerAria:'Career timeline',
+ caption:'Journal papers per year, stacked by research thread. Each paper counts once, under one main thread: papers from 2011 or earlier tagged surface science or electronic-structure theory go to those two; other multi-tag papers take the first match in the order machine learning › electrocatalysis › batteries › perovskites › quantum dots. Tap or hover over the chart to see the numbers for a year. 2026 is incomplete. Below the chart: career positions on the same time axis. Data: OpenAlex snapshot of 2026-12-04.',
+ riverAnn:'2018: independent group',tipN:n=>`${n} ${n===1?'paper':'papers'}`,
+ lbl:{QD:'Quantum dots',PVK:'Perovskites',CAT:'Catalysis & CO₂',ML:'Machine learning',BAT:'Batteries & storage',SURF:'Surfaces & SAMs',THEORY:'Electronic structure',OTHER:'Other collaborations'},
+ career:[[2003,2004,'Ph.D.','2004','Chernivtsi National University · Ph.D. 2004'],[2005,2008,'Sherbrooke','2005–08','Université de Sherbrooke · postdoc 2005–08'],[2008,2011,'NRC','2008–11','National Research Council Canada · postdoc 2008–11'],[2011,2018,'Sargent group','2011–18 senior research associate','University of Toronto, Sargent group · senior research associate 2011–18'],[2018,2024,'UTSC','2018–24 assistant professor','University of Toronto Scarborough · assistant professor 2018–24'],[2024,2026,'Assoc. prof.','2024–','Associate professor since 2024']],
+ threadsH:'Five research threads and early work',threadsSub:'Open any thread and read it in the order problem → chemistry principles → device principles → formulas → representative papers. Paper counts on the cards come from topic tags, so one paper can belong to several threads.',
+ blurb:{
+  qd:['Colloidal quantum dots','Linking quantum-dot surface chemistry to trap states from first principles: the charge-orbital balance model of doping, dynamic traps, blinking, the Stokes shift puzzle, and machine-learning-guided synthesis.'],
+  perovskite:['Metal-halide perovskites','How iodine-rich and iodine-poor growth conditions decide which deep-level defects form, how spacer cations stabilize quasi-2D structures, and how dopants keep CsPbI₃ in its black phase.'],
+  catalysis:['Electrocatalysis & carbon capture','From FeCoW, where high-valence metals tune adsorption energies, and Sr–Ru–Ir, which stabilizes Ru sites by suppressing lattice oxygen participation, to diverse binding sites that raise ethanol selectivity, nitrogen reduction, reliable urea detection, and quinone-based electrochemical carbon capture.'],
+  ml:['Machine learning & computational discovery','The main focus since he started his independent group in 2018: PDOS electronic fingerprints, strain data augmentation, multitask potentials with orbital charges (preprint), and why bandgap prediction hits an error floor of about 0.4 eV (preprint).'],
+  batteries:['Batteries & energy storage','Voltage prediction without lithiated structures, in situ CEI stabilizing cobalt-free Li-rich cathodes, and decoupling NMC811 cathode degradation from electrolyte degradation.'],
+  early:['Early work (2003–2011)','Bandgap bowing in group III nitride alloys, self-assembly of thiols on GaAs and Au(111), and magnetism in triangular graphene quantum dots.']},
+ threadMeta:(n,y,c,r)=>`${n} ${n===1?'paper':'papers'} · ${y} · ${c} ${r===1?'citation':'citations'}`,mostCited:'Most cited: ',citeSep:', ',enter:'Open chapter →',
+ methodsH:'Underlying methods and mathematics',methodsSub:'The tools needed to follow the computational parts, and step-by-step derivations of the main formulas in the text.',
+ dftH:'Density functional theory and computational methods',dftP:'Kohn–Sham equations, exchange–correlation functionals, spin–orbit coupling, DFT+U, defect formation energies and charge transition levels, NEB, AIMD, charge partitioning. According to his CV, Voznyy taught the graduate course CHM 1453 "Density Functional Theory" at the University of Toronto in 2019–2024.',
+ mathH:'<span data-count="derivations">14</span> <span data-pl="step-by-step derivation|step-by-step derivations">step-by-step derivations</span>',
+ mathList:['Brus equation','Size distribution → spectral broadening → Voc loss','Shockley–Queisser limit','Hopping transport: Miller–Abrahams and Marcus','Förster resonance energy transfer','Classical nucleation theory','Nernst, Butler–Volmer, and Tafel','Computational hydrogen electrode and the minimum OER overpotential','Debye screening length','Nernst–Einstein and MSD','Average cathode voltage','Electronegativity equalization (QEq)','GNN input gradients and generation by inversion','Non-differentiability of the bandgap'],
+ glossH:'Glossary (Chinese ↔ English)',glossP:'From quantum confinement and L/X/Z-type ligands to the computational hydrogen electrode, equivariance, and dendrites: <span data-count="glossary">79</span> <span data-pl="entry|entries">entries</span>, each linked to the chapters where it appears.',
+ libH:'Papers',libP:'All <span data-count="records">284</span> <span data-pl="record|records">records</span> in this collection can be searched and sorted by keyword, research thread, and author position.',
+ evH:'How to tell whether a statement can be trusted',evSub:'This site cites only real publications. Most specific claims in the text carry one of these marks:',
+ evOk:'<span class="ev ok">Verified</span> Checked against the paper\'s abstract (via OpenAlex) or an official page.',
+ evBg:'<span class="ev bg">Background</span> Textbook knowledge that explains the principle; not a claim about any particular paper.',
+ evWa:'<span class="ev wa">Unverified</span> An inference, or a detail not checked against the original abstract (partly general knowledge); rely on the original paper.',
+ evMore:'For data sources, the processing pipeline, and limitations, see <a href="#sources">Sources and methodology</a>.',
+ libTitle:'Papers',libIntro:'This collection holds <span data-count="records">284</span> <span data-pl="record|records">records</span>: the 293 works that OpenAlex returns for this author, minus errata and paratext (author A5051815230, snapshot of 2026-12-04). Titles link to their DOIs.',
+ qAria:'Search papers',qPh:'Search titles, journals, authors, e.g. InSb, Nature, Sargent',tyAria:'Item type',tyJ:'Journal items (deduplicated)',tyAll:'All items',tyO:'Preprints, conference items, datasets',
+ roAria:'Author position',roAll:'Any position',roFirst:'Voznyy as first author',roLast:'Voznyy as last author (incl. sole-authored papers)',soAria:'Sort',soYear:'By year',soCites:'By citations',
+ thYear:'Year',thPaper:'Paper',thPos:'Voznyy\'s position',thCites:'Citations',more:'Show more',
+ count:(n,l)=>`${n} ${n===1?'result':'results'}${n>l?`, showing the first ${l}`:''}`,empty:'No matching items. Try another keyword or clear the thread filters.',dup:'duplicate version',
+ types:{review:'review',letter:'letter',preprint:'preprint',dataset:'dataset','conference-paper':'conference paper','conference-abstract':'conference abstract'},
+ role:p=>p.n===1?'Sole author':p.p===1?`First (1/${p.n})`:p.p===p.n?`Last (${p.n}/${p.n})`:p.p?`Position ${p.p}/${p.n}`:'—',
+ foot1:'<b>Lumen &amp; Lattice · 光与晶格</b>. An independent study resource, not affiliated with Prof. Voznyy or the University of Toronto.',
+ foot2:`Source files and build scripts are maintained in the public GitHub repository ${REPO_A}. Paper data: OpenAlex, snapshot of 2026-12-04; citation counts change over time. The English text is an AI translation of the Chinese original; where the two differ, the Chinese version prevails.`,
+ trNote:'This page is an AI translation of the Chinese original, checked automatically for formulas, numbers, and links. Where the two differ, the Chinese version prevails. <button type="button" class="tl" data-lang="zh" lang="zh-CN">阅读中文原文</button>',
+ loading:'Loading…',toc:'In this chapter',prev:'Previous chapter',next:'Next chapter',cont:'Continue',
+ chErr:m=>`This chapter could not be loaded (${m}). Reload the page to try again.`,dataErr:m=>`The data could not be loaded (${m}), so the chart and the Papers page are unavailable for now.`,
+ mjFail:'The formula renderer could not be loaded (possibly a network restriction), so the formulas below are shown as TeX source for now. Reload the page to try again.',
+ mjSlow:'The formula renderer is still loading; on a slow network this can take a while. The formulas will appear automatically once it is ready.',
+ docHome:'Lumen & Lattice · the research of Prof. Oleksandr Voznyy',docPapers:'Papers · Lumen & Lattice',docCh:l=>`${l} · Lumen & Lattice`,
+ demoH:'Try it: size sets the color',demoL:'CdSe quantum-dot diameter',demoDt:['First excitonic absorption peak','Corresponding photon energy','Brus model estimate'],nm:'nm',eV:'eV',sep:', ',
+ demoV:(d,l)=>`${d} nm, absorption peak about ${l} nm`,
+ demoP:'Colors follow the empirical CdSe sizing curve (<a href="https://doi.org/10.1021/cm034081k" target="_blank" rel="noopener">Yu et al., Chem. Mater. 2003</a>). The glow is colored by the absorption-peak wavelength, roughly the emission color; the actual emission peak sits slightly to the red (the Stokes shift). The Brus effective-mass model (<span id="bp"></span>) clearly overestimates the bandgap at small sizes, which is why <a href="#math-brus">Derivations §1 (c)</a> notes that empirical sizing curves are used in practice instead. The dashed circle shows the relative size.'
+},
+uk:{
+ skip:'Перейти до вмісту',navAria:'Розділи',navPapers:'Публікації',
+ brand:'Lumen &amp; Lattice<small>光与晶格</small>',crumb:'Lumen &amp; Lattice',heroTitle:'Lumen &amp; Lattice',heroSub:'光与晶格',
+ lead:'Панорама досліджень професора <b>Oleksandr (Alex) Voznyy</b>, керівника лабораторії Clean Energy Lab у Торонтському університеті в Скарборо. Від пасткових станів на поверхні колоїдних квантових точок, дефектів і фазової стабільності перовскітів до електрокаталізу, пошуку матеріалів за допомогою машинного навчання та акумуляторів — понад двадцять років роботи впорядковано тут за напрямами. Кожен висновок зі статті супроводжено DOI, а виведення основних формул, використаних у тексті, зібрано в розділі <a href="#math">«Виведення формул»</a>.',
+ figPapers:'журнальні статті (без дублікатів)',figCites:'цитування (OpenAlex)',figH:'h-індекс (за списком цієї збірки)',figRole:s=>`перший / останній автор (обидва числа включають ${s} ${plUk(s,['одноосібну статтю','одноосібні статті','одноосібних статей'])})`,
+ riverAria:'Кількість журнальних статей, опублікованих щороку з 2003 до 2026 року, з накопиченням за напрямами досліджень',careerAria:'Хронологія кар’єри',
+ caption:'Кількість журнальних статей за рік з накопиченням за напрямами досліджень. Кожна стаття враховується один раз, в одному основному напрямі: статті 2011 року й раніше з мітками науки про поверхню або теорії електронної структури належать до цих двох напрямів, а інші статті з кількома мітками — до першого відповідного напряму в порядку: машинне навчання › електрокаталіз › акумулятори › перовскіти › квантові точки. Торкніться графіка або наведіть на нього курсор, щоб побачити дані за рік. 2026 рік неповний. Під графіком — посади на тій самій часовій осі. Дані: знімок OpenAlex від 2026-12-04.',
+ riverAnn:'2018: власна група',tipN:n=>`${n} ${plUk(n,['стаття','статті','статей'])}`,
+ lbl:{QD:'Квантові точки',PVK:'Перовскіти',CAT:'Електрокаталіз і CO₂',ML:'Машинне навчання',BAT:'Акумулятори',SURF:'Поверхні та SAM',THEORY:'Електронна структура',OTHER:'Інші спільні роботи'},
+ career:[[2003,2004,'PhD','2004','Чернівецький національний університет · PhD 2004'],[2005,2008,'Шербрук','2005–08','Університет Шербрука (Université de Sherbrooke) · постдокторант 2005–08'],[2008,2011,'NRC','2008–11','Національна дослідницька рада Канади (NRC) · постдокторант 2008–11'],[2011,2018,'Група Sargent','2011–18 старший науковий співробітник','Торонтський університет, група Sargent · старший науковий співробітник 2011–18'],[2018,2024,'UTSC','2018–24 асистент-професор','Торонтський університет у Скарборо (UTSC) · асистент-професор 2018–24'],[2024,2026,'Доцент','2024–','Доцент (associate professor) з 2024 року']],
+ threadsH:'П’ять напрямів досліджень і ранні роботи',threadsSub:'Відкрийте будь-який напрям і читайте за схемою: проблема → хімічні засади → принципи роботи пристроїв → формули → характерні статті. Кількість статей на картках підраховано за тематичними мітками, тож одна стаття може належати до кількох напрямів.',
+ blurb:{
+  qd:['Колоїдні квантові точки','Як із перших принципів пов’язати хімію поверхні квантових точок із пастковими станами: модель легування на основі зарядово-орбітального балансу, динамічні пастки, мерехтіння, загадка стоксового зсуву та синтез, керований машинним навчанням.'],
+  perovskite:['Металогалогенідні перовскіти','Як умови росту, збагачені чи збіднені йодом, визначають, які дефекти утворюють глибокі рівні, як катіони-спейсери стабілізують квазідвовимірні структури і як легувальні домішки утримують CsPbI₃ у чорній фазі.'],
+  catalysis:['Електрокаталіз та уловлювання вуглецю','Від FeCoW, де високовалентні метали налаштовують енергії адсорбції, і Sr–Ru–Ir, що стабілізує центри Ru, пригнічуючи участь ґраткового кисню, до різноманітних центрів зв’язування для вищої селективності щодо етанолу, відновлення азоту, надійного визначення сечовини й електрохімічного уловлювання вуглецю на основі хінонів.'],
+  ml:['Машинне навчання та обчислювальний пошук матеріалів','Головний напрям після створення власної групи у 2018 році: електронні відбитки PDOS, аугментація даних деформаціями, багатозадачні потенціали з орбітальними зарядами (препринт), а також те, чому передбачення ширини забороненої зони впирається в нижню межу похибки близько 0.4 еВ (препринт).'],
+  batteries:['Акумулятори та накопичення енергії','Передбачення напруги без літійованих структур, стабілізація безкобальтових катодів, збагачених літієм, за допомогою CEI, утвореної in situ, і розмежування внесків катода NMC811 та електроліту в деградацію.'],
+  early:['Ранні роботи (2003–2011)','Прогин ширини забороненої зони (bowing) у твердих розчинах нітридів елементів III групи, самоорганізація тіолів на GaAs і Au(111), магнетизм трикутних графенових квантових точок.']},
+ threadMeta:(n,y,c,r)=>`${n} ${plUk(n,['стаття','статті','статей'])} · ${y} · ${c} ${plUk(r,['цитування','цитування','цитувань'])}`,mostCited:'Найцитованіша: ',citeSep:', ',enter:'До розділу →',
+ methodsH:'Базові методи й математика',methodsSub:'Інструменти для розуміння обчислювальних частин і покрокові виведення основних формул тексту.',
+ dftH:'Теорія функціонала густини та обчислювальні методи',dftP:'Рівняння Кона — Шема, обмінно-кореляційні функціонали, спін-орбітальна взаємодія, DFT+U, енергії утворення дефектів і рівні зарядових переходів, NEB, AIMD, розподіл заряду між атомами. Згідно з CV, у 2019–2024 роках Voznyy викладав у Торонтському університеті курс для аспірантів CHM 1453 «Теорія функціонала густини» (Density Functional Theory).',
+ mathH:'<span data-count="derivations">14</span> <span data-pl="покрокове виведення|покрокові виведення|покрокових виведень">покрокових виведень</span>',
+ mathList:['Рівняння Brus','Розподіл за розмірами → спектральне розширення → втрати Voc','Межа Шоклі — Квайссера','Стрибковий транспорт: моделі Міллера — Абрахамса та Маркуса','Ферстерівське резонансне перенесення енергії','Класична теорія зародкоутворення','Рівняння Нернста, Батлера — Фольмера і Тафеля','Обчислювальний водневий електрод і мінімальна перенапруга OER','Дебаївська довжина екранування','Співвідношення Нернста — Ейнштейна та MSD','Середня напруга катода','Вирівнювання електронегативностей (QEq)','Градієнти GNN за вхідними даними та генерування оберненням','Недиференційовність ширини забороненої зони'],
+ glossH:'Глосарій (китайська ↔ українська ↔ англійська)',glossP:'Від квантового обмеження й лігандів L-, X- і Z-типу до обчислювального водневого електрода, еквіваріантності та дендритів: <span data-count="glossary">79</span> <span data-pl="термін|терміни|термінів">термінів</span>, кожен із посиланнями на розділи, де він трапляється.',
+ libH:'Публікації',libP:'Усі <span data-count="records">284</span> <span data-pl="запис|записи|записів">записи</span> цієї збірки можна шукати й сортувати за ключовими словами, напрямом досліджень і позицією серед авторів.',
+ evH:'Як зрозуміти, чи можна довіряти твердженню',evSub:'Сайт посилається лише на реальні публікації. Більшість конкретних тверджень у тексті мають одну з таких позначок:',
+ evOk:'<span class="ev ok">Перевірено</span> Звірено з анотацією статті (отриманою через OpenAlex) або з офіційною сторінкою.',
+ evBg:'<span class="ev bg">Довідка</span> Знання рівня підручника, що пояснюють принцип; це не твердження про конкретну статтю.',
+ evWa:'<span class="ev wa">Не перевірено</span> Припущення або деталь, не звірена з анотацією оригіналу (частково із загальних знань); орієнтуйтеся на оригінальну статтю.',
+ evMore:'Про джерела даних, обробку даних та обмеження див. розділ <a href="#sources">«Джерела та методологія»</a>.',
+ libTitle:'Публікації',libIntro:'Ця збірка містить <span data-count="records">284</span> <span data-pl="запис|записи|записів">записи</span>: з 293 робіт, які OpenAlex повертає для автора A5051815230 (знімок від 2026-12-04), вилучено виправлення (errata) та супровідні матеріали (paratext). Назви ведуть на DOI.',
+ qAria:'Пошук статей',qPh:'Шукайте за назвою, журналом, автором, напр. InSb, Nature, Sargent',tyAria:'Тип запису',tyJ:'Журнальні статті (без дублікатів)',tyAll:'Усі записи',tyO:'Препринти, конференційні матеріали, набори даних',
+ roAria:'Позиція серед авторів',roAll:'Будь-яка позиція',roFirst:'Voznyy — перший автор',roLast:'Voznyy — останній автор (включно з одноосібними статтями)',soAria:'Сортування',soYear:'За роком',soCites:'За цитуваннями',
+ thYear:'Рік',thPaper:'Стаття',thPos:'Позиція Voznyy',thCites:'Цитування',more:'Показати ще',
+ count:(n,l)=>`${n} ${plUk(n,['результат','результати','результатів'])}${n>l?`, показано перші ${l}`:''}`,empty:'Немає відповідних записів. Спробуйте інше ключове слово або зніміть фільтри напрямів.',dup:'дублікат',
+ types:{review:'огляд',letter:'коротке повідомлення',preprint:'препринт',dataset:'набір даних','conference-paper':'стаття в матеріалах конференції','conference-abstract':'тези доповіді'},
+ role:p=>p.n===1?'Єдиний автор':p.p===1?`Перший (1/${p.n})`:p.p===p.n?`Останній (${p.n}/${p.n})`:p.p?`Позиція ${p.p}/${p.n}`:'—',
+ foot1:'<b>Lumen &amp; Lattice · 光与晶格</b>. Незалежний навчальний ресурс, не пов’язаний із проф. Voznyy чи Торонтським університетом.',
+ foot2:`Вихідні файли та скрипти збирання підтримуються у відкритому репозиторії GitHub ${REPO_A}. Дані про статті: OpenAlex, знімок від 2026-12-04; кількість цитувань змінюється з часом. Український текст — переклад китайського оригіналу, виконаний штучним інтелектом; у разі розбіжностей чинною є китайська версія.`,
+ trNote:'Ця сторінка — переклад китайського оригіналу, виконаний штучним інтелектом; формули, числа й посилання перевірено автоматично. У разі розбіжностей чинною є китайська версія. <button type="button" class="tl" data-lang="zh" lang="zh-CN">阅读中文原文</button>',
+ loading:'Завантаження…',toc:'Зміст розділу',prev:'Попередній розділ',next:'Наступний розділ',cont:'Далі',
+ chErr:m=>`Не вдалося завантажити розділ (${m}). Оновіть сторінку й спробуйте ще раз.`,dataErr:m=>`Не вдалося завантажити дані (${m}), тому графік і сторінка «Публікації» тимчасово недоступні.`,
+ mjFail:'Не вдалося завантажити скрипт відображення формул (можливо, через мережеві обмеження), тому формули нижче поки що показано як вихідний код TeX. Оновіть сторінку, щоб спробувати ще раз.',
+ mjSlow:'Скрипт відображення формул ще завантажується; за повільного з’єднання це може тривати довше. Формули з’являться автоматично, щойно він завантажиться.',
+ docHome:'Lumen & Lattice · дослідження проф. Voznyy',docPapers:'Публікації · Lumen & Lattice',docCh:l=>`${l} · Lumen & Lattice`,
+ demoH:'Спробуйте: розмір визначає колір',demoL:'Діаметр квантової точки CdSe',demoDt:['Перший екситонний пік поглинання','Відповідна енергія фотона','Оцінка за моделлю Brus'],nm:'нм',eV:'еВ',sep:', ',
+ demoV:(d,l)=>`${d} нм, пік поглинання близько ${l} нм`,
+ demoP:'Кольори взято з емпіричної калібрувальної кривої «розмір — положення піка» для CdSe (<a href="https://doi.org/10.1021/cm034081k" target="_blank" rel="noopener">Yu et al., Chem. Mater. 2003</a>). Сяйво забарвлено за довжиною хвилі піка поглинання, що приблизно відповідає кольору випромінювання; реальний пік випромінювання трохи зміщений у червоний бік (стоксів зсув). Модель ефективної маси Brus (<span id="bp"></span>) помітно завищує ширину забороненої зони для малих розмірів, тому в розділі <a href="#math-brus">«Виведення формул», §1 (c)</a> зазначено, що на практиці використовують емпіричні калібрувальні криві. Пунктирне коло показує відносний розмір.'
+}};
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(e){}
+ try{const s=localStorage.getItem('ll-lang');if(LANGS.includes(s))return s}catch(e){}
+ return 'zh'})();
+const t=k=>I18N[LANG][k]??I18N.zh[k];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PRI=['ML','CAT','BAT','PVK','QD','SURF','THEORY','OTHER'];
@@ -268,7 +436,6 @@ let SITE=null,PAPERS=[];
 const nodes={};
 const primary=p=>(p.y<=2011&&['SURF','THEORY'].find(t=>p.tags.includes(t)))||PRI.find(t=>p.tags.includes(t))||'OTHER';
 const norm=s=>String(s).normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g,'-').toLowerCase();
-const role=p=>p.n===1?'独著':p.p===1?`一作（1/${p.n}）`:p.p===p.n?`末位（${p.n}/${p.n}）`:p.p?`第 ${p.p}/${p.n} 位`:'—';
 const fmt=n=>n.toLocaleString('en-US');
 
 function figures(){
@@ -277,7 +444,7 @@ function figures(){
  const h=cites.filter((c,i)=>c>=i+1).length;
  const total=cites.reduce((a,b)=>a+b,0);
  const first=J.filter(p=>p.p===1).length,last=J.filter(p=>p.p===p.n).length,sole=J.filter(p=>p.n===1).length;
- $('#figs').innerHTML=[[fmt(J.length),'篇期刊论文（去重）'],['≈'+fmt(Math.round(total/100)*100),'次引用（OpenAlex）'],[h,'h 指数（按本库列表）'],[`${first} / ${last}`,`第一作者 / 末位作者（均含 ${sole} 篇独著）`]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ $('#figs').innerHTML=[[fmt(J.length),t('figPapers')],['≈'+fmt(Math.round(total/100)*100),t('figCites')],[h,t('figH')],[`${first} / ${last}`,t('figRole')(sole)]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
 
 function riverData(){
@@ -286,7 +453,6 @@ function riverData(){
  PAPERS.filter(p=>p.j&&p.y>=Y0&&p.y<=Y1).forEach(p=>by[primary(p)][p.y-Y0]++);
  return{years,by};
 }
-const LBL={QD:'胶体量子点',PVK:'钙钛矿',CAT:'电催化与碳捕集',ML:'机器学习',BAT:'电池与储能',SURF:'表面科学与自组装',THEORY:'电子结构理论',OTHER:'其他合作'};
 const M={l:38,r:24,t:14,b:28};
 function drawRiver(){
  const s=$('#riverSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -304,13 +470,13 @@ function drawRiver(){
  const every=W<520?5:W<900?3:2;let ticks='';
  years.forEach(y=>{if((y-Y0)%every===0||y===Y1)ticks+=`<text x="${x(y)}" y="${H-8}" text-anchor="middle">${W<520?"'"+String(y).slice(2):y}</text>`});
  const xu=x(2018);
- const ann=`<line x1="${xu}" x2="${xu}" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".55"/><text x="${xu-8}" y="${M.t+12}" text-anchor="end" style="fill:var(--ink)">2018 独立建组</text>`;
+ const ann=`<line x1="${xu}" x2="${xu}" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".55"/><text x="${xu-8}" y="${M.t+12}" text-anchor="end" style="fill:var(--ink)">${esc(t('riverAnn'))}</text>`;
  career();
  s.innerHTML=grid+paths+ann+ticks+`<line id="guide" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" opacity="0"/>`;
  const show=e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;let y=Math.round(Y0+(px-M.l)/(W-M.l-M.r)*(Y1-Y0));y=Math.max(Y0,Math.min(Y1,y));const i=y-Y0;
   const g=s.querySelector('#guide');g.setAttribute('x1',x(y));g.setAttribute('x2',x(y));g.setAttribute('opacity','.5');
-  const tip=$('#tip'),rowsT=STACK.filter(t=>by[t][i]).map(t=>`<div><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--${t});margin-right:6px"></i>${LBL[t]} ${by[t][i]}</div>`).join('');
-  tip.innerHTML=`<b>${y}</b> · ${tot[i]} 篇${rowsT}`;tip.style.display='block';
+  const tip=$('#tip'),rowsT=STACK.filter(k=>by[k][i]).map(k=>`<div><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--${k});margin-right:6px"></i>${t('lbl')[k]} ${by[k][i]}</div>`).join('');
+  tip.innerHTML=`<b>${y}</b> · ${esc(t('tipN')(tot[i]))}${rowsT}`;tip.style.display='block';
   const tw=tip.offsetWidth;let lx=x(y)+12;if(lx+tw>W)lx=x(y)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=M.t+'px'};
  const hide=()=>{$('#tip').style.display='none';const g=s.querySelector('#guide');if(g)g.setAttribute('opacity','0')};
  s.onpointermove=show;s.onpointerdown=show;
@@ -319,38 +485,29 @@ function drawRiver(){
 }
 function legend(){
  const{by}=riverData();
- $('#legend').innerHTML=STACK.filter(t=>by[t].some(Boolean)).map(t=>`<li><i style="background:var(--${t})"></i>${LBL[t]}<em>${by[t].reduce((a,b)=>a+b,0)}</em></li>`).join('');
+ $('#legend').innerHTML=STACK.filter(k=>by[k].some(Boolean)).map(k=>`<li><i style="background:var(--${k})"></i>${t('lbl')[k]}<em>${by[k].reduce((a,b)=>a+b,0)}</em></li>`).join('');
  }
-/* [from, to, short name, short dates, full line]; dates from the CV (docs/00-biography.md) */
-const CAREER=[[2003,2004,'博士','2004','切尔诺夫策国立大学 · 2004 年获博士'],[2005,2008,'舍布鲁克','2005–08','舍布鲁克大学 · 2005–08 博士后'],[2008,2011,'NRC','2008–11','加拿大国家研究委员会 · 2008–11 博士后'],[2011,2018,'Sargent 组','2011–18 高级研究员','多伦多大学 Sargent 组 · 2011–18 高级研究员'],[2018,2024,'UTSC','2018–24 助理教授','多伦多大学士嘉堡校区 · 2018–24 助理教授'],[2024,2026,'副教授','2024–','2024 年起 副教授']];
+/* career rows [from, to, short name, short dates, full line] live in I18N[lang].career; dates from the CV (docs/00-biography.md) */
 function career(){
  const el=$('#career');
  const put=list=>{el.classList.toggle('list',list);
-  el.innerHTML=CAREER.map(([a,b,n,d,f])=>list?`<div>${f}</div>`:`<div style="left:${(a-Y0)/(Y1-Y0)*100}%;width:${(b-a)/(Y1-Y0)*100}%" title="${f}"><b>${n}</b>${d}</div>`).join('')};
+  el.innerHTML=t('career').map(([a,b,n,d,f])=>list?`<div>${f}</div>`:`<div style="left:${(a-Y0)/(Y1-Y0)*100}%;width:${(b-a)/(Y1-Y0)*100}%" title="${f}"><b>${n}</b>${d}</div>`).join('')};
  put(false);
  const tw=n=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width};
  if([...el.children].some(d=>{const c=getComputedStyle(d),room=d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return [...d.childNodes].some(n=>tw(n)>room+.5)}))put(true);
 }
 
-const BLURB={
- qd:['QD','胶体量子点','用第一性原理把量子点表面化学和陷阱态联系起来：电荷-轨道平衡掺杂模型、动态陷阱、闪烁、Stokes 位移之谜，以及机器学习指导合成。'],
- perovskite:['PVK','金属卤化物钙钛矿','富碘/贫碘生长条件如何决定深能级缺陷，间隔阳离子如何稳定准二维结构，掺杂物如何把 CsPbI₃ 留在黑相。'],
- catalysis:['CAT','电催化与碳捕集','从高价金属调制吸附能的 FeCoW、抑制晶格氧参与以稳定 Ru 位点的 Sr–Ru–Ir，到多样化结合位点提高乙醇选择性、氮还原、可靠的尿素检测和醌类电化学碳捕集。'],
- ml:['ML','机器学习与计算发现','2018 年独立建组后的重点方向：PDOS 电子指纹、应变数据增强、轨道电荷多任务势函数（预印本），以及带隙预测为何存在约 0.4 eV 的误差地板（预印本）。'],
- batteries:['BAT','电池与储能','无需锂化结构的电压预测、原位 CEI 稳定无钴富锂正极、NMC811 正极与电解液降解的解耦。'],
- early:['SURF','早期工作（2003–2011）','III 族氮化物合金的带隙弯曲（bowing）、硫醇在 GaAs 与 Au(111) 上的自组装、三角形石墨烯量子点的磁性。'],
-};
+const THREAD_C={qd:'QD',perovskite:'PVK',catalysis:'CAT',ml:'ML',batteries:'BAT',early:'SURF'};
 function threads(){
  const J=PAPERS.filter(p=>p.j);
  const tagOf={qd:['QD'],perovskite:['PVK'],catalysis:['CAT'],ml:['ML'],batteries:['BAT'],early:['SURF','THEORY']};
  const within={early:p=>p.y<=2011};
- $('#threads').innerHTML=Object.entries(BLURB).map(([r,[c,t,b]])=>{
+ $('#threads').innerHTML=Object.entries(t('blurb')).map(([r,[ti,b]])=>{const c=THREAD_C[r];
   const sub=J.filter(p=>tagOf[r].some(g=>p.tags.includes(g))&&(!within[r]||within[r](p)));
-  const yrs=sub.map(p=>p.y),rep=sub.slice().sort((a,b)=>b.c-a.c)[0];
-  return `<div class="thread" style="--c:var(--${c})"><h3><i style="background:var(--${c})"></i><a href="#${r}" style="color:inherit;text-decoration:none">${t}</a></h3><p class="meta">${sub.length} 篇 · ${Math.min(...yrs)}–${Math.max(...yrs)} · ${fmt(sub.reduce((a,p)=>a+p.c,0))} 次引用</p><p>${b}</p>${rep?`<p class="rep">被引最高：<a href="https://doi.org/${esc(rep.d)}" target="_blank" rel="noopener">${esc(rep.ti)}</a>，<i>${esc(rep.v)}</i> ${rep.y}</p>`:''}<a class="go" href="#${r}">进入章节 →</a></div>`}).join('');
- const ML=['Brus 方程','尺寸分布与 Voc 损失','Shockley–Queisser 极限','Miller–Abrahams 与 Marcus 跳跃','Förster 能量转移','经典成核理论','Nernst、Butler–Volmer 与 Tafel','计算氢电极与 OER 最小过电位','Debye 屏蔽长度','Nernst–Einstein 与 MSD','正极平均电压','电负性均衡 QEq','GNN 输入梯度与反演','带隙的不可微性'];
+  const yrs=sub.map(p=>p.y),rep=sub.slice().sort((a,b)=>b.c-a.c)[0],cit=sub.reduce((a,p)=>a+p.c,0);
+  return `<div class="thread" style="--c:var(--${c})"><h3><i style="background:var(--${c})"></i><a href="#${r}" style="color:inherit;text-decoration:none">${ti}</a></h3><p class="meta">${t('threadMeta')(sub.length,`${Math.min(...yrs)}–${Math.max(...yrs)}`,fmt(cit),cit)}</p><p>${b}</p>${rep?`<p class="rep">${t('mostCited')}<a href="https://doi.org/${esc(rep.d)}" target="_blank" rel="noopener">${esc(rep.ti)}</a>${t('citeSep')}<i>${esc(rep.v)}</i> ${rep.y}</p>`:''}<a class="go" href="#${r}">${t('enter')}</a></div>`}).join('');
  const ID=['brus','voc-disorder','sq','hopping','fret','nucleation','bv','che','debye','ne','voltage','qeq','gnn','cusp'];
- $('#mathList').innerHTML=ML.map((m,i)=>`<li><a href="#math-${ID[i]}">${m}</a></li>`).join('');
+ $('#mathList').innerHTML=t('mathList').map((m,i)=>`<li><a href="#math-${ID[i]}">${m}</a></li>`).join('');
 }
 
 /* papers library */
@@ -358,7 +515,7 @@ const st={q:'',ty:'j',ro:'',so:'year',tags:new Set(),limit:80};
 function chips(){
  const pool=PAPERS.filter(p=>st.ty==='all'||(st.ty==='j'?p.j:!p.j));
  $('#chips').innerHTML=Object.keys(SITE.tags).map(t=>{const n=pool.filter(p=>p.tags.includes(t)).length;
-  return `<button class="chip" type="button" data-t="${t}" aria-pressed="${st.tags.has(t)}" style="--c:var(--${t})"><i style="background:var(--${t})"></i>${esc(SITE.tags[t].zh)}<em>${n}</em></button>`}).join('');
+  return `<button class="chip" type="button" data-t="${t}" aria-pressed="${st.tags.has(t)}" style="--c:var(--${t})"><i style="background:var(--${t})"></i>${esc(SITE.tags[t][LANG]||SITE.tags[t].zh)}<em>${n}</em></button>`}).join('');
 }
 function rows(){
  const words=norm(st.q.trim()).split(/\s+/).filter(Boolean);
@@ -367,8 +524,9 @@ function rows(){
   &&(!st.ro||(st.ro==='first'?p.p===1:p.p===p.n))
   &&words.every(w=>p._h.includes(w)));
  L.sort(st.so==='cites'?(a,b)=>b.c-a.c||b.y-a.y:(a,b)=>b.y-a.y||b.c-a.c);
- $('#count').textContent=`${L.length} 条结果${L.length>st.limit?`，显示前 ${st.limit} 条`:''}`;
- $('#rows').innerHTML=L.slice(0,st.limit).map(p=>`<tr><td class="y" data-l="年份">${p.y}</td><td class="t" data-l="论文">${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.ti)}</a>`:esc(p.ti)}<div class="v">${esc(p.v)}${p.t!=='article'?` · ${esc(p.t)}`:''}${p.dup?' · 重复版本':''}</div><div>${p.tags.map(t=>`<span class="tg" style="--c:var(--${t})">${esc(SITE.tags[t].zh)}</span>`).join('')}</div></td><td data-l="Voznyy 位次">${role(p)}</td><td class="n" data-l="引用">${fmt(p.c)}</td></tr>`).join('')||'<tr><td colspan="4">没有匹配的条目。换个关键词，或清除方向筛选。</td></tr>';
+ $('#count').textContent=t('count')(L.length,st.limit);
+ const dl=k=>esc(t(k));
+ $('#rows').innerHTML=L.slice(0,st.limit).map(p=>`<tr><td class="y" data-l="${dl('thYear')}">${p.y}</td><td class="t" data-l="${dl('thPaper')}">${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.ti)}</a>`:esc(p.ti)}<div class="v">${esc(p.v)}${p.t!=='article'?` · ${esc(t('types')[p.t]||p.t)}`:''}${p.dup?` · ${esc(t('dup'))}`:''}</div><div>${p.tags.map(g=>`<span class="tg" style="--c:var(--${g})">${esc(SITE.tags[g][LANG]||SITE.tags[g].zh)}</span>`).join('')}</div></td><td data-l="${dl('thPos')}">${esc(t('role')(p))}</td><td class="n" data-l="${dl('thCites')}">${fmt(p.c)}</td></tr>`).join('')||`<tr><td colspan="4">${esc(t('empty'))}</td></tr>`;
  $('#moreBox').hidden=L.length<=st.limit;
 }
 function papersUI(){
@@ -391,18 +549,18 @@ function lamOf(D){let a=440,b=660;for(let k=0;k<40;k++){const m=(a+b)/2;Dyu(m)<D
 function demo(host){
  const box=document.createElement('div');box.className='demo';
  box.innerHTML=`<svg viewBox="0 0 150 150" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" id="g1"/><stop offset="1" id="g2" stop-opacity="0"/></radialGradient></defs><circle cx="75" cy="75" r="72" fill="url(#glow)"/><circle class="dot" cx="75" cy="75" r="20" fill="none" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="2 3"/></svg>
- <div><h3>动手看：尺寸决定颜色</h3><label for="dSize">CdSe 量子点直径 <b id="dVal"></b></label><input type="range" id="dSize" min="2" max="7" step="0.05" value="3.2">
- <dl><div><dt>第一激子吸收峰</dt><dd id="dLam"></dd></div><div><dt>对应光子能量</dt><dd id="dE"></dd></div><div><dt>Brus 模型估计</dt><dd id="dB"></dd></div></dl>
- <p>颜色取自 CdSe 经验尺寸曲线（<a href="https://doi.org/10.1021/cm034081k" target="_blank" rel="noopener">Yu 等, Chem. Mater. 2003</a>）。光晕按吸收峰波长着色，近似代表发光颜色，实际发光峰还会略向红移（Stokes 位移）。Brus 有效质量模型（<span id="bp"></span>）在小尺寸下明显高估带隙，这正是<a href="#math-brus">数学推导第 1 节 (c)</a> 说实践中改用经验尺寸曲线的原因。虚线圈示意相对尺寸。</p></div>`;
+ <div><h3>${t('demoH')}</h3><label for="dSize">${t('demoL')} <b id="dVal"></b></label><input type="range" id="dSize" min="2" max="7" step="0.05" value="3.2">
+ <dl>${t('demoDt').map((d,i)=>`<div><dt>${d}</dt><dd id="${['dLam','dE','dB'][i]}"></dd></div>`).join('')}</dl>
+ <p>${t('demoP')}</p></div>`;
  const h=[...host.querySelectorAll('h3')].find(x=>/^2\.2\b/.test(x.textContent.trim()));
  h?h.before(box):host.prepend(box);
  const inp=box.querySelector('#dSize');
- box.querySelector('#bp').innerHTML='E<sub>g</sub> = 1.74 eV，m<sub>e</sub>* = 0.13，m<sub>h</sub>* = 0.45，ε<sub>r</sub> = 10.6';
+ const sp=t('sep');box.querySelector('#bp').innerHTML=`E<sub>g</sub> = 1.74 ${t('eV')}${sp}m<sub>e</sub>* = 0.13${sp}m<sub>h</sub>* = 0.45${sp}ε<sub>r</sub> = 10.6`;
  const upd=()=>{const D=+inp.value,R=D/2,l=lamOf(D),E=1239.84/l,Eb=1.74+0.376*(1/0.13+1/0.45)/R**2-1.786*1.44/(10.6*R);
   const c=wl2rgb(l);box.querySelector('#g1').setAttribute('stop-color',c);box.querySelector('#g2').setAttribute('stop-color',c);
   box.querySelector('.dot').setAttribute('r',(6+D*8.5).toFixed(1));
-  box.querySelector('#dVal').textContent=D.toFixed(2)+' nm';inp.setAttribute('aria-valuetext',D.toFixed(2)+' nm，吸收峰约 '+Math.round(l)+' nm');box.querySelector('#dLam').textContent=Math.round(l)+' nm';
-  box.querySelector('#dE').textContent=E.toFixed(2)+' eV';box.querySelector('#dB').textContent=Eb.toFixed(2)+' eV'};
+  box.querySelector('#dVal').textContent=D.toFixed(2)+' '+t('nm');inp.setAttribute('aria-valuetext',t('demoV')(D.toFixed(2),Math.round(l)));box.querySelector('#dLam').textContent=Math.round(l)+' '+t('nm');
+  box.querySelector('#dE').textContent=E.toFixed(2)+' '+t('eV');box.querySelector('#dB').textContent=Eb.toFixed(2)+' '+t('eV')};
  inp.addEventListener('input',upd);upd();
 }
 
@@ -410,7 +568,7 @@ function demo(host){
 /* MathJax measures fonts from the live layout, so a chapter is typeset only while it is attached and visible */
 function typeset(el){
  if(!el._art||el._done)return;
- if(!window.__mj){if((window.__mjFail||window.__mjSlow)&&/\$[^$]+\$/.test(el._art.textContent)){const n=el._art.querySelector('.mjnote')||el._art.insertAdjacentElement('afterbegin',Object.assign(document.createElement('p'),{className:'mjnote'}));n.textContent=window.__mjFail?'公式渲染脚本没能加载（可能是网络限制），下面的公式暂以 TeX 源码显示。刷新页面可重试。':'公式渲染脚本还在加载，网络较慢时可能要多等一会儿；加载完成后公式会自动显示。'}document.addEventListener('mj-ready',()=>typeset(el),{once:true});return}
+ if(!window.__mj){if((window.__mjFail||window.__mjSlow)&&/\$[^$]+\$/.test(el._art.textContent)){const n=el._art.querySelector('.mjnote')||el._art.insertAdjacentElement('afterbegin',Object.assign(document.createElement('p'),{className:'mjnote'}));n.textContent=t(window.__mjFail?'mjFail':'mjSlow')}document.addEventListener('mj-ready',()=>typeset(el),{once:true});return}
  el._art.querySelectorAll('.mjnote').forEach(n=>n.remove());
  if(!el.isConnected||el.closest('[hidden]'))return;
  el._done=true;
@@ -421,21 +579,21 @@ function typeset(el){
  fit();new ResizeObserver(fit).observe(art);
 }
 function chapter(r){
- if(nodes[r])return nodes[r];
- const ch=SITE.chapters.find(c=>c.route===r),i=SITE.chapters.indexOf(ch);
+ const key=LANG+':'+r;if(nodes[key])return nodes[key];
+ const ch=SITE.chapters.find(c=>c.route===r),i=SITE.chapters.indexOf(ch),L=ch[LANG]||ch.zh,lb=c=>(c[LANG]||c.zh).label;
  const prev=SITE.chapters[i-1],next=SITE.chapters[i+1];
  const el=document.createElement('div');el.dataset.r=r;
- el.innerHTML=`<div class="chHead band" style="--c:var(--${ch.colour})"><div class="wrap"><p class="crumb"><a href="#home">光与晶格</a> · ${esc(ch.label)}</p><h1 tabindex="-1">${esc(ch.title)}</h1>${ch.subtitle?`<p class="en">${esc(ch.subtitle)}</p>`:''}</div></div>
- <div class="band"><div class="chBody"><article><p class="loading">正在载入…</p></article><aside class="toc" aria-label="本章目录"></aside></div></div>`;
- nodes[r]=el;
+ el.innerHTML=`<div class="chHead band" style="--c:var(--${ch.colour})"><div class="wrap"><p class="crumb"><a href="#home">${t('crumb')}</a> · ${esc(L.label)}</p><h1 tabindex="-1">${esc(L.title)}</h1>${L.subtitle?`<p class="en">${esc(L.subtitle)}</p>`:''}${LANG!=='zh'&&!L.fallback?`<p class="trnote">${t('trNote')}</p>`:''}</div></div>
+ <div class="band"><div class="chBody"><article><p class="loading">${t('loading')}</p></article><aside class="toc" aria-label="${esc(t('toc'))}"></aside></div></div>`;
+ nodes[key]=el;
  el._load=(async()=>{
   const art=el.querySelector('article');
-  try{art.innerHTML=await get(`content/${r}.html`)+`<nav class="pager">${prev?`<a href="#${prev.route}"><small>上一章</small>${esc(prev.label)}</a>`:'<span></span>'}${next?`<a href="#${next.route}" style="text-align:right"><small>下一章</small>${esc(next.label)}</a>`:'<a href="#papers" style="text-align:right"><small>继续</small>论文库</a>'}</nav>`;
+  try{art.innerHTML=await get(`content/${LANG}/${r}.html`)+`<nav class="pager">${prev?`<a href="#${prev.route}"><small>${t('prev')}</small>${esc(lb(prev))}</a>`:'<span></span>'}${next?`<a href="#${next.route}" style="text-align:right"><small>${t('next')}</small>${esc(lb(next))}</a>`:`<a href="#papers" style="text-align:right"><small>${t('cont')}</small>${esc(t('navPapers'))}</a>`}</nav>`;
    const hs=[...art.querySelectorAll('h2')];
-   el.querySelector('.toc').innerHTML=hs.length?'<b>本章目录</b>'+hs.map(h=>{const c=h.cloneNode(true);c.querySelectorAll('.ev').forEach(x=>x.remove());return `<a href="#${h.id}">${esc(c.textContent.trim())}</a>`}).join(''):'';
+   el.querySelector('.toc').innerHTML=hs.length?`<b>${esc(t('toc'))}</b>`+hs.map(h=>{const c=h.cloneNode(true);c.querySelectorAll('.ev').forEach(x=>x.remove());return `<a href="#${h.id}">${esc(c.textContent.trim())}</a>`}).join(''):'';
    if(r==='qd')demo(art);
    el._art=art;typeset(el);
-  }catch(e){delete nodes[r];art.innerHTML=`<p>这一章没能载入（${esc(e.message)}）。刷新页面再试一次。</p>`}
+  }catch(e){delete nodes[key];art.innerHTML=`<p>${esc(t('chErr')(e.message))}</p>`}
  })();
  return el;
 }
@@ -461,19 +619,20 @@ async function route(){
  const vc=$('#v-chapter');vc.hidden=!isCh(r);
  navMark(r);
  const ch=SITE.chapters.find(c=>c.route===r);
- document.title=ch?`${ch.label} · 光与晶格`:r==='papers'?'论文库 · 光与晶格':'光与晶格 Lumen & Lattice';
+ document.title=ch?t('docCh')((ch[LANG]||ch.zh).label):r==='papers'?t('docPapers'):t('docHome');
  if(isCh(r)){const el=chapter(r);if(vc.firstChild!==el)vc.replaceChildren(el);typeset(el);
   window.scrollTo(0,0);
   await el._load;if(my!==seq)return;typeset(el)}
  if(r==='home')drawRiver();
- const t=anchor&&document.getElementById(anchor);
+ const tg=anchor&&document.getElementById(anchor),kept=keep;keep=null;
+ if(kept){const k=kept.id&&document.getElementById(kept.id);if(k)k.scrollIntoView({block:'start'});else window.scrollTo(0,kept.y||0);moved=true;return}
  if(saved!==null)window.scrollTo(0,saved);
- else if(t)t.scrollIntoView({block:'start'});
+ else if(tg)tg.scrollIntoView({block:'start'});
  else if(!isCh(r))window.scrollTo(0,0);
- if(moved&&!t&&saved===null){const v=document.querySelector('.view:not([hidden]) h1');if(v)v.focus({preventScroll:true})}
+ if(moved&&!tg&&saved===null){const v=document.querySelector('.view:not([hidden]) h1');if(v)v.focus({preventScroll:true})}
  moved=true;
 }
-let moved=false,saveT=0;
+let moved=false,saveT=0,keep=null;
 const saveY=()=>{try{history.replaceState({...(history.state||{}),y:scrollY},'')}catch(e){}};
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{clearTimeout(saveT);saveT=setTimeout(saveY,120)},{passive:true});
@@ -491,18 +650,56 @@ document.addEventListener('click',e=>{
 document.addEventListener('mj-ready',()=>{window.__mjFail=window.__mjSlow=false;document.querySelectorAll('.mjnote').forEach(n=>n.remove());const el=$('#v-chapter').firstChild;if(el)typeset(el)});
 document.addEventListener('mj-fail',()=>{const el=$('#v-chapter').firstChild;if(el)typeset(el)});
 
+/* language: static strings carry data-i (innerHTML) or data-ia ("attr:key,…"); everything else is rendered from t() */
+function applyStatic(){
+ document.documentElement.lang=HTML_LANG[LANG];
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=t(el.dataset.i);if(typeof v==='string')el.innerHTML=v});
+ document.querySelectorAll('[data-ia]').forEach(el=>el.dataset.ia.split(',').forEach(pair=>{const[a,k]=pair.split(':');el.setAttribute(a,t(k))}));
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+ if(SITE&&SITE.counts)document.querySelectorAll('[data-count]').forEach(x=>{const v=SITE.counts[x.dataset.count];if(v!=null)x.textContent=v});
+ /* a noun after a live count takes the form that fits the number (uk: 1 / 2–4 / 5+, en: 1 / other) */
+ document.querySelectorAll('[data-pl]').forEach(x=>{const c=x.previousElementSibling,n=c&&c.dataset.count?parseInt(c.textContent,10):NaN;if(isNaN(n))return;const f=x.dataset.pl.split('|');x.textContent=f.length===3?plUk(n,f):f[n===1?0:1]});
+}
+function buildNav(){
+ const items=SITE.chapters.map(c=>[c.route,(c[LANG]||c.zh).label]);
+ items.splice(items.findIndex(x=>x[0]==='math')+1,0,['papers',t('navPapers')]);
+ $('#nav').innerHTML=items.map(([r,l])=>`<a href="#${r}">${esc(l)}</a>`).join('');
+ navFit();
+}
+/* on wide screens the nav sits beside the brand while it fits in one row; otherwise it gets its own row */
+function navFit(){
+ const top=$('.top'),n=$('#nav');top.classList.remove('two');
+ if(innerWidth<900)return;
+ const need=[...n.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0);
+ if(need>n.clientWidth+1)top.classList.add('two');
+}
+addEventListener('resize',()=>{if(SITE)navFit()});
+function setLang(l){
+ if(!LANGS.includes(l)||l===LANG)return;
+ /* keep the same place: chapter sections have the same ids in every language */
+ const vc=$('#v-chapter'),hb=$('.top').getBoundingClientRect().bottom;
+ keep=vc.hidden?{y:scrollY}:{id:[...vc.querySelectorAll('h2[id],h3[id]')].filter(h=>h.getBoundingClientRect().top<=Math.max(hb,0)+40).pop()?.id,y:0};
+ LANG=l;
+ try{localStorage.setItem('ll-lang',l)}catch(e){}
+ try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u.href)}catch(e){}
+ applyStatic();
+ if(!SITE)return;
+ buildNav();figures();legend();threads();chips();rows();
+ route();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 /* 数据读取：http(s) 下用 fetch；直接双击打开（file://）时 fetch 被浏览器禁止，改读 offline.js 里的同一份数据。
    Data: fetch over http(s); from disk (file://) read the copy in offline.js instead. */
-async function get(p,json){const o=window.__OFFLINE;if(o){if(!Object.hasOwn(o,p))throw new Error('offline.js 缺少 '+p);return o[p]}
+async function get(p,json){const o=window.__OFFLINE;if(o){if(!Object.hasOwn(o,p))throw new Error('offline.js: missing '+p);return o[p]}
  const res=await fetch(p);if(!res.ok)throw new Error('HTTP '+res.status);return json?res.json():res.text()}
 async function boot(){
  try{
   if(location.protocol==='file:')await new Promise(ok=>{const s=document.createElement('script');s.src='offline.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
   const[a,b]=await Promise.all([get('site.json',1),get('papers.json',1)]);
   SITE=a;PAPERS=b;
- }catch(e){$('#figs').insertAdjacentHTML('afterend',`<p>数据没能载入（${esc(e.message)}），图表与论文库暂不可用。</p>`);return}
+ }catch(e){$('#figs').insertAdjacentHTML('afterend',`<p>${esc(t('dataErr')(e.message))}</p>`);return}
  PAPERS.forEach(p=>{p._h=norm([p.ti,p.v,p.fa,p.la,p.d,p.y].join(' '))});
- if(SITE.counts)document.querySelectorAll('[data-count]').forEach(x=>{const v=SITE.counts[x.dataset.count];if(v!=null)x.textContent=v});
+ applyStatic();buildNav();
  new ResizeObserver(()=>{document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');navFade()}).observe($('.top'));
  $('#nav').addEventListener('scroll',navFade,{passive:true});
  figures();legend();threads();papersUI();
@@ -510,6 +707,7 @@ async function boot(){
  window.addEventListener('hashchange',route);
  route();
 }
+applyStatic();
 boot();
 }
 </script>

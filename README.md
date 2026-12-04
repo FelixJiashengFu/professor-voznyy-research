@@ -13,6 +13,9 @@
 本库自带一个可浏览的网站，放在 [`site/`](site/)，内容与下面的 Markdown 同源（由 `scripts/build_site.py` 生成）。
 The repo ships a browsable website in [`site/`](site/), generated from the same Markdown by `scripts/build_site.py`.
 
+网站右上角可切换 **中文 / English / Українська**（乌克兰语是 Voznyy 教授母国的语言）。中文为原文，英文与乌克兰文为 AI 翻译，逐章经脚本核对公式、数字与链接，说明见 [`i18n/`](i18n/README.md)。
+The site switches between **Chinese, English and Ukrainian** (the language of Prof. Voznyy's home country) from the top-right corner. Chinese is the original; the English and Ukrainian editions are AI translations checked chapter by chapter for formulas, numbers and links — see [`i18n/`](i18n/README.md).
+
 | 打开方式 How to open | 做法 Steps |
 |---|---|
 | 在线 Online | <https://felixjiashengfu.github.io/professor-voznyy-research/>（开启 GitHub Pages 后生效，见下 · live once Pages is switched on, see below） |

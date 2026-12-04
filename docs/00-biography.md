@@ -39,7 +39,7 @@
 
 - 2021– Wiley *Applied AI Letters* 副主编
 - 2022–2023 多伦多大学 Climate Positive Energy Initiative 学术副研究主任
-- 分会组织：NanoGe "AI for nanomaterials"（巴塞罗那，2024）；加拿大化学大会"理论指导的能源材料发现"（卡尔加里，2022）；NanoGe "钙钛矿量子点：合成、性质与应用"（线上，2020）
+- 分会联合组织：NanoGe "AI for nanomaterials"（巴塞罗那，2024）；加拿大化学大会"理论指导的能源材料发现"（卡尔加里，2022）；NanoGe "钙钛矿量子点：合成、性质与应用"（线上，2020）
 
 ## 教学 · Teaching
 
@@ -48,7 +48,7 @@
 | 2019–2024 | CHM 1453 密度泛函理论（研究生） | 7–15 |
 | 2023–2024 | CHM B23 化学热力学与动力学 | 60 |
 | 2019–2023 | CHM B21 原子结构与光谱 | 15–27 |
-| 2020–2023 | CHM A11 普通化学 II | 600–1000 |
+| 2020–2023 | CHM A11 Introductory Chemistry II（入门化学 II） | 600–1000 |
 | 2022 | CHM D92 高级化学实验 | 8 |
 
 ## 指标 · Metrics

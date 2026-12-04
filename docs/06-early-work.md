@@ -96,4 +96,4 @@ $$H = \sum_i\varepsilon_i c_i^\dagger c_i + \frac12\sum_{ijkl}V_{ijkl}\,c_i^\dag
 
 ## 4. 从早期到 Sargent 组的桥梁
 
-**[Voznyy, *J. Phys. Chem. C* 2011 — Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands](https://doi.org/10.1021/jp205784g)**（独著）是 NRC 时期的最后一篇、也是转入胶体量子点表面化学的起点：它把 SAM 研究中"配体–表面键 + 吸附物迁移"的经验，与 NRC 的纳米晶电子结构理论合在一起，详见 [01 §3.1](01-colloidal-quantum-dots.md)。
+**[Voznyy, *J. Phys. Chem. C* 2011 — Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands](https://doi.org/10.1021/jp205784g)**（独著）是 NRC 时期最后的论文之一，也是转入胶体量子点表面化学的起点：它把 SAM 研究中"配体–表面键 + 吸附物迁移"的经验，与 NRC 的纳米晶电子结构理论合在一起，详见 [01 §3.1](01-colloidal-quantum-dots.md)。

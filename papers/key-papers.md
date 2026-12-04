@@ -50,7 +50,7 @@
 
 11. **Dinic & Voznyy, *Adv. Theory Simul.* 2023** — [Unconstrained ML cathode screening with class balancing](https://doi.org/10.1002/adts.202300081) ✅
     无需锂化结构预测嵌锂电压；补算 Li 结合不利的材料平衡类别；预测 572 种 >3.5 V 候选。
-    *Predicts lithiation voltage from the delithiated structure alone; 572 candidates above 3.5 V.*
+    *Predicts lithiation voltage from the nonlithiated structure alone; 572 candidates above 3.5 V.*
 
 12. **Dinic … Voznyy, *Comput. Mater. Sci.* 2023** — [ML for direct-bandgap materials](https://doi.org/10.1016/j.commatsci.2023.112580) ⚠️
 13. **Dinic … Voznyy, *Adv. Funct. Mater.* 2021** — [Applied ML for next-generation functional materials](https://doi.org/10.1002/adfm.202104195) ✅（综述：光电、电池、电催化中的 ML 方法、挑战与趋势）
@@ -66,7 +66,7 @@
     *Rigorous ¹³C-NMR and LC-MS protocols for electrochemical urea quantification.*
 
 16. **Singh & Voznyy, *Results Mater.* 2022** — [FeAlCr for acidic OER](https://doi.org/10.1016/j.rinma.2022.100303) ✅
-    价格约 IrO₂ 的 1/670；652 mV 达 10 mA/cm²；FE ≈ 70%；pH 1.3 稳定 100 h。
+    价格约 IrO₂ 的 1/670；652 mV 过电位达 10 mA/cm²；FE ≈ 70%；pH 1.3 稳定 100 h。
 
 17. **Hao … Voznyy, *ACS Mater. Lett.* 2021** — [Low-energy facets in nitrogen electroreduction](https://doi.org/10.1021/acsmaterialslett.0c00611) ✅
     低能晶面 Ni₃S₄ 的 NRR FE 6.8 ± 3.3%（无序对照 1.9 ± 3.6%）；Lewis 酸碱位分离吸附、抑制 HER。
@@ -144,13 +144,13 @@
 
 | # | 论文 | Voznyy 位次 | 一句话 | 证据 |
 |---|---|---|---|---|
-| 45 | [Zhang et al., *Science* 2016 — FeCoW OER](https://doi.org/10.1126/science.aaf1525) | 3/25 | DFT 指导高价 W 调制 3d 氧化物；室温凝胶法；碱性 191 mV @10 mA/cm²，>500 h | ✅ |
+| 45 | [Zhang et al., *Science* 2016 — FeCoW OER](https://doi.org/10.1126/science.aaf1525) | 3/25 | DFT 指导高价 W 调制 3d 氧化物；室温溶胶-凝胶法；碱性 191 mV @10 mA/cm²，>500 h | ✅ |
 | 46 | [Tan et al., *Science* 2017 — Contact passivation](https://doi.org/10.1126/science.aai9081) | 3/18 | Cl 封端 TiO₂ 电子层；认证 20.1%/19.5%（0.049/1.1 cm²）；500 h MPP 保持 90% | ✅ |
 | 47 | [Yuan et al., *Nat. Nanotechnol.* 2016 — Perovskite energy funnels](https://doi.org/10.1038/nnano.2016.110) | 6/13 | 准二维多 n 相能量漏斗用于高效 LED | ⚠️ |
 | 48 | [Liu et al., *Nature* 2016 — Field-induced reagent concentration](https://doi.org/10.1038/nature19060) | 5/19 | 纳米尖端局域强场浓缩阳离子/CO₂ 提升 CO₂RR | ⚠️ |
 | 49 | [Zhong et al., *Nature* 2020 — Active ML for CO₂ catalysts](https://doi.org/10.1038/s41586-020-2242-8) | 12/22 | DFT + 主动学习筛选 Cu 基金属间化合物 | ⚠️ |
 | 50 | [Quan et al., *JACS* 2016 — Ligand-stabilized RD perovskites](https://doi.org/10.1021/jacs.5b11740) | 4/12 | DFT：PEA 插层范德华作用提高形成能；认证 15.3% 无迟滞 | ✅ |
-| 51 | [Ip et al., *Nat. Nanotechnol.* 2012 — Hybrid passivation](https://doi.org/10.1038/nnano.2012.127) | 4/17 | 卤素 + 有机混合钝化 CQD 固体 | ⚠️ |
+| 51 | [Ip et al., *Nat. Nanotechnol.* 2012 — Hybrid passivation](https://doi.org/10.1038/nnano.2012.127) | 4/17 | 卤化物 + 有机混合钝化 CQD 固体 | ⚠️ |
 | 52 | [Xu et al., *Nat. Commun.* 2015 — Perovskite–PCBM hybrids](https://doi.org/10.1038/ncomms8081) | 5/18 | PCBM 钝化 PbI₃⁻ 反位、抑制离子迁移与迟滞 | ✅ |
 | 53 | [Pan et al., *Adv. Mater.* 2016 — PQD LEDs by surface engineering](https://doi.org/10.1002/adma.201600784) | 13/20 | 卤素离子对配体两步交换 | ✅ |
 | 54 | [Dong et al., *Nat. Nanotechnol.* 2020 — Bipolar-shell PQDs](https://doi.org/10.1038/s41565-020-0714-5) | 28/30 | 强限域钙钛矿 QD 双极壳，蓝光 LED | ⚠️ |
@@ -168,7 +168,7 @@
 | 66 | [Wen et al., *JACS* 2021 — Sr–Ru–Ir acidic OER](https://doi.org/10.1021/jacs.1c00384) | 19/25 | 190 mV @10 mA/cm²，1500 h 后 <225 mV；抑制 LOM | ✅ |
 | 67 | [Tran et al., *ACS Catal.* 2023 — OC22](https://doi.org/10.1021/acscatal.2c05426) | 14/17 | 62,331 次氧化物 DFT 弛豫数据集与 GNN 基准 | ✅ |
 | 68 | [Quan et al., *Nano Lett.* 2017 — Energy landscape in quasi-2D](https://doi.org/10.1021/acs.nanolett.7b00976) | 6/16 | 1.8 mW/cm² 下 PLQY 60%；EQE 7.4% | ✅ |
-| 69 | [Zheng et al., *Joule* 2017 — S-modulated Sn → formate](https://doi.org/10.1016/j.joule.2017.09.014) | 11/18 | 硫调制 Sn 位高选择性甲酸 | ⚠️ |
+| 69 | [Zheng et al., *Joule* 2017 — S-modulated Sn → formate](https://doi.org/10.1016/j.joule.2017.09.014) | 11/18 | 硫调制 Sn 位高选择性生成甲酸盐 | ⚠️ |
 | 70 | [Zhao et al., *Nat. Commun.* 2018 — Perovskite seeding growth](https://doi.org/10.1038/s41467-018-04029-7) | 7/14 | 稳定效率 21.5%、Voc 1.13 V | ✅ |
 
 完整列表见 [index-by-year.md](index-by-year.md) 与 [index-by-topic.md](index-by-topic.md)。

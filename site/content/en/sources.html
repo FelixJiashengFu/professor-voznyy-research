@@ -1,0 +1,57 @@
+<h2 id="sources-s1">1. Sources</h2>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>Source</th>
+<th>Used for</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Source"><span class="lab">Source</span><strong>OpenAlex</strong> author A5051815230 (ORCID 0000-0002-8656-5074)</td>
+<td data-l="Used for"><span class="lab">Used for</span>Metadata for all papers (title, year, journal, DOI, author position, citation count) and abstracts where available; snapshot taken on 2026-12-04</td>
+<td data-l="Link"><span class="lab">Link</span><code>https://api.openalex.org/works?filter=author.id:A5051815230</code></td>
+</tr>
+<tr>
+<td data-l="Source"><span class="lab">Source</span>Voznyy's CV (public PDF on the Ukrainian Science Diaspora platform; 2025 in the file name, header date 2024-04)</td>
+<td data-l="Used for"><span class="lab">Used for</span>Education, employment, research summary, awards, teaching, service</td>
+<td data-l="Link"><span class="lab">Link</span><a href="https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td data-l="Source"><span class="lab">Source</span>U of T News (2023-02-07)</td>
+<td data-l="Used for"><span class="lab">Used for</span>Clean Energy Lab, 1000-fold ML speedup, Niagara supercomputer, NSERC funding</td>
+<td data-l="Link"><span class="lab">Link</span><a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">Link</a></td>
+</tr>
+<tr>
+<td data-l="Source"><span class="lab">Source</span>Lawson Climate Institute project page</td>
+<td data-l="Used for"><span class="lab">Used for</span>PhD project (ML-predicted PDOS to accelerate the discovery of battery materials)</td>
+<td data-l="Link"><span class="lab">Link</span><a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Link</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other public pages that were found but not used in depth: <a href="https://utsc.utoronto.ca/physsci/node/700" target="_blank" rel="noopener">UTSC profile page</a>, <a href="https://discover.research.utoronto.ca/24655-oleksandr-voznyy" target="_blank" rel="noopener">U of T Discover Research</a>, <a href="https://acceleration.utoronto.ca/researcher/oleksandr-voznyy" target="_blank" rel="noopener">Acceleration Consortium researcher page</a>, and <a href="https://lci.utoronto.ca/member/alex-voznyy/" target="_blank" rel="noopener">LCI member page</a>.</p>
+<h2 id="sources-s2">2. Pipeline</h2>
+<ol>
+<li>All 293 works by this author were retrieved from OpenAlex; after errata and paratext were removed, <strong>284 items</strong> remained and were saved as <code>data/openalex_works.psv</code> (the data behind this site's <a href="#papers">Papers</a> page).</li>
+<li><code>scripts/build_index.py</code> removed duplicates (different versions with the same title, German-edition copies of Angewandte papers, multiple versions of a preprint), counted article/review/letter records as journal items (<strong>234 papers</strong>), and assigned the rest to preprints/conference items/datasets.</li>
+<li>Papers were assigned one or more tags (QD, PVK, CAT, BAT, ML, SURF, THEORY, OTHER) by <strong>title keyword rules</strong>; the rules can be viewed and modified in the script.</li>
+<li>For Voznyy's first- and last-author papers and for papers with ≥400 citations, their OpenAlex abstracts were read (55 papers in all had abstracts), and the deep dives and <a href="#key-papers">Key papers</a> were written on that basis.</li>
+<li>The sections on principles and mathematics are textbook-level background (<span class="ev bg" title="Textbook background, not a claim about this paper">Background</span>), independent of any specific paper.</li>
+</ol>
+<h2 id="sources-s3">3. Limitations (please read)</h2>
+<ul>
+<li><strong>Author disambiguation</strong>: OpenAlex's automatic disambiguation may occasionally miss a paper or include one by mistake. The Google Scholar figures (CV: h-index 102, about 47,500 citations, 2025-04) differ from this collection's OpenAlex snapshot in both counting scope and point in time, so the two cannot be compared directly. A missing paper can be added directly by appending a row to <code>data/openalex_works.psv</code> and rerunning the script.</li>
+<li><strong>Missing abstracts</strong>: some papers in Nature-family journals have no abstract in OpenAlex (e.g., Zhong 2020 <em>Nature</em>, Dong 2020 <em>Nat. Nanotechnol.</em>). These entries are marked <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span>: their details could not be checked against the abstract (some come from general knowledge), so please see the original paper; <strong>no data are invented</strong>.</li>
+<li><strong>"Last author" ≠ "corresponding author"</strong>: author position is only a statistical fact; corresponding authorship was not checked paper by paper.</li>
+<li><strong>Topic classification is heuristic</strong>: it is based on title keywords and may mislabel papers; papers that span several research areas appear under multiple topics.</li>
+<li><strong>Citation counts change</strong>: citations are from the 2026-12-04 snapshot.</li>
+<li><strong>Not included</strong>: grants, student lists, and invited talks (for these the CV only notes "up-to-date list is provided on the PTR form," and that form is not public); the CV lists no patents.</li>
+</ul>
+<h2 id="sources-s4">4. How to update</h2>
+<pre><code class="language-bash"># 1) Re-export with the OpenAlex API (either a browser or curl works)
+#    https://api.openalex.org/works?filter=author.id:A5051815230&amp;per_page=200&amp;page=1
+# 2) Update the data following the column format of data/openalex_works.psv
+# 3) Regenerate the index
+python3 scripts/build_index.py
+</code></pre>

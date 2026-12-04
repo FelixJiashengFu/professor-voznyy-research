@@ -1,7 +1,7 @@
 <blockquote>
 <p>标记 Legend：<span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span> 已对照摘要核实 · <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 教科书背景 · <span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 推断/待核实。</p>
 </blockquote>
-<p>这是 Voznyy <strong>独立课题组（2018–）的主轴</strong>。CV 中列出的研究概述首条即"用图卷积网络预测态密度与本征矢、晶体材料的机器学习力场、缺陷与缺陷容忍"。他在 U of T 新闻中把传统量子化学称为"computing by brute force"，目标是<strong>用 ML 把筛选提速约 1000 倍</strong>，从而"更快、更有把握地开始合成新材料"（<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News, 2023</a>）。</p>
+<p>这是 Voznyy <strong>独立课题组（2018–）的主轴</strong>。CV 中列出的研究概述首条即"用图卷积网络预测态密度与本征矢、晶体材料的机器学习力场、缺陷与缺陷容忍"。他在 U of T 新闻中把传统量子化学称为"computing by brute force"，<strong>其团队的 ML 模型可把这类计算提速 1000 倍</strong>，从而"更早、更有把握（确信其可行）地开始实际制备这些材料"（<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News, 2023</a>）。</p>
 <p>近年他的 ML 工作呈现一条清晰主线：<strong>从"把 DFT 数据拟合得更好"转向"追问 ML 为什么在某些性质上失败"</strong>，并提出把量子力学信息（轨道电荷、哈密顿量、PDOS）显式注入模型。</p>
 <hr>
 <h2 id="ml-s1">0. 路线图 · Roadmap</h2>
@@ -33,14 +33,14 @@
 <li>为 <strong>Materials Project 全部化合物</strong>生成 PDOS 指纹，并按轨道分辨 PDOS 相似度聚类；</li>
 <li>演示可找到<strong>电子性质相似但结构截然不同</strong>的材料，用于光伏、催化和电池。</li>
 </ul>
-<p>相关项目页：<a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Lawson Climate Institute 项目 "Accelerated discovery of battery materials using ML-predicted PDOS"</a>（博士生 Ihor Neporozhnii）。</p>
+<p>相关项目页：<a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Lawson Climate Institute 项目 "Accelerated discovery of battery materials using ML-predicted projected density of states"</a>（博士生 Ihor Neporozhnii）。</p>
 <p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> PDOS 定义：</p>
 <p>$$g_{i,l}(E) = \sum_{n,\mathbf k} w_{\mathbf k}\,\big|\langle \phi_{i,l}|\psi_{n\mathbf k}\rangle\big|^2\,\delta(E-\varepsilon_{n\mathbf k})$$</p>
 <p>实际中 $\delta$ 用高斯展宽，并离散成能量网格上的向量；两种材料的相似度可用余弦相似度 $\cos\theta = \frac{\mathbf g_A\cdot\mathbf g_B}{\|\mathbf g_A\|\|\mathbf g_B\|}$ 或 Wasserstein（推土机）距离，后者对能量平移更稳健。<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> ProDosNet 实际采用的相似度度量和聚类算法请查原文。</p>
 <p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 为什么电子指纹更好：许多功能（光吸收、催化 d 带中心、正极氧化还原）直接由带边附近特定元素特定轨道的态决定，而这些态可以在结构完全不同的化合物中出现。</p>
 <hr>
 <h2 id="ml-s4">3. 不需要先知道平衡结构：应变增强与几何优化</h2>
-<p><strong><a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Dinic &amp; Voznyy et al., <em>Patterns</em> 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<p><strong><a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Dinic et al., <em>Patterns</em> 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
 <ul>
 <li>现有 ML 模型需要<strong>已优化的平衡结构</strong>才能准确预测形成能，而新材料的平衡结构未知、需昂贵优化 → 筛选瓶颈；</li>
 <li>用现成的<strong>弹性数据</strong>对数据集做增强，让模型学习<strong>晶体能量对全局应变的响应</strong>；</li>
@@ -62,7 +62,7 @@
 <li>在比以往研究多一个数量级的材料中筛选，DFT 验证最佳候选；加上稳定性与电导约束，预测 <strong>572 种电压 &gt; 3.5 V</strong> 的材料，其中一些<strong>不基于常规过渡金属</strong>。</li>
 </ul>
 <p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 正极电压公式见 <a href="#batteries-voltage">电池</a>。类别不平衡的标准处理：加权损失 $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$，$w_c\propto 1/n_c$；或过采样少数类。本文的做法是<strong>主动补算</strong>少数类数据，这在数据可由计算生成的领域尤其有效。</p>
-<p>相关：直接带隙发光/光伏材料的 ML 发现 <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic &amp; Voznyy, <em>Comput. Mater. Sci.</em> 2023</a>；综述 <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span>（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>；可解释的半导体 ML 发现 <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>。</p>
+<p>相关：直接带隙发光/光伏材料的 ML 发现 <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic et al., <em>Comput. Mater. Sci.</em> 2023</a>；综述 <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span>（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>；可解释的半导体 ML 发现 <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>。</p>
 <hr>
 <h2 id="ml-s6">5. 机器学习力场 MLFF / MLIP</h2>
 <h3 id="ml-s7">5.1 基本形式 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>

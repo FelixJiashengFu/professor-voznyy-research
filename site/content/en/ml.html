@@ -1,0 +1,154 @@
+<blockquote>
+<p>Legend: <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span> verified against the abstract · <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> textbook background · <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> inference / unverified.</p>
+</blockquote>
+<p>This is <strong>the main thread of Voznyy's independent group (2018–)</strong>. The first item in the research summary listed in his CV consists of "density of states and eigenvectors predictions using graph convolution neural networks," "machine-learning-based force fields for crystalline materials," and "defects and defect tolerance." In U of T News, he called conventional quantum chemistry "computing by brute force"; <strong>his team's ML model can do these calculations 1000 times faster</strong>, so that the group can "start physically creating" new materials "sooner and with greater certainty that they will work" (<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News, 2023</a>).</p>
+<p>In recent years, his ML work has followed a clear trajectory: <strong>a shift from "fitting DFT data better" to "asking why ML fails for certain properties"</strong>, together with proposals to inject quantum-mechanical information (orbital charges, Hamiltonians, PDOS) explicitly into the models.</p>
+<hr>
+<h2 id="ml-s1">0. Roadmap</h2>
+<pre><code>2019  ML-in-the-loop optimization of QD synthesis (ACS Nano)
+2020  Active learning for CO2 catalysts (Nature, collaboration)  ·  Crystal site feature embedding (Matter, collaboration)
+2021  Review: applying ML to develop next-generation functional materials (AFM)
+2023  Strain data augmentation → ML geometry optimization (Patterns) · Unconstrained cathode screening + class balancing (Adv Theory Simul)
+      ML for direct-bandgap materials (Comput Mater Sci) · Interpretable semiconductor discovery (npj, collaboration) · OC22 (ACS Catal, collaboration)
+2024  Stability and transferability of ML force fields (Digital Discovery)
+2025  GNN property predictors inverted into molecule generators (Nat Commun) · Training atomic charges with generalized forces (preprint)
+2026  ProDosNet electronic fingerprints (PRX Intelligence) · Illusion of chemical continuity / discreteness of the periodic table (preprint)
+      Δ-learning baseline paradox (preprint) · Multitask MLIPs with semiempirical orbital charges (arXiv) · Screening of blue OLED phosphors (ChemRxiv)
+      QM9 ωB97M-V dataset (Zenodo)
+</code></pre>
+<hr>
+<h2 id="ml-s2">1. Crystal GNN basics <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h2>
+<p>A crystal is represented as a graph $G=(V,E)$: nodes = atoms (features: element, electronegativity, radius…), edges = neighbors within a cutoff radius (features: a Gaussian expansion of the distance, $e_k(d) = \exp[-(d-\mu_k)^2/\sigma^2]$).</p>
+<p><strong>CGCNN-type convolution</strong> (Xie &amp; Grossman 2018):</p>
+<p>$$\mathbf v_i^{(t+1)} = \mathbf v_i^{(t)} + \sum_{j,k}\sigma\!\left(\mathbf z_{(i,j)_k}\mathbf W_f + \mathbf b_f\right)\odot g\!\left(\mathbf z_{(i,j)_k}\mathbf W_s + \mathbf b_s\right),\quad \mathbf z_{(i,j)_k} = \mathbf v_i\oplus\mathbf v_j\oplus\mathbf u_{(i,j)_k}$$</p>
+<p>The general <strong>message-passing</strong> framework:</p>
+<p>$$\mathbf m_i^{(t)} = \sum_{j\in\mathcal N(i)} M_t(\mathbf h_i^{(t)},\mathbf h_j^{(t)},\mathbf e_{ij}),\qquad \mathbf h_i^{(t+1)} = U_t(\mathbf h_i^{(t)},\mathbf m_i^{(t)}),\qquad \hat y = R(\{\mathbf h_i^{(T)}\})$$</p>
+<p>The readout $R$ is usually sum or mean pooling. <strong>Sum pooling</strong> naturally guarantees the <strong>extensivity</strong> of the total energy: $E=\sum_i E_i$.</p>
+<hr>
+<h2 id="ml-s3">2. Electronic-structure fingerprints: ProDosNet</h2>
+<p><strong><a href="https://doi.org/10.1103/g86f-dn26" target="_blank" rel="noopener">Neporozhnii et al., <em>PRX Intelligence</em> 2026 — Navigating the Materials Space with Machine-Learning-Generated Electronic Fingerprints</a></strong> (preprint <a href="https://doi.org/10.26434/chemrxiv-2023-j1szt-v2" target="_blank" rel="noopener">ChemRxiv 2023</a>; Voznyy: corresponding author) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Problem: finding new materials "near" known high-performing ones requires a similarity measure; <strong>structural fingerprints often do not translate into similarity of properties</strong>; electronic fingerprints (DOS, band structures) are better, but computing them one by one for &gt;100,000 materials is too expensive.</li>
+<li><strong>ProDosNet</strong>: a graph convolutional network trained on <strong>atom- and orbital-resolved projected densities of states (PDOS)</strong> that predicts electronic structure at very low cost.</li>
+<li>PDOS fingerprints are generated for <strong>all compounds in the Materials Project</strong> and clustered by orbital-resolved PDOS similarity.</li>
+<li>The authors demonstrate that the approach can find materials with <strong>similar electronic properties but very different structures</strong>, for use in photovoltaics, catalysis, and batteries.</li>
+</ul>
+<p>Related project page: <a href="https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/" target="_blank" rel="noopener">Lawson Climate Institute project "Accelerated discovery of battery materials using ML-predicted projected density of states"</a> (PhD student Ihor Neporozhnii).</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Definition of the PDOS:</p>
+<p>$$g_{i,l}(E) = \sum_{n,\mathbf k} w_{\mathbf k}\,\big|\langle \phi_{i,l}|\psi_{n\mathbf k}\rangle\big|^2\,\delta(E-\varepsilon_{n\mathbf k})$$</p>
+<p>In practice, $\delta$ is replaced by Gaussian broadening and the result is discretized into a vector on an energy grid; the similarity of two materials can be measured with the cosine similarity $\cos\theta = \frac{\mathbf g_A\cdot\mathbf g_B}{\|\mathbf g_A\|\|\mathbf g_B\|}$ or with the Wasserstein (earth mover's) distance, the latter being more robust to energy shifts. <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> See the original paper for the similarity measure and clustering algorithm that ProDosNet actually uses.</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Why electronic fingerprints are better: many functional properties (light absorption, the d-band center in catalysis, cathode redox) are determined directly by the states of specific orbitals of specific elements near the band edges, and such states can occur in compounds with completely different structures.</p>
+<hr>
+<h2 id="ml-s4">3. No need to know the equilibrium structure first: strain augmentation and geometry optimization</h2>
+<p><strong><a href="https://doi.org/10.1016/j.patter.2022.100663" target="_blank" rel="noopener">Dinic et al., <em>Patterns</em> 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Existing ML models need <strong>optimized equilibrium structures</strong> to predict formation energies accurately, but the equilibrium structures of new materials are unknown and require expensive optimization → a screening bottleneck.</li>
+<li>The dataset is augmented with readily available <strong>elastic data</strong>, so that the model learns <strong>the response of the crystal energy to global strain</strong>.</li>
+<li>Adding global strain also improves the model's understanding of <strong>local strain</strong>, significantly increasing the accuracy of energy predictions for distorted structures.</li>
+<li>On this basis, an <strong>ML geometry optimizer</strong> is built, which improves formation-energy predictions for structures with perturbed atomic positions.</li>
+<li>Additional details from the press release: the calculations were run on Niagara, the University of Toronto supercomputer at SciNet, with NSERC funding, and the approach "allows the model to relax a crystal structure to its more stable configuration" (<a href="https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently" target="_blank" rel="noopener">U of T News</a>) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Linear-elastic energy (Voigt notation):</p>
+<p>$$E(\boldsymbol\varepsilon) \approx E_0 + \frac{V_0}{2}\,\boldsymbol\varepsilon^{\mathsf T}\mathbf C\,\boldsymbol\varepsilon$$</p>
+<p>Once the elastic tensor $\mathbf C$ is known, "free" energy labels can be generated for any small strain $\boldsymbol\varepsilon$. Given a differentiable $\hat E(\mathbf r,\mathbf h)$ ($\mathbf h$ is the lattice matrix), geometry optimization is simply gradient descent:</p>
+<p>$$\mathbf F_i = -\frac{\partial\hat E}{\partial\mathbf r_i},\qquad \boldsymbol\sigma = \frac{1}{V}\frac{\partial\hat E}{\partial\boldsymbol\varepsilon},\qquad \mathbf r_i \leftarrow \mathbf r_i + \alpha\,\mathbf F_i$$</p>
+<hr>
+<h2 id="ml-s5">4. Cathode-material screening and class imbalance</h2>
+<p><strong><a href="https://doi.org/10.1002/adts.202300081" target="_blank" rel="noopener">Dinic &amp; Voznyy, <em>Adv. Theory Simul.</em> 2023 — Unconstrained ML Screening for New Li-Ion Cathode Materials Enhanced by Class Balancing</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Earlier models were trained on both lithiated and nonlithiated structures, which amounts to "reproducing the known" and does not generalize to materials whose lithiated structures are unknown.</li>
+<li>The authors train models that <strong>predict the lithiation voltage without requiring an explicit lithiated structure</strong>.</li>
+<li>Among the newly added DFT data, <strong>the most valuable are materials with unfavorable Li binding</strong> (a class missing from the original dataset) → class balancing.</li>
+<li>The screening covers an order of magnitude more materials than previous studies, and the best candidates are verified with DFT; with stability and conductivity constraints added, <strong>572 materials with voltages &gt; 3.5 V</strong> are predicted, some of which are <strong>not based on conventional transition metals</strong>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> For the cathode voltage formula, see <a href="#batteries-voltage">Batteries</a>. Standard remedies for class imbalance: a weighted loss $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$, $w_c\propto 1/n_c$; or oversampling of the minority class. This paper instead <strong>actively computes additional</strong> minority-class data, which is especially effective in fields where data can be generated by computation.</p>
+<p>Related: ML discovery of direct-bandgap light-emitting and photovoltaic materials <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic et al., <em>Comput. Mater. Sci.</em> 2023</a>; the review <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span> (summarizing ML-driven materials discovery in optoelectronics, batteries, and electrocatalysis, along with methods, challenges, and trends); crystal site feature embedding for exploring large chemical spaces <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>; interpretable ML discovery of semiconductors <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>.</p>
+<hr>
+<h2 id="ml-s6">5. Machine-learning force fields (MLFF / MLIP)</h2>
+<h3 id="ml-s7">5.1 Basic form <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span></h3>
+<p>$$E = \sum_i \varepsilon_\theta(\mathcal N_i),\qquad \mathbf F_i = -\nabla_{\mathbf r_i}E,\qquad \mathcal L = \lambda_E\,\big(E-\hat E\big)^2 + \frac{\lambda_F}{3N}\sum_i\big\|\mathbf F_i-\hat{\mathbf F}_i\big\|^2$$</p>
+<p>Equivariant networks satisfy $f(\mathbf R\mathbf x) = \mathbf R f(\mathbf x)$ (vector outputs rotate together with the input), so they are naturally correct for vector properties such as forces and dipoles.</p>
+<h3 id="ml-s8">5.2 Stability and transferability</h3>
+<p><strong><a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Duangdangchote &amp; Voznyy et al., <em>Digital Discovery</em> 2024 — Stability and transferability of MLFFs for MD applications</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: the paper benchmarks GNN models for MLFF-MD and <strong>introduces new metrics that go beyond the usual force and energy errors</strong>; with lithium-ion conductors as the example, the aim is to expand the screening of ion conductors for batteries.</p>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Why a small force error ≠ good MD: MD involves long-time integration, and once the model produces an unphysical attractive force outside its training distribution (high temperatures, rare configurations), the trajectory "explodes" (atomic collapse). Evaluation is therefore needed at the level of <strong>stability</strong> (how long a run lasts without crashing) and of <strong>observables</strong> (diffusion coefficients, RDF). The ionic conductivity is computed from MD:</p>
+<p>$$D = \lim_{t\to\infty}\frac{\langle|\mathbf r(t)-\mathbf r(0)|^2\rangle}{6t},\qquad \sigma = \frac{n q^2 D}{k_BT\,H_R},\qquad D(T) = D_0 e^{-E_a/k_BT}$$</p>
+<p>($H_R$: Haven ratio). Related conference abstract: discovery of solid-state electrolytes assisted by materials graph networks <a href="https://doi.org/10.1149/ma2023-01452471mtgabs" target="_blank" rel="noopener">ECS 2023</a>.</p>
+<h3 id="ml-s9">5.3 Multitask learning with electronic structure: semiempirical orbital charges</h3>
+<p><strong><a href="https://doi.org/10.48550/arxiv.2605.24073" target="_blank" rel="noopener">Neporozhnii et al., arXiv 2026 — Multitask learning with semiempirical orbital charges enables sample-efficient MLIPs</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Multitask training on the full Hamiltonian works well, but its size grows <strong>quadratically</strong> with the number of atoms, which makes it infeasible for large datasets.</li>
+<li>Instead, <strong>orbital-resolved semiempirical charges</strong> (<strong>GFN1-xTB</strong>, which grow <strong>linearly</strong> with the number of atoms) are used as the auxiliary task, and a dedicated <strong>equivariant</strong> charge-prediction model is implemented.</li>
+<li>Relative to an energy-only baseline, the energy MAE is <strong>reduced by 58%</strong> and <strong>the data requirement drops 5-fold</strong>; relative to a stronger baseline trained jointly on energies and forces, the reduction is still <strong>12%</strong>.</li>
+<li>The models match or outperform those trained on expensive DFT atomic charges; the latent space spontaneously <strong>clusters metals by their chemical properties</strong>; the charges are needed only during training, so inference efficiency is unchanged.</li>
+</ul>
+<h3 id="ml-s10">5.4 Training atomic charges with a "generalized force"</h3>
+<p><strong><a href="https://doi.org/10.26434/chemrxiv-2025-p3wd5" target="_blank" rel="noopener">Davis &amp; Voznyy et al., ChemRxiv 2025 — Training Models of Atomic Charge by Predicting a Generalized Force</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>The authors propose <strong>perturbing atomic charges</strong> to increase the diversity of the training data and labeling atoms with the corresponding <strong>energy derivatives</strong>; these atom-level labels <strong>are exactly the electronegativities defined in conceptual DFT</strong>.</li>
+<li>A crystal dataset of two-atom unit cells is constructed, and <strong>an external potential is applied</strong> to control the charge transfer between atoms; with the form of the external potential matched to the charge partitioning scheme, the electronegativity difference is computed from the strength of the external potential, and a <strong>near-linear</strong> relationship with the charge transfer is observed.</li>
+<li>Fitting these electronegativity differences by linear regression yields the parameters of a <strong>charge equilibration (QEq) model</strong>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Conceptual DFT and QEq:</p>
+<p>$$\mu = \left(\frac{\partial E}{\partial N}\right)_{v} = -\chi,\qquad \eta = \left(\frac{\partial^2E}{\partial N^2}\right)_{v}$$</p>
+<p>$$E(\{q\}) = \sum_i\left(\chi_i q_i + \tfrac12 J_i q_i^2\right) + \sum_{i&lt;j}J_{ij}q_iq_j,\quad \text{s.t.}\ \sum_i q_i = Q \;\Rightarrow\; \chi_i + J_iq_i + \sum_{j\ne i}J_{ij}q_j = \lambda\ (\forall i)$$</p>
+<p>This is the <strong>electronegativity equalization principle</strong>. For a two-atom system with $q_A=-q_B=q$, the equilibrium condition gives $\chi_A-\chi_B = -(J_A+J_B-2J_{AB})\,q$: <strong>the electronegativity difference is linear in the charge transfer</strong> — exactly the "near-linear relationship" reported in the abstract, and the hardness parameters can be obtained from the slope by regression.</p>
+<hr>
+<h2 id="ml-s11">6. The "ceiling" of ML: the discreteness of the periodic table</h2>
+<p><strong><a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk" target="_blank" rel="noopener">Wang … Voznyy, ChemRxiv 2025 — How the Discreteness of the Periodic Table Undermines ML Predictions</a></strong>; extended version <strong><a href="https://doi.org/10.21203/rs.3.rs-10463738/v1" target="_blank" rel="noopener">Voznyy et al., Research Square 2026 — The Illusion of Chemical Continuity Limits ML Generalization</a></strong> (<a href="https://doi.org/10.26434/chemrxiv-2025-vj4fk/v2" target="_blank" rel="noopener">ChemRxiv v2</a>) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>The "central dogma" of materials informatics is the <strong>scaling hypothesis</strong>: chemical space is a continuous manifold, and with enough data, deep learning can approximate any structure–property relationship.</li>
+<li>Thermodynamic properties such as formation energies have already approached DFT accuracy, but <strong>bandgap prediction has an error floor (about 0.4 eV) that does not converge with more data</strong>.</li>
+<li>Using a dataset of binary semiconductors and state-of-the-art GNNs (including coGN and foundation-model embeddings), the authors analyze the root cause: <strong>the total-energy landscape is smooth and transferable, whereas the bandgap manifold is topologically disconnected</strong>.</li>
+<li>Consequently, <strong>enlarging the dataset does not improve predictions</strong>; instead, <strong>negative learning</strong> appears: increasing the structural diversity of the training set (for example, adding rock-salt data to a zinc-blende model) <strong>lowers</strong> the prediction accuracy for unseen chemistries.</li>
+<li>The root of the problem lies in <strong>the discrete quantization of atomic orbitals and the resulting band crossings</strong>, which create <strong>non-differentiable cusps</strong> on the property surface.</li>
+<li>Conclusion: simple regression on atomic coordinates cannot resolve the intrinsic discontinuity of eigenvalue phenomena; a deeper integration of quantum mechanics is needed, for example <strong>using the Hamiltonian directly as a descriptor</strong>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The "cusp" in one line of math: the bandgap is $E_g(\mathbf x) = \min_{\mathbf k}\varepsilon_c(\mathbf k;\mathbf x) - \max_{\mathbf k}\varepsilon_v(\mathbf k;\mathbf x)$. When two bands (for example, the Γ and X valleys) cross as the composition $\mathbf x$ changes,</p>
+<p>$$E_g(\mathbf x) = \min\big(a(\mathbf x),\,b(\mathbf x)\big)$$</p>
+<p>even if $a,b$ are both smooth, the $\min$ is <strong>not differentiable</strong> at $a=b$ (direct-to-indirect gap transition). The total energy, by contrast, is a sum over all occupied states (plus double-counting terms); at a crossing, the contributions of the two bands are exchanged continuously, so <strong>the total energy remains smooth</strong>. This is the mathematical reason why "the total energy is easy to learn, but the bandgap is hard."</p>
+<hr>
+<h2 id="ml-s12">7. Δ-learning: can a better baseline make things worse?</h2>
+<p><strong><a href="https://doi.org/10.21203/rs.3.rs-11733069/v1" target="_blank" rel="noopener">Gameel &amp; Voznyy et al., Research Square 2026 — When a better baseline makes delta learning worse</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>Δ-learning trains on the residuals of an approximate baseline, and it is often assumed that "the smaller the residuals, the better"; the authors show that <strong>scale-based heuristics are not sufficient for choosing a baseline</strong>.</li>
+<li>Baselines for molecular total energies are tested with local GNNs (<strong>GemNet-T, SchNet</strong>): replacing a linear baseline with a neural network fitted to the same element counts <strong>makes the residuals smaller in scale, but the test errors of both networks increase</strong>, with the GemNet-T error <strong>more than doubling</strong>.</li>
+<li>Across several local structural descriptors, more flexible baselines leave smaller residuals that are nonetheless <strong>harder to learn</strong> relative to their scale; <strong>semiempirical baselines</strong> leave larger residuals yet improve in-domain accuracy and out-of-domain transferability.</li>
+<li>Before training, the difference is characterized by a <strong>scale-normalized graph Dirichlet roughness</strong>, which varies in step with the normalized prediction error and can serve as a diagnostic for choosing the target.</li>
+<li>The authors propose a principle of <strong>baseline complementarity</strong>: a good baseline should capture the part of the contribution that the downstream architecture <strong>finds hard to predict</strong>.</li>
+<li>Accompanying data: <strong><a href="https://doi.org/10.5281/zenodo.24203174" target="_blank" rel="noopener">Gameel &amp; Voznyy, Zenodo 2026 — Psi4 total energies of 130,807 QM9 molecules at ωB97M-V/def2-SVPD</a></strong>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Graph Dirichlet energy (roughness):</p>
+<p>$$\mathcal E_D(f) = \frac12\sum_{(i,j)\in E} w_{ij}\,(f_i - f_j)^2 = \mathbf f^{\mathsf T}\mathbf L\,\mathbf f$$</p>
+<p>($\mathbf L$: graph Laplacian). Normalized by the signal variance, it measures "how sharply" the target varies over the graph; local message-passing networks are essentially low-pass filters and are good at learning smooth signals. <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> See the original paper for the exact definition of the normalization.</p>
+<hr>
+<h2 id="ml-s13">8. Generation: running a GNN in reverse</h2>
+<p><strong><a href="https://doi.org/10.1038/s41467-025-59439-1" target="_blank" rel="noopener">Therrien, … Voznyy, <em>Nat. Commun.</em> 2025 — Using GNN property predictors as molecule generators</a></strong> (Voznyy: corresponding author, 45 citations) <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span></p>
+<ul>
+<li>The <strong>invertibility</strong> of neural networks is used to generate molecular structures with target electronic properties directly: starting from a random graph or an existing molecule, <strong>the GNN weights are kept fixed and gradient ascent is performed on the input (the molecular graph)</strong>, pushing it toward the target property.</li>
+<li><strong>Valence rules are strictly enforced</strong> through careful graph construction.</li>
+<li>The method <strong>relies entirely on the property predictor</strong> and requires no additional training of a generative model on molecular structures.</li>
+<li>Molecules with a specified HOMO–LUMO gap (verified by DFT) and a specified octanol–water partition coefficient, logP, are generated; hit rates are comparable to or better than those of state-of-the-art generative models, with <strong>higher diversity</strong>.</li>
+<li>During validation, a dataset of <strong>1617 new molecules</strong> and their DFT properties was built, which can serve as an <strong>out-of-distribution test set</strong> for models trained on QM9.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Formalization:</p>
+<p>$$\mathbf A^*,\mathbf X^* = \arg\min_{\mathbf A,\mathbf X}\big(f_\theta(\mathbf A,\mathbf X) - y^\star\big)^2,\qquad \mathbf X\leftarrow\mathbf X - \eta\,\nabla_{\mathbf X}\mathcal L,\ \ \mathbf A\leftarrow\mathbf A - \eta\,\nabla_{\mathbf A}\mathcal L$$</p>
+<p>The discrete adjacency matrix and atom types have to be relaxed into continuous variables (for example, through a softmax parameterization) and projected back onto a graph that satisfies valence after each step. <span class="ev wa" title="An inference, or a detail not checked against the original paper">Unverified</span> See the original paper for the specific relaxation and constraint construction. The method shares its roots with DeepDream and adversarial examples: all of them take gradients with respect to the input.</p>
+<h3 id="ml-s14">8.1 Phosphorescent blue OLED emitters</h3>
+<p><strong><a href="https://doi.org/10.26434/chemrxiv.15003869/v1" target="_blank" rel="noopener">Davis … Voznyy, ChemRxiv 2026 — Accelerating discovery of phosphorescent blue OLED emitters using chemical foundation models</a></strong> <span class="ev ok" title="Checked against the paper&#x27;s abstract or an official page">Verified</span>: on an experimental dataset extracted from the literature, <strong>MLIP-based predictions of emission wavelengths are no worse than those of empirical ML</strong>; MLIPs are used to screen <strong>millions of molecules</strong> for blue emission; the authors recommend that virtual screening in the future focus on "machine learned proxies for DFT prediction pipelines" rather than on models fitted directly to experimental data. <span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> The phosphorescence of Ir complexes arises because strong spin–orbit coupling makes the T₁→S₀ transition allowed; the emission energy ≈ $E(T_1)-E(S_0)$ can be computed with ΔSCF (optimizing the T₁ and S₀ geometries separately), and this is precisely the step at which MLIPs can replace DFT.</p>
+<hr>
+<h2 id="ml-s15">9. Active learning and closed loops <a id="ml-active-learning"></a></h2>
+<ul>
+<li><strong>ML-in-the-loop synthesis</strong>: <a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy, <em>ACS Nano</em> 2019</a> (see <a href="#qd-s18">Quantum dots §4.5</a>).</li>
+<li><strong>Active-learning discovery of CO₂ catalysts</strong>: <a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong, <em>Nature</em> 2020</a> (see <a href="#catalysis-s16">Catalysis §3.4</a>).</li>
+<li>AI + high-throughput experimentation accelerating the discovery of reaction mechanisms (invited talk) <a href="https://doi.org/10.1149/ma2025-01381828mtgabs" target="_blank" rel="noopener">Han … Sargent, ECS 2025</a>.</li>
+</ul>
+<p><span class="ev bg" title="Textbook background, not a claim about this paper">Background</span> Bayesian optimization: a Gaussian-process surrogate provides the posterior mean $\mu(\mathbf x)$ and standard deviation $\sigma(\mathbf x)$, and an acquisition function selects the next experiment:</p>
+<p>$$\text{UCB}(\mathbf x) = \mu(\mathbf x) + \kappa\,\sigma(\mathbf x),\qquad \text{EI}(\mathbf x) = (\mu - f^*)\,\Phi(z) + \sigma\,\phi(z),\ \ z = \frac{\mu - f^*}{\sigma}$$</p>
+<p>$\kappa$ controls "exploitation vs exploration." In a self-driving lab (SDL), this loop is carried out by robots that perform the synthesis and characterization.</p>
+<hr>
+<h2 id="ml-s16">10. Takeaways</h2>
+<ol>
+<li><strong>Data engineering &gt; piling on models</strong>: strain augmentation, class balancing, and the choice of Δ-learning baselines are all ways of "giving the model a more suitable learning target."</li>
+<li><strong>The return of physics priors</strong>: PDOS fingerprints, multitask learning with orbital charges, generalized forces and electronegativity, Hamiltonian descriptors — putting quantum-mechanical structure explicitly back into the models.</li>
+<li><strong>Honest negative results</strong>: the bandgap error floor and negative learning mark the limits of the "big data" paradigm, which is of methodological significance for the entire materials-ML community.</li>
+</ol>
