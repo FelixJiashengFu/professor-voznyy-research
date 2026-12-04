@@ -21,7 +21,7 @@
 <p>$$\frac{\partial E_g}{\partial R} \approx -\frac{\hbar^2\pi^2}{\mu R^3} \quad\Rightarrow\quad \sigma_E \approx \left|\frac{\partial E_g}{\partial R}\right|\sigma_R = 2\,\Delta E_{\text{conf}}\,\frac{\sigma_R}{R}$$</p>
 <p>这条式子解释了为什么<strong>单分散性（monodispersity）</strong>如此关键：尺寸 5% 的涨落在小 QD 中会造成几十 meV 的吸收峰展宽（见 §4.5 的机器学习合成工作）。</p>
 <h3 id="qd-s4">2.2 配体的共价键分类 Covalent Bond Classification（L/X/Z）<span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
-<div class="scroll"><table>
+<div class="scroll"><table class="stk">
 <thead>
 <tr>
 <th>类型</th>
@@ -32,22 +32,22 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>X 型</strong></td>
-<td>1 电子（与表面原子各出一个电子成键，形式上为阴离子）</td>
-<td>羧酸根 RCOO⁻、硫醇盐 RS⁻、卤素 Cl⁻/Br⁻/I⁻</td>
-<td>补偿表面多余金属阳离子的正电荷</td>
+<td data-l="类型"><span class="lab">类型</span><strong>X 型</strong></td>
+<td data-l="电子数"><span class="lab">电子数</span>1 电子（与表面原子各出一个电子成键，形式上为阴离子）</td>
+<td data-l="例子"><span class="lab">例子</span>羧酸根 RCOO⁻、硫醇盐 RS⁻、卤素 Cl⁻/Br⁻/I⁻</td>
+<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>补偿表面多余金属阳离子的正电荷</td>
 </tr>
 <tr>
-<td><strong>L 型</strong></td>
-<td>2 电子给体（中性 Lewis 碱）</td>
-<td>胺 RNH₂、膦 R₃P</td>
-<td>配位表面金属空轨道</td>
+<td data-l="类型"><span class="lab">类型</span><strong>L 型</strong></td>
+<td data-l="电子数"><span class="lab">电子数</span>2 电子给体（中性 Lewis 碱）</td>
+<td data-l="例子"><span class="lab">例子</span>胺 RNH₂、膦 R₃P</td>
+<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>配位表面金属空轨道</td>
 </tr>
 <tr>
-<td><strong>Z 型</strong></td>
-<td>2 电子受体（中性 Lewis 酸）</td>
-<td>Pb(OOCR)₂、CdCl₂</td>
-<td>与表面硫族阴离子的孤对作用</td>
+<td data-l="类型"><span class="lab">类型</span><strong>Z 型</strong></td>
+<td data-l="电子数"><span class="lab">电子数</span>2 电子受体（中性 Lewis 酸）</td>
+<td data-l="例子"><span class="lab">例子</span>Pb(OOCR)₂、CdCl₂</td>
+<td data-l="与 QD 表面的作用"><span class="lab">与 QD 表面的作用</span>与表面硫族阴离子的孤对作用</td>
 </tr>
 </tbody>
 </table></div>
@@ -126,7 +126,7 @@
 </ul>
 <p>迁移率 $\mu = qD/(k_BT)$（Einstein 关系），三维立方格子 $D = a^2 k/6$；扩散长度 $L_D = \sqrt{D\tau}$。</p>
 <p>由此得出器件设计的三根"杠杆"——<strong>都出现在 Voznyy 参与的论文里</strong>：</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="stk">
 <thead>
 <tr>
 <th>杠杆</th>
@@ -136,19 +136,19 @@
 </thead>
 <tbody>
 <tr>
-<td>缩短配体（减小 $d$）</td>
-<td>$e^{-2\beta d}$</td>
-<td>有机-无机杂化墨水 <a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu, <em>Nat. Mater.</em> 2016</a>；酸辅助配体交换 <a href="https://doi.org/10.1021/acs.nanolett.8b01470" target="_blank" rel="noopener">Jo, <em>Nano Lett.</em> 2018</a></td>
+<td data-l="杠杆"><span class="lab">杠杆</span>缩短配体（减小 $d$）</td>
+<td data-l="物理量"><span class="lab">物理量</span>$e^{-2\beta d}$</td>
+<td data-l="代表论文"><span class="lab">代表论文</span>有机-无机杂化墨水 <a href="https://doi.org/10.1038/nmat4800" target="_blank" rel="noopener">Liu, <em>Nat. Mater.</em> 2016</a>；酸辅助配体交换 <a href="https://doi.org/10.1021/acs.nanolett.8b01470" target="_blank" rel="noopener">Jo, <em>Nano Lett.</em> 2018</a></td>
 </tr>
 <tr>
-<td>减小能量无序（减小 $\Delta E$）</td>
-<td>单分散、无团聚</td>
-<td>2D 基质工程 <a href="https://doi.org/10.1038/s41565-018-0117-z" target="_blank" rel="noopener">Xu, <em>Nat. Nanotechnol.</em> 2018</a>；钙钛矿单层桥 <a href="https://doi.org/10.1016/j.joule.2020.05.011" target="_blank" rel="noopener">Sun, <em>Joule</em> 2020</a></td>
+<td data-l="杠杆"><span class="lab">杠杆</span>减小能量无序（减小 $\Delta E$）</td>
+<td data-l="物理量"><span class="lab">物理量</span>单分散、无团聚</td>
+<td data-l="代表论文"><span class="lab">代表论文</span>2D 基质工程 <a href="https://doi.org/10.1038/s41565-018-0117-z" target="_blank" rel="noopener">Xu, <em>Nat. Nanotechnol.</em> 2018</a>；钙钛矿单层桥 <a href="https://doi.org/10.1016/j.joule.2020.05.011" target="_blank" rel="noopener">Sun, <em>Joule</em> 2020</a></td>
 </tr>
 <tr>
-<td>减少陷阱（增大 $\tau$）</td>
-<td>钝化</td>
-<td>互相钝化获纪录扩散长度 <a href="https://doi.org/10.1002/adma.201405782" target="_blank" rel="noopener">Carey, <em>Adv. Mater.</em> 2015</a>；配体辅助重构降低陷阱 <a href="https://doi.org/10.1021/acs.nanolett.0c00638" target="_blank" rel="noopener">Sun, <em>Nano Lett.</em> 2020</a></td>
+<td data-l="杠杆"><span class="lab">杠杆</span>减少陷阱（增大 $\tau$）</td>
+<td data-l="物理量"><span class="lab">物理量</span>钝化</td>
+<td data-l="代表论文"><span class="lab">代表论文</span>互相钝化获纪录扩散长度 <a href="https://doi.org/10.1002/adma.201405782" target="_blank" rel="noopener">Carey, <em>Adv. Mater.</em> 2015</a>；配体辅助重构降低陷阱 <a href="https://doi.org/10.1021/acs.nanolett.0c00638" target="_blank" rel="noopener">Sun, <em>Nano Lett.</em> 2020</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -190,5 +190,5 @@
 <ol>
 <li><strong>表面 = 器件</strong>：Voznyy 的系列理论把"陷阱"从静态悬挂键图像推进到<strong>电荷平衡 + 动态重构</strong>图像，可操作的设计规则是"控制化学计量比、选对阳离子、避免团聚/熔合"。</li>
 <li><strong>单分散是第一性指标</strong>：Stokes 位移 → 能量无序 → Voc 亏损，这条链条把合成与器件性能定量联系起来，也直接催生了 ML 合成优化。</li>
-<li>开放问题：III–V/无毒 QD 的表面氧化与极性晶面钝化；如何把 DFT 级别的表面模型扩展到真实尺寸（数千原子）——这也是 Voznyy 后来转向 <strong>ML 势函数</strong>（见 <a href="#ml">04</a>）的动机之一（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 推断）。</li>
+<li>开放问题：III–V/无毒 QD 的表面氧化与极性晶面钝化；如何把 DFT 级别的表面模型扩展到真实尺寸（数千原子）——这也是 Voznyy 后来转向 <strong>ML 势函数</strong>（见 <a href="#ml">机器学习</a>）的动机之一（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 推断）。</li>
 </ol>

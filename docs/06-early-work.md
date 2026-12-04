@@ -7,7 +7,7 @@
 
 | 时期 | 单位 / 导师 | 主题 |
 |---|---|---|
-| 2000–2004 | 切尔诺夫策国立大学（乌克兰），博士导师 V. Deibuk | III 族氮化物合金的能带弯曲 |
+| 2000–2004 | 切尔诺夫策国立大学（乌克兰），博士导师 V. Deibuk | III 族氮化物合金的带隙弯曲（bowing） |
 | 2005–2008 | 舍布鲁克大学（加拿大）Quantum Semiconductors & Nanotechnology 组（J. J. Dubowski） | 硫醇自组装单层（SAM）在 GaAs/Au 上的结构与吸附 |
 | 2008–2011 | 加拿大国家研究委员会 NRC，Quantum Theory Group（P. Hawrylak） | 石墨烯量子点、CdSe 纳米晶激子/双激子精细结构 |
 

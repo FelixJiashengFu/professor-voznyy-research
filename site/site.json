@@ -4,8 +4,8 @@
    "route": "bio",
    "label": "履历",
    "colour": "INK",
-   "title": "学术履历 · Academic Biography",
-   "subtitle": "",
+   "title": "学术履历",
+   "subtitle": "Academic Biography",
    "src": "docs/00-biography.md"
   },
   {
@@ -68,40 +68,40 @@
    "route": "math",
    "label": "数学推导",
    "colour": "INK",
-   "title": "数学推导 · Mathematical Derivations",
-   "subtitle": "",
+   "title": "数学推导",
+   "subtitle": "Mathematical Derivations",
    "src": "math/derivations.md"
   },
   {
    "route": "key-papers",
    "label": "关键论文",
    "colour": "INK",
-   "title": "关键论文逐篇解读 · Annotated Key Papers",
-   "subtitle": "",
+   "title": "关键论文逐篇解读",
+   "subtitle": "Annotated Key Papers",
    "src": "papers/key-papers.md"
   },
   {
    "route": "stats",
    "label": "统计",
    "colour": "INK",
-   "title": "统计 · Statistics",
-   "subtitle": "",
+   "title": "统计",
+   "subtitle": "Statistics",
    "src": "papers/statistics.md"
   },
   {
    "route": "glossary",
    "label": "术语表",
    "colour": "INK",
-   "title": "术语表 · Glossary（中 ↔ EN）",
-   "subtitle": "",
+   "title": "术语表",
+   "subtitle": "Glossary（中 ↔ EN）",
    "src": "docs/08-glossary.md"
   },
   {
    "route": "sources",
    "label": "来源与方法",
    "colour": "INK",
-   "title": "来源与方法 · Sources & Methodology",
-   "subtitle": "",
+   "title": "来源与方法",
+   "subtitle": "Sources & Methodology",
    "src": "docs/09-sources-and-methodology.md"
   }
  ],
@@ -241,20 +241,20 @@
   "math-s12": "math",
   "math-s13": "math",
   "math-s14": "math",
-  "math-che": "math",
-  "math-voc-disorder": "math",
-  "math-ne": "math",
-  "math-nucleation": "math",
-  "math-cusp": "math",
-  "math-debye": "math",
-  "math-gnn": "math",
-  "math-bv": "math",
-  "math-voltage": "math",
-  "math-hopping": "math",
-  "math-qeq": "math",
-  "math-fret": "math",
   "math-sq": "math",
+  "math-voltage": "math",
+  "math-debye": "math",
+  "math-voc-disorder": "math",
+  "math-nucleation": "math",
+  "math-fret": "math",
+  "math-che": "math",
+  "math-hopping": "math",
+  "math-gnn": "math",
+  "math-qeq": "math",
   "math-brus": "math",
+  "math-ne": "math",
+  "math-cusp": "math",
+  "math-bv": "math",
   "key-papers-s1": "key-papers",
   "key-papers-s2": "key-papers",
   "key-papers-s3": "key-papers",
@@ -294,12 +294,12 @@
    "en": "Machine learning & computational discovery"
   },
   "SURF": {
-   "zh": "表面科学与自组装单层（早期）",
-   "en": "Surface science & SAMs (early career)"
+   "zh": "表面科学与自组装单层",
+   "en": "Surface science & SAMs"
   },
   "THEORY": {
-   "zh": "量子点/石墨烯/合金的电子结构理论（早期）",
-   "en": "Electronic-structure theory: QDs, graphene, alloys (early)"
+   "zh": "量子点/石墨烯/合金的电子结构理论",
+   "en": "Electronic-structure theory: QDs, graphene, alloys"
   },
   "OTHER": {
    "zh": "其他合作",
@@ -307,6 +307,11 @@
   }
  },
  "repo": "https://github.com/FelixJiashengFu/professor-voznyy-research",
+ "counts": {
+  "glossary": 79,
+  "derivations": 14,
+  "records": 284
+ },
  "snapshot": "2026-12-04",
  "openalex": "A5051815230"
 }

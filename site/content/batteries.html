@@ -8,7 +8,7 @@
 <p>正极在 $x_1\to x_2$ 锂含量区间的平均电压（Aydinol/Ceder 公式，推导见 <a href="#math-voltage">数学推导</a>）：</p>
 <p>$$\bar V = -\frac{E(\mathrm{Li}_{x_2}\mathrm{M}) - E(\mathrm{Li}_{x_1}\mathrm{M}) - (x_2-x_1)\,E(\mathrm{Li_{metal}})}{(x_2-x_1)\,e}$$</p>
 <p>这里用 DFT 总能近似 Gibbs 自由能（忽略 $PV$ 与熵项，误差通常 &lt;0.1 V）。过渡金属氧化物需 <strong>DFT+U</strong> 修正 d 电子自相互作用，否则电压系统性偏低。</p>
-<p><strong>这就是 <a href="#ml">04 §4</a> 中"不需要锂化结构"的意义</strong>：公式需要 $\mathrm{Li}_{x_2}\mathrm{M}$ 的弛豫结构，而对新材料而言锂占位和弛豫结构未知；Voznyy 组训练模型直接从未锂化结构预测电压，绕开这一步。</p>
+<p><strong>这就是 <a href="#ml-s5">机器学习 §4</a> 中"不需要锂化结构"的意义</strong>：公式需要 $\mathrm{Li}_{x_2}\mathrm{M}$ 的弛豫结构，而对新材料而言锂占位和弛豫结构未知；Voznyy 组训练模型直接从未锂化结构预测电压，绕开这一步。</p>
 <h3 id="batteries-s3">1.2 比容量与能量密度 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
 <p>$$Q_{\text{theo}} = \frac{n F}{3.6\,M}\ \ [\mathrm{mAh\,g^{-1}}],\qquad E = \int V\,dQ$$</p>
 <p>例：LiCoO₂（$M=97.9$ g/mol，$n=1$）理论 274 mAh/g，实际只用约一半（约 0.5 Li）以避免结构失稳。</p>
@@ -49,7 +49,7 @@
 <hr>
 <h2 id="batteries-s10">3. 固态电解质与锂金属</h2>
 <ul>
-<li><strong>ML 力场模拟离子导体</strong>：<a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Duangdangchote &amp; Voznyy, <em>Digital Discovery</em> 2024</a>（见 <a href="#ml">04 §5.2</a>）；材料图网络辅助发现固态电解质 <a href="https://doi.org/10.1149/ma2023-01452471mtgabs" target="_blank" rel="noopener">ECS 2023</a>。</li>
+<li><strong>ML 力场模拟离子导体</strong>：<a href="https://doi.org/10.1039/d4dd00140k" target="_blank" rel="noopener">Duangdangchote &amp; Voznyy, <em>Digital Discovery</em> 2024</a>（见 <a href="#ml-s8">机器学习 §5.2</a>）；材料图网络辅助发现固态电解质 <a href="https://doi.org/10.1149/ma2023-01452471mtgabs" target="_blank" rel="noopener">ECS 2023</a>。</li>
 <li><strong>侧向锂通量抑制枝晶</strong>：<a href="https://doi.org/10.1039/d6ee02327d" target="_blank" rel="noopener">Zhang et al., <em>Energy Environ. Sci.</em> 2026 — Suppressing dendrites via lateral lithium flux in Li metal solid-state batteries</a>（Voznyy 第 9 作者）。<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 据标题推断：促进锂沿界面横向扩散/再分布，使沉积均匀化，避免局部电流集中引发枝晶。</li>
 <li><strong>硅烷负极的配体效应</strong>：<a href="https://doi.org/10.1021/acs.chemmater.1c03254" target="_blank" rel="noopener">Deng et al., <em>Chem. Mater.</em> 2021</a>。</li>
 </ul>
@@ -71,7 +71,7 @@
 <hr>
 <h2 id="batteries-s15">6. 小结 · Takeaways</h2>
 <ol>
-<li>计算侧：<strong>电压公式 + ML 绕开锂化结构</strong> 与 <strong>MLFF-MD 离子导体筛选</strong>，是把 <a href="#ml">04</a> 方法落地到储能的两条线。</li>
+<li>计算侧：<strong>电压公式 + ML 绕开锂化结构</strong> 与 <strong>MLFF-MD 离子导体筛选</strong>，是把 <a href="#ml">机器学习</a> 方法落地到储能的两条线。</li>
 <li>实验侧：强调<strong>机理解耦</strong>（NMC811 正极 vs 电解质）和<strong>界面化学</strong>（原位 CEI、水活度调控）。</li>
 <li>共同主题：界面上的副反应决定寿命，而热力学窗口只是必要条件。</li>
 </ol>

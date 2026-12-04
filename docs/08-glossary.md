@@ -25,7 +25,7 @@
 | 钙钛矿 | Perovskite (ABX₃) | 共顶点 BX₆ 八面体网络 + A 位阳离子 | [02](02-halide-perovskites.md) |
 | 容忍因子 | Goldschmidt tolerance factor | $t=(r_A+r_X)/[\sqrt2(r_B+r_X)]$ | 02 |
 | 缺陷容忍 | Defect tolerance | 缺陷能级倾向于浅能级 | 02 |
-| 反位缺陷 | Antisite defect | 原子占据了另一种原子的格点（如 I_Pb） | 02 |
+| 反位缺陷 | Antisite defect | 原子占据了另一种原子的格点（如 $\mathrm{I_{Pb}}$，Pb 位上的 I） | 02 |
 | 化学势 | Chemical potential (μ) | 生长条件的热力学描述（富碘/贫碘） | 02, 07 |
 | 准二维 / 降维钙钛矿 | Quasi-2D / reduced-dimensional perovskite | 有机间隔阳离子分隔的层状结构 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n\mathrm{X}_{3n+1}$ | 02 |
 | 能量漏斗 | Energy funnel | 激发能从高带隙域流向低带隙域 | 02 |
@@ -68,7 +68,7 @@
 | 混合电容器 | Hybrid capacitor | 一极电池型、一极电容型的储能器件 | 05 |
 | 水活度 | Water activity | 有效"自由水"浓度，影响电化学窗口 | 05 |
 | 枝晶 | Dendrite | 金属负极不均匀沉积形成的针状结构 | 05 |
-| 能带弯曲参数 | Bowing parameter | 合金带隙对线性插值的偏离 | [06](06-early-work.md) |
+| 带隙弯曲参数 | Bowing parameter | 合金带隙对线性插值的偏离 | [06](06-early-work.md) |
 | 虚晶近似 | Virtual crystal approximation (VCA) | 用平均势表示合金 | 06 |
 | 自组装单层 | Self-assembled monolayer (SAM) | 分子在表面自发形成的有序单层 | 06 |
 | 吸附原子 | Adatom | 表面上额外的单个原子（如 Au adatom） | 06 |

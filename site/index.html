@@ -6,7 +6,7 @@
 <title>光与晶格 Lumen & Lattice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<script>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap';document.head.appendChild(l)}</script>
 <style>
 /* VOICE  a scholarly reference that reads like a well-made monograph: calm, exact, Chinese first
    IDEA   a lab's spectral notebook: each research thread is a colour band, like the emission row of quantum-dot vials
@@ -16,6 +16,7 @@
    LAYOUT laptop: title and figures across the top, river full width beneath; phone: title, figures, river, career strip, then threads */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#16181d,#e9ebef);--mute:light-dark(#5a606c,#a4aab6);--rule:light-dark(#e2e4e9,#272b34);--panel:light-dark(#f5f6f8,#161920);--link:light-dark(#b8410b,#ff9a5c);
 --QD:light-dark(#e8590c,#ff8a3d);--PVK:light-dark(#6741d9,#9b80ff);--CAT:light-dark(#0b7285,#3bc9db);--ML:light-dark(#1971c2,#5aa9ff);--BAT:light-dark(#c2255c,#f06595);--SURF:light-dark(#a37b00,#e2b93b);--THEORY:light-dark(#5c636e,#9aa1ad);--OTHER:light-dark(#adb5bd,#5f6670);--INK:var(--ink)}
+:root{--ctl:light-dark(#868c97,#646b78)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,15 +27,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--bg);color:var(--link);padding:8px 14px;border:2px solid var(--link);border-radius:8px}
+.skip:focus{top:10px}
+[tabindex="-1"]:focus{outline:none}
 .top{border-bottom:1px solid var(--rule);background:var(--bg);z-index:10}
-.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
-.brand{font:700 19px/1.2 "Noto Serif SC",serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 2 * max(5vw,16px))}
+.brand{font:700 19px/1.2 "Noto Serif SC",serif;color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0}
+.brand[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .brand small{font:500 13px "Noto Sans SC",sans-serif;color:var(--mute);margin-left:6px}
-nav.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;flex:1}
-nav.scroll a{flex:none;padding:8px 10px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap}
+nav.scroll{--fl:0px;--fr:48px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1;scroll-padding-inline:48px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+nav.scroll:focus-within{-webkit-mask-image:none;mask-image:none}
+nav.scroll a:focus-visible{outline-offset:-2px}
+nav.scroll a{flex:none;padding:8px 8px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap}
 nav.scroll a:hover{color:var(--ink);background:var(--panel)}
 nav.scroll a[aria-current=page]{color:var(--ink);background:var(--panel);font-weight:700}
-@media(min-width:900px){.top{position:sticky;top:0}html{scroll-padding-top:72px}}
+@media(min-width:900px){.top{position:sticky;top:0}html{scroll-padding-top:calc(var(--hh,62px) + 12px)}nav.scroll{flex-wrap:wrap;justify-content:flex-end;overflow:visible;-webkit-mask-image:none;mask-image:none;row-gap:2px}}
 @media(max-width:700px){.top .wrap{flex-direction:column;align-items:stretch;gap:4px}nav.scroll{margin-inline:-6px}}
 .view[hidden]{display:none}
 .hero h1{font-size:clamp(52px,9vw,96px);line-height:1.02;margin:0;font-weight:700;letter-spacing:-.02em}
@@ -87,14 +94,13 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--panel);font-we
 .chBody{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto}
 @media(min-width:1180px){.chBody{grid-template-columns:minmax(0,800px) 260px;justify-content:space-between}}
 .toc{display:none}
-@media(min-width:1180px){.toc{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;border-left:1px solid var(--rule);padding-left:16px}}
+@media(min-width:1180px){.toc{display:block;position:sticky;top:calc(var(--hh,62px) + 20px);align-self:start;max-height:calc(100vh - var(--hh,62px) - 40px);overflow:auto;font-size:14px;border-left:1px solid var(--rule);padding-left:16px}}
 .toc b{display:block;margin-bottom:6px}
 .toc a{display:block;color:var(--mute);text-decoration:none;padding:3px 0;line-height:1.45}
 .toc a:hover{color:var(--ink)}
 article{max-width:800px}
 article h2{font-size:clamp(23px,2.6vw,29px);margin:2.2em 0 .6em;padding-top:.4em;border-top:1px solid var(--rule)}
 article h3{font-size:20px;margin:1.8em 0 .5em}
-article h2,article h3,article [id]{scroll-margin-top:84px}
 article hr{display:none}
 article blockquote{margin:1.2em 0;padding:10px 16px;background:var(--panel);border-radius:10px;color:var(--ink)}
 article blockquote p{margin:.3em 0}
@@ -102,6 +108,9 @@ article table{border-collapse:collapse;width:100%;font-size:15px;margin:1em 0}
 article th,article td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
 article th{font-weight:700;background:var(--panel)}
 article td:has(> a[href^="https://doi"]){min-width:16em}
+article td[data-l="见"] a{white-space:nowrap}
+article .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+div.scroll{background:linear-gradient(to right,var(--bg) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--bg) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgb(0 0 0/.16),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgb(0 0 0/.16),transparent) right/12px 100% no-repeat scroll}
 article code{font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 article pre{background:var(--panel);padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.55}
 article pre code{background:none;padding:0;overflow-wrap:normal}
@@ -124,12 +133,13 @@ mjx-container.wide{display:block;overflow-x:auto;overflow-y:hidden;max-width:100
 .demo p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:560px){.demo{grid-template-columns:minmax(0,1fr)}.demo svg{margin:0 auto}}
 .ctrls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
-.ctrls input[type=search]{flex:1 1 260px;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.ctrls select{font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.ctrls input[type=search]{flex:1 1 260px;font-size:16px;padding:10px 12px;border:1px solid var(--ctl);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.ctrls select{font-size:16px;padding:8px 10px;border:1px solid var(--ctl);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chip{font:500 14px "Noto Sans SC",sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{font:500 14px "Noto Sans SC",sans-serif;border:1px solid var(--ctl);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip i{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,var(--bg));border-color:var(--c)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,var(--bg));border-color:var(--c);font-weight:700}
+.chip[aria-pressed=true]::before{content:"✓" / ""}
 .chip em{font-style:normal;color:var(--mute);font-size:13px}
 .count{font-size:14px;color:var(--mute);margin:0 0 8px}
 table.plist{border-collapse:collapse;width:100%;font-size:15px}
@@ -140,42 +150,45 @@ table.plist{border-collapse:collapse;width:100%;font-size:15px}
 .plist .v{color:var(--mute);font-style:italic;font-size:14px}
 .tg{display:inline-block;font-size:12.5px;padding:0 6px;border-radius:4px;margin:2px 4px 0 0;background:color-mix(in srgb,var(--c) 16%,transparent);white-space:nowrap}
 .more{margin:14px 0 0}
-.more button{font:500 15px "Noto Sans SC",sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);min-height:44px;cursor:pointer}
+.more button{font:500 15px "Noto Sans SC",sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--ctl);background:var(--panel);color:var(--ink);min-height:44px;cursor:pointer}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 footer p{margin:.3em 0}
 @media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}.stack td.t{display:block;text-align:left}.stack td.t::before{display:none}}
+@media(max-width:700px){article .scroll:has(> table.stk){overflow:visible;background:none}article table.stk,article .stk tbody,article .stk tr,article .stk td{display:block;width:auto}article .stk thead{display:none}article .stk tr{padding:10px 0;border-bottom:1px solid var(--rule)}article .stk td{border:0;padding:2px 0;text-align:left!important;min-width:0!important}article .stk .lab{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:12.5px;line-height:1.5;color:var(--mute)}}
+.mjnote{background:color-mix(in srgb,var(--QD) 12%,var(--bg));border-radius:10px;padding:10px 14px;font-size:14.5px}
 @media(prefers-reduced-motion:no-preference){.demo .dot{transition:r .25s ease}}
 </style>
 </head>
 <body>
+<a class="skip" href="#" id="skip">跳到正文</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="#home">光与晶格<small>Lumen &amp; Lattice</small></a>
 <nav class="scroll" id="nav" aria-label="章节">
-<a href="#home">首页</a><a href="#bio">履历</a><a href="#qd">量子点</a><a href="#perovskite">钙钛矿</a><a href="#catalysis">电催化</a><a href="#ml">机器学习</a><a href="#batteries">电池</a><a href="#early">早期工作</a><a href="#methods">DFT 方法</a><a href="#math">数学推导</a><a href="#papers">论文库</a><a href="#key-papers">关键论文</a><a href="#stats">统计</a><a href="#glossary">术语表</a><a href="#sources">来源与方法</a>
+<a href="#bio">履历</a><a href="#qd">量子点</a><a href="#perovskite">钙钛矿</a><a href="#catalysis">电催化</a><a href="#ml">机器学习</a><a href="#batteries">电池</a><a href="#early">早期工作</a><a href="#methods">DFT 方法</a><a href="#math">数学推导</a><a href="#papers">论文库</a><a href="#key-papers">关键论文</a><a href="#stats">统计</a><a href="#glossary">术语表</a><a href="#sources">来源与方法</a>
 </nav>
 </div></header>
 
-<main>
+<main id="main">
 <section class="view" id="v-home">
  <div class="band hero"><div class="wrap">
   <div class="heroGrid">
    <div>
-    <h1>光与晶格</h1>
+    <h1 tabindex="-1">光与晶格</h1>
     <p class="en">Lumen &amp; Lattice</p>
-    <p class="lead"><b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：每个结论附 DOI，每条公式给出推导。</p>
+    <p class="lead"><b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。</p>
    </div>
    <div class="figs" id="figs" aria-live="polite">
     <div><b>234</b><span>篇期刊论文（去重）</span></div>
     <div><b>≈52,600</b><span>次引用（OpenAlex）</span></div>
     <div><b>106</b><span>h 指数（按本库列表）</span></div>
-    <div><b>19 / 18</b><span>第一作者 / 末位作者</span></div>
+    <div><b>19 / 22</b><span>第一作者 / 末位作者（均含 4 篇独著）</span></div>
    </div>
   </div>
   <div class="riverBox">
    <ul class="legend" id="legend"></ul>
    <div class="fig" id="river" role="img" aria-label="2003 至 2026 年每年发表的期刊论文数，按研究方向堆叠"><svg id="riverSvg"></svg><div class="tip" id="tip"></div></div>
    <div class="career" id="career" aria-label="职业经历时间轴"></div>
-   <p class="caption">每年期刊论文数按研究方向堆叠，一篇只计入一个主方向（多标签时按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个）。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-04。</p>
+   <p class="caption">每年期刊论文数按研究方向堆叠，一篇只计入一个主方向：2011 年及以前带表面科学或电子结构理论标签的计入这两类，其余多标签论文按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个。图上可点按或悬停查看当年数字。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-04。</p>
   </div>
  </div></div>
 
@@ -187,21 +200,21 @@ footer p{margin:.3em 0}
 
  <div class="band sec"><div class="wrap">
   <h2>底层方法与数学</h2>
-  <p class="sub">读懂计算部分所需的工具，以及正文里每条公式的逐步推导。</p>
+  <p class="sub">读懂计算部分所需的工具，以及正文主要公式的逐步推导。</p>
   <div class="cols">
-   <div><h3><a href="#methods">密度泛函理论与计算方法</a></h3><p>Kohn–Sham 方程、交换关联泛函、自旋–轨道耦合、DFT+U、缺陷形成能与跃迁能级、NEB、AIMD、电荷划分。Voznyy 在多伦多大学讲授研究生课 CHM 1453《密度泛函理论》。</p></div>
-   <div><h3><a href="#math">14 节逐步推导</a></h3><ul id="mathList"></ul></div>
-   <div><h3><a href="#glossary">中英术语表</a></h3><p>从量子限域、L/X/Z 配体到计算氢电极、等变网络、Sand 时间，共 80 条，每条指向出现它的章节。</p><h3><a href="#papers">论文库</a></h3><p>全部 284 条记录可按关键词、方向、作者位次检索和排序。</p></div>
+   <div><h3><a href="#methods">密度泛函理论与计算方法</a></h3><p>Kohn–Sham 方程、交换关联泛函、自旋–轨道耦合、DFT+U、缺陷形成能与跃迁能级、NEB、AIMD、电荷划分。据 CV，Voznyy 2019–2024 年在多伦多大学讲授研究生课 CHM 1453《密度泛函理论》。</p></div>
+   <div><h3><a href="#math"><span data-count="derivations">14</span> 节逐步推导</a></h3><ul id="mathList"></ul></div>
+   <div><h3><a href="#glossary">中英术语表</a></h3><p>从量子限域、L/X/Z 型配体到计算氢电极、等变性、枝晶，共 <span data-count="glossary">79</span> 条，每条都链接到出现它的章节。</p><h3><a href="#papers">论文库</a></h3><p>本库 <span data-count="records">284</span> 条记录可按关键词、方向、作者位次检索和排序。</p></div>
   </div>
  </div></div>
 
  <div class="band panelBand sec"><div class="wrap">
   <h2>怎样判断一句话可不可信</h2>
-  <p class="sub">本站只引用真实文献。正文里每处细节都带一个标记：</p>
+  <p class="sub">本站只引用真实文献。正文中的具体论断大多带有以下标记：</p>
   <div class="cols">
    <p><span class="ev ok">已核实</span> 对照论文摘要（经 OpenAlex 获取）或官方页面核对过。</p>
    <p><span class="ev bg">背景</span> 教科书级知识，用来解释原理，不是对某篇论文内容的断言。</p>
-   <p><span class="ev wa">待核实</span> 推断，或本次没能拿到摘要原文；只写到标题这一层，请以原文为准。</p>
+   <p><span class="ev wa">待核实</span> 推断，或没能对照摘要原文核对的细节（部分出自一般认知），请以原文为准。</p>
   </div>
   <p>数据来源、处理流程与局限见 <a href="#sources">来源与方法</a>。</p>
  </div></div>
@@ -210,15 +223,14 @@ footer p{margin:.3em 0}
 <section class="view" id="v-papers" hidden>
  <div class="chHead band" style="--c:var(--ML)"><div class="wrap">
   <p class="crumb"><a href="#home">光与晶格</a></p>
-  <h1>论文库</h1>
-  <p class="en">OpenAlex 收录的全部 284 条记录（作者 A5051815230，快照 2026-12-04）。标题链接到 DOI。</p>
+  <h1 tabindex="-1">论文库</h1>
+  <p class="en">本库 <span data-count="records">284</span> 条记录：OpenAlex 返回该作者 293 条作品，去掉勘误与附文后保留（作者 A5051815230，快照 2026-12-04）。标题链接到 DOI。</p>
  </div></div>
  <div class="band"><div class="wrap">
   <div class="ctrls">
-   <label class="sr" for="q" hidden>搜索</label>
-   <input type="search" id="q" placeholder="搜索标题、期刊、作者，例如 InSb、Nature、Sargent" autocomplete="off">
+   <input type="search" id="q" aria-label="搜索论文" placeholder="搜索标题、期刊、作者，例如 InSb、Nature、Sargent" autocomplete="off">
    <select id="ty" aria-label="条目类型"><option value="j">期刊论文（去重）</option><option value="all">全部条目</option><option value="o">预印本、会议、数据集</option></select>
-   <select id="ro" aria-label="作者位次"><option value="">全部位次</option><option value="first">Voznyy 第一作者</option><option value="last">Voznyy 末位作者</option></select>
+   <select id="ro" aria-label="作者位次"><option value="">全部位次</option><option value="first">Voznyy 第一作者</option><option value="last">Voznyy 末位作者（含独著）</option></select>
    <select id="so" aria-label="排序"><option value="year">按年份</option><option value="cites">按引用</option></select>
   </div>
   <div class="chips" id="chips"></div>
@@ -233,13 +245,18 @@ footer p{margin:.3em 0}
 
 <footer class="band"><div class="wrap">
  <p><b>光与晶格 · Lumen &amp; Lattice</b>。独立整理的学习资料，与 Voznyy 教授及多伦多大学无隶属关系。</p>
- <p>源文件与构建脚本：<a href="https://github.com/FelixJiashengFu/professor-voznyy-research" target="_blank" rel="noopener">GitHub · professor-voznyy-research</a>（私有仓库）。论文数据：OpenAlex，2026-12-04 快照；引用数会随时间变化。</p>
+ <p>源文件与构建脚本在私有 GitHub 仓库 professor-voznyy-research 中维护。论文数据：OpenAlex，2026-12-04 快照；引用数会随时间变化。</p>
 </div></footer>
 
 <script>
 window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.__mj=true;document.dispatchEvent(new Event('mj-ready'))})}}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js" defer></script>
+<script>
+{const add=(src,next)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onerror=next;document.head.appendChild(s)};
+ const fail=()=>{window.__mjFail=true;document.dispatchEvent(new Event('mj-fail'))};
+ add('https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js',()=>add('https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js',fail));
+ setTimeout(()=>{if(!window.__mj){window.__mjSlow=true;document.dispatchEvent(new Event('mj-fail'))}},15000)}
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -249,7 +266,8 @@ const STACK=['QD','PVK','CAT','ML','BAT','SURF','THEORY','OTHER'];
 const Y0=2003,Y1=2026;
 let SITE=null,PAPERS=[];
 const nodes={};
-const primary=p=>PRI.find(t=>p.tags.includes(t))||'OTHER';
+const primary=p=>(p.y<=2011&&['SURF','THEORY'].find(t=>p.tags.includes(t)))||PRI.find(t=>p.tags.includes(t))||'OTHER';
+const norm=s=>String(s).normalize('NFKC').replace(/[\u2010-\u2015\u2212]/g,'-').toLowerCase();
 const role=p=>p.n===1?'独著':p.p===1?`一作（1/${p.n}）`:p.p===p.n?`末位（${p.n}/${p.n}）`:p.p?`第 ${p.p}/${p.n} 位`:'—';
 const fmt=n=>n.toLocaleString('en-US');
 
@@ -258,8 +276,8 @@ function figures(){
  const cites=J.map(p=>p.c).sort((a,b)=>b-a);
  const h=cites.filter((c,i)=>c>=i+1).length;
  const total=cites.reduce((a,b)=>a+b,0);
- const first=J.filter(p=>p.p===1).length,last=J.filter(p=>p.n>1&&p.p===p.n).length;
- $('#figs').innerHTML=[[fmt(J.length),'篇期刊论文（去重）'],['≈'+fmt(Math.round(total/100)*100),'次引用（OpenAlex）'],[h,'h 指数（按本库列表）'],[`${first} / ${last}`,'第一作者 / 末位作者']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const first=J.filter(p=>p.p===1).length,last=J.filter(p=>p.p===p.n).length,sole=J.filter(p=>p.n===1).length;
+ $('#figs').innerHTML=[[fmt(J.length),'篇期刊论文（去重）'],['≈'+fmt(Math.round(total/100)*100),'次引用（OpenAlex）'],[h,'h 指数（按本库列表）'],[`${first} / ${last}`,`第一作者 / 末位作者（均含 ${sole} 篇独著）`]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 }
 
 function riverData(){
@@ -268,7 +286,7 @@ function riverData(){
  PAPERS.filter(p=>p.j&&p.y>=Y0&&p.y<=Y1).forEach(p=>by[primary(p)][p.y-Y0]++);
  return{years,by};
 }
-const LBL={QD:'胶体量子点',PVK:'钙钛矿',CAT:'电催化与碳捕集',ML:'机器学习',BAT:'电池与储能',SURF:'表面科学（早期）',THEORY:'电子结构理论（早期）',OTHER:'其他合作'};
+const LBL={QD:'胶体量子点',PVK:'钙钛矿',CAT:'电催化与碳捕集',ML:'机器学习',BAT:'电池与储能',SURF:'表面科学与自组装',THEORY:'电子结构理论',OTHER:'其他合作'};
 const M={l:38,r:24,t:14,b:28};
 function drawRiver(){
  const s=$('#riverSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
@@ -287,32 +305,40 @@ function drawRiver(){
  years.forEach(y=>{if((y-Y0)%every===0||y===Y1)ticks+=`<text x="${x(y)}" y="${H-8}" text-anchor="middle">${W<520?"'"+String(y).slice(2):y}</text>`});
  const xu=x(2018);
  const ann=`<line x1="${xu}" x2="${xu}" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".55"/><text x="${xu-8}" y="${M.t+12}" text-anchor="end" style="fill:var(--ink)">2018 独立建组</text>`;
- career(W);
+ career();
  s.innerHTML=grid+paths+ann+ticks+`<line id="guide" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink)" opacity="0"/>`;
- s.onpointermove=e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;let y=Math.round(Y0+(px-M.l)/(W-M.l-M.r)*(Y1-Y0));y=Math.max(Y0,Math.min(Y1,y));const i=y-Y0;
+ const show=e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;let y=Math.round(Y0+(px-M.l)/(W-M.l-M.r)*(Y1-Y0));y=Math.max(Y0,Math.min(Y1,y));const i=y-Y0;
   const g=s.querySelector('#guide');g.setAttribute('x1',x(y));g.setAttribute('x2',x(y));g.setAttribute('opacity','.5');
   const tip=$('#tip'),rowsT=STACK.filter(t=>by[t][i]).map(t=>`<div><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--${t});margin-right:6px"></i>${LBL[t]} ${by[t][i]}</div>`).join('');
   tip.innerHTML=`<b>${y}</b> · ${tot[i]} 篇${rowsT}`;tip.style.display='block';
   const tw=tip.offsetWidth;let lx=x(y)+12;if(lx+tw>W)lx=x(y)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=M.t+'px'};
- s.onpointerleave=()=>{$('#tip').style.display='none';const g=s.querySelector('#guide');if(g)g.setAttribute('opacity','0')};
+ const hide=()=>{$('#tip').style.display='none';const g=s.querySelector('#guide');if(g)g.setAttribute('opacity','0')};
+ s.onpointermove=show;s.onpointerdown=show;
+ s.onpointerleave=e=>{if(e.pointerType==='mouse')hide()};
+ document.onpointerdown=e=>{if(!e.target.closest('#river'))hide()};
 }
 function legend(){
  const{by}=riverData();
  $('#legend').innerHTML=STACK.filter(t=>by[t].some(Boolean)).map(t=>`<li><i style="background:var(--${t})"></i>${LBL[t]}<em>${by[t].reduce((a,b)=>a+b,0)}</em></li>`).join('');
  }
-const CAREER=[[2003,2005,'切尔诺夫策','2004 博士','切尔诺夫策国立大学，2004 年获半导体物理博士'],[2005,2008,'舍布鲁克','2005–08 博士后','舍布鲁克大学，博士后'],[2008,2011,'NRC','2008–11 博士后','加拿大国家研究委员会，博士后'],[2011,2018,'Sargent 组','2011–18 高级研究员','多伦多大学 ECE，Sargent 组高级研究员'],[2018,2026,'UTSC','2018– 教职','多伦多大学士嘉堡校区，独立课题组']];
-function career(W){
- const el=$('#career'),list=W<600;el.classList.toggle('list',list);
- el.innerHTML=CAREER.map(([a,b,n,d,t])=>`<div style="left:${(a-Y0)/(Y1-Y0)*100}%;width:${(b-a)/(Y1-Y0)*100}%" title="${t}"><b>${n}</b>${d}</div>`).join('');
+/* [from, to, short name, short dates, full line]; dates from the CV (docs/00-biography.md) */
+const CAREER=[[2003,2004,'博士','2004','切尔诺夫策国立大学 · 2004 年获博士'],[2005,2008,'舍布鲁克','2005–08','舍布鲁克大学 · 2005–08 博士后'],[2008,2011,'NRC','2008–11','加拿大国家研究委员会 · 2008–11 博士后'],[2011,2018,'Sargent 组','2011–18 高级研究员','多伦多大学 Sargent 组 · 2011–18 高级研究员'],[2018,2024,'UTSC','2018–24 助理教授','多伦多大学士嘉堡校区 · 2018–24 助理教授'],[2024,2026,'副教授','2024–','2024 年起 副教授']];
+function career(){
+ const el=$('#career');
+ const put=list=>{el.classList.toggle('list',list);
+  el.innerHTML=CAREER.map(([a,b,n,d,f])=>list?`<div>${f}</div>`:`<div style="left:${(a-Y0)/(Y1-Y0)*100}%;width:${(b-a)/(Y1-Y0)*100}%" title="${f}"><b>${n}</b>${d}</div>`).join('')};
+ put(false);
+ const tw=n=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width};
+ if([...el.children].some(d=>{const c=getComputedStyle(d),room=d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);return [...d.childNodes].some(n=>tw(n)>room+.5)}))put(true);
 }
 
 const BLURB={
  qd:['QD','胶体量子点','用第一性原理把量子点表面化学和陷阱态联系起来：电荷-轨道平衡掺杂模型、动态陷阱、闪烁、Stokes 位移之谜，以及机器学习指导合成。'],
  perovskite:['PVK','金属卤化物钙钛矿','富碘/贫碘生长条件如何决定深能级缺陷，间隔阳离子如何稳定准二维结构，掺杂物如何把 CsPbI₃ 留在黑相。'],
- catalysis:['CAT','电催化与碳捕集','从打破标度关系的 FeCoW 与 Sr–Ru–Ir，到多位点乙醇选择性、氮还原、可靠的尿素检测和醌类电化学碳捕集。'],
- ml:['ML','机器学习与计算发现','2018 年独立建组后的重点方向：PDOS 电子指纹、应变增强、轨道电荷多任务势函数，以及带隙预测为何存在约 0.4 eV 的误差地板。'],
+ catalysis:['CAT','电催化与碳捕集','从高价金属调制吸附能的 FeCoW、抑制晶格氧参与以稳定 Ru 位点的 Sr–Ru–Ir，到多样化结合位点提高乙醇选择性、氮还原、可靠的尿素检测和醌类电化学碳捕集。'],
+ ml:['ML','机器学习与计算发现','2018 年独立建组后的重点方向：PDOS 电子指纹、应变数据增强、轨道电荷多任务势函数（预印本），以及带隙预测为何存在约 0.4 eV 的误差地板（预印本）。'],
  batteries:['BAT','电池与储能','无需锂化结构的电压预测、原位 CEI 稳定无钴富锂正极、NMC811 正极与电解液降解的解耦。'],
- early:['SURF','早期工作（2003–2011）','III 族氮化物的能带弯曲、硫醇在 GaAs 与 Au(111) 上的自组装、三角形石墨烯量子点的磁性。'],
+ early:['SURF','早期工作（2003–2011）','III 族氮化物合金的带隙弯曲（bowing）、硫醇在 GaAs 与 Au(111) 上的自组装、三角形石墨烯量子点的磁性。'],
 };
 function threads(){
  const J=PAPERS.filter(p=>p.j);
@@ -335,11 +361,11 @@ function chips(){
   return `<button class="chip" type="button" data-t="${t}" aria-pressed="${st.tags.has(t)}" style="--c:var(--${t})"><i style="background:var(--${t})"></i>${esc(SITE.tags[t].zh)}<em>${n}</em></button>`}).join('');
 }
 function rows(){
- const q=st.q.trim().toLowerCase();
+ const words=norm(st.q.trim()).split(/\s+/).filter(Boolean);
  let L=PAPERS.filter(p=>(st.ty==='all'||(st.ty==='j'?p.j:!p.j))
   &&(!st.tags.size||p.tags.some(t=>st.tags.has(t)))
-  &&(!st.ro||(st.ro==='first'?p.p===1:p.n>1&&p.p===p.n))
-  &&(!q||(p.ti+' '+p.v+' '+p.fa+' '+p.la+' '+p.d+' '+p.y).toLowerCase().includes(q)));
+  &&(!st.ro||(st.ro==='first'?p.p===1:p.p===p.n))
+  &&words.every(w=>p._h.includes(w)));
  L.sort(st.so==='cites'?(a,b)=>b.c-a.c||b.y-a.y:(a,b)=>b.y-a.y||b.c-a.c);
  $('#count').textContent=`${L.length} 条结果${L.length>st.limit?`，显示前 ${st.limit} 条`:''}`;
  $('#rows').innerHTML=L.slice(0,st.limit).map(p=>`<tr><td class="y" data-l="年份">${p.y}</td><td class="t" data-l="论文">${p.d?`<a href="https://doi.org/${esc(p.d)}" target="_blank" rel="noopener">${esc(p.ti)}</a>`:esc(p.ti)}<div class="v">${esc(p.v)}${p.t!=='article'?` · ${esc(p.t)}`:''}${p.dup?' · 重复版本':''}</div><div>${p.tags.map(t=>`<span class="tg" style="--c:var(--${t})">${esc(SITE.tags[t].zh)}</span>`).join('')}</div></td><td data-l="Voznyy 位次">${role(p)}</td><td class="n" data-l="引用">${fmt(p.c)}</td></tr>`).join('')||'<tr><td colspan="4">没有匹配的条目。换个关键词，或清除方向筛选。</td></tr>';
@@ -351,7 +377,7 @@ function papersUI(){
  $('#ty').addEventListener('change',e=>{st.ty=e.target.value;st.limit=80;chips();rows()});
  $('#ro').addEventListener('change',e=>{st.ro=e.target.value;rows()});
  $('#so').addEventListener('change',e=>{st.so=e.target.value;rows()});
- $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;st.tags.has(t)?st.tags.delete(t):st.tags.add(t);st.limit=80;chips();rows()});
+ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t,had=document.activeElement===b;st.tags.has(t)?st.tags.delete(t):st.tags.add(t);st.limit=80;chips();rows();if(had)$(`#chips [data-t="${t}"]`).focus()});
  $('#more').addEventListener('click',()=>{st.limit+=120;rows()});
 }
 
@@ -371,11 +397,11 @@ function demo(host){
  const h=[...host.querySelectorAll('h3')].find(x=>/^2\.2\b/.test(x.textContent.trim()));
  h?h.before(box):host.prepend(box);
  const inp=box.querySelector('#dSize');
- box.querySelector('#bp').textContent='E_g=1.74 eV, m_e*=0.13, m_h*=0.45, ε_r=10.6';
+ box.querySelector('#bp').innerHTML='E<sub>g</sub> = 1.74 eV，m<sub>e</sub>* = 0.13，m<sub>h</sub>* = 0.45，ε<sub>r</sub> = 10.6';
  const upd=()=>{const D=+inp.value,R=D/2,l=lamOf(D),E=1239.84/l,Eb=1.74+0.376*(1/0.13+1/0.45)/R**2-1.786*1.44/(10.6*R);
   const c=wl2rgb(l);box.querySelector('#g1').setAttribute('stop-color',c);box.querySelector('#g2').setAttribute('stop-color',c);
   box.querySelector('.dot').setAttribute('r',(6+D*8.5).toFixed(1));
-  box.querySelector('#dVal').textContent=D.toFixed(2)+' nm';box.querySelector('#dLam').textContent=Math.round(l)+' nm';
+  box.querySelector('#dVal').textContent=D.toFixed(2)+' nm';inp.setAttribute('aria-valuetext',D.toFixed(2)+' nm，吸收峰约 '+Math.round(l)+' nm');box.querySelector('#dLam').textContent=Math.round(l)+' nm';
   box.querySelector('#dE').textContent=E.toFixed(2)+' eV';box.querySelector('#dB').textContent=Eb.toFixed(2)+' eV'};
  inp.addEventListener('input',upd);upd();
 }
@@ -384,7 +410,8 @@ function demo(host){
 /* MathJax measures fonts from the live layout, so a chapter is typeset only while it is attached and visible */
 function typeset(el){
  if(!el._art||el._done)return;
- if(!window.__mj){document.addEventListener('mj-ready',()=>typeset(el),{once:true});return}
+ if(!window.__mj){if((window.__mjFail||window.__mjSlow)&&/\$[^$]+\$/.test(el._art.textContent)){const n=el._art.querySelector('.mjnote')||el._art.insertAdjacentElement('afterbegin',Object.assign(document.createElement('p'),{className:'mjnote'}));n.textContent=window.__mjFail?'公式渲染脚本没能加载（可能是网络限制），下面的公式暂以 TeX 源码显示。刷新页面可重试。':'公式渲染脚本还在加载，网络较慢时可能要多等一会儿；加载完成后公式会自动显示。'}document.addEventListener('mj-ready',()=>typeset(el),{once:true});return}
+ el._art.querySelectorAll('.mjnote').forEach(n=>n.remove());
  if(!el.isConnected||el.closest('[hidden]'))return;
  el._done=true;
  try{MathJax.typeset([el._art])}catch(e){console.warn('MathJax',e)}
@@ -398,7 +425,7 @@ function chapter(r){
  const ch=SITE.chapters.find(c=>c.route===r),i=SITE.chapters.indexOf(ch);
  const prev=SITE.chapters[i-1],next=SITE.chapters[i+1];
  const el=document.createElement('div');el.dataset.r=r;
- el.innerHTML=`<div class="chHead band" style="--c:var(--${ch.colour})"><div class="wrap"><p class="crumb"><a href="#home">光与晶格</a> · ${esc(ch.label)}</p><h1>${esc(ch.title)}</h1>${ch.subtitle?`<p class="en">${esc(ch.subtitle)}</p>`:''}</div></div>
+ el.innerHTML=`<div class="chHead band" style="--c:var(--${ch.colour})"><div class="wrap"><p class="crumb"><a href="#home">光与晶格</a> · ${esc(ch.label)}</p><h1 tabindex="-1">${esc(ch.title)}</h1>${ch.subtitle?`<p class="en">${esc(ch.subtitle)}</p>`:''}</div></div>
  <div class="band"><div class="chBody"><article><p class="loading">正在载入…</p></article><aside class="toc" aria-label="本章目录"></aside></div></div>`;
  nodes[r]=el;
  el._load=(async()=>{
@@ -406,26 +433,31 @@ function chapter(r){
   try{const res=await fetch(`content/${r}.html`);if(!res.ok)throw new Error('HTTP '+res.status);
    art.innerHTML=await res.text()+`<nav class="pager">${prev?`<a href="#${prev.route}"><small>上一章</small>${esc(prev.label)}</a>`:'<span></span>'}${next?`<a href="#${next.route}" style="text-align:right"><small>下一章</small>${esc(next.label)}</a>`:'<a href="#papers" style="text-align:right"><small>继续</small>论文库</a>'}</nav>`;
    const hs=[...art.querySelectorAll('h2')];
-   el.querySelector('.toc').innerHTML=hs.length?'<b>本章目录</b>'+hs.map(h=>`<a href="#${h.id}">${esc(h.textContent)}</a>`).join(''):'';
+   el.querySelector('.toc').innerHTML=hs.length?'<b>本章目录</b>'+hs.map(h=>{const c=h.cloneNode(true);c.querySelectorAll('.ev').forEach(x=>x.remove());return `<a href="#${h.id}">${esc(c.textContent.trim())}</a>`}).join(''):'';
    if(r==='qd')demo(art);
    el._art=art;typeset(el);
   }catch(e){delete nodes[r];art.innerHTML=`<p>这一章没能载入（${esc(e.message)}）。刷新页面再试一次。</p>`}
  })();
  return el;
 }
+function navFade(){const n=$('#nav'),end=n.scrollWidth-n.clientWidth;n.style.setProperty('--fl',n.scrollLeft>2?'48px':'0px');n.style.setProperty('--fr',n.scrollLeft<end-2?'48px':'0px')}
 function navMark(r){
  const n=$('#nav');
+ $('.brand').toggleAttribute('aria-current',r==='home');if(r==='home')$('.brand').setAttribute('aria-current','page');
  n.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+r){a.setAttribute('aria-current','page');
   const d=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2;n.scrollLeft+=d}else a.removeAttribute('aria-current')});
+ navFade();
 }
 let seq=0;
 async function route(){
  if(!SITE)return;
  const my=++seq;
- const h=decodeURIComponent(location.hash.slice(1))||'home';
+ let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}
+ h=h||'home';
+ const saved=history.state&&typeof history.state.y==='number'?history.state.y:null;
  let r=h,anchor=null;
  const isCh=x=>SITE.chapters.some(c=>c.route===x);
- if(!(r==='home'||r==='papers'||isCh(r))){if(SITE.anchors[h]){r=SITE.anchors[h];anchor=h}else r='home'}
+ if(!(r==='home'||r==='papers'||isCh(r))){if(Object.hasOwn(SITE.anchors,h)){r=SITE.anchors[h];anchor=h}else r='home'}
  $('#v-home').hidden=r!=='home';$('#v-papers').hidden=r!=='papers';
  const vc=$('#v-chapter');vc.hidden=!isCh(r);
  navMark(r);
@@ -434,17 +466,41 @@ async function route(){
  if(isCh(r)){const el=chapter(r);if(vc.firstChild!==el)vc.replaceChildren(el);typeset(el);
   window.scrollTo(0,0);
   await el._load;if(my!==seq)return;typeset(el)}
- if(r==='home')requestAnimationFrame(drawRiver);
+ if(r==='home')drawRiver();
  const t=anchor&&document.getElementById(anchor);
- if(t)t.scrollIntoView({block:'start'});else if(!isCh(r))window.scrollTo(0,0);
+ if(saved!==null)window.scrollTo(0,saved);
+ else if(t)t.scrollIntoView({block:'start'});
+ else if(!isCh(r))window.scrollTo(0,0);
+ if(moved&&!t&&saved===null){const v=document.querySelector('.view:not([hidden]) h1');if(v)v.focus({preventScroll:true})}
+ moved=true;
 }
-document.addEventListener('mj-ready',()=>{const el=$('#v-chapter').firstChild;if(el)typeset(el)});
+let moved=false,saveT=0;
+const saveY=()=>{try{history.replaceState({...(history.state||{}),y:scrollY},'')}catch(e){}};
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('scroll',()=>{clearTimeout(saveT);saveT=setTimeout(saveY,120)},{passive:true});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ if(a.id==='skip'){e.preventDefault();const v=document.querySelector('.view:not([hidden]) h1');if(v)v.focus();return}
+ saveY();
+ const cur=location.hash||'#home',href=a.getAttribute('href');
+ if(href!==cur)return;
+ e.preventDefault();
+ const id=href.slice(1),t=SITE&&Object.hasOwn(SITE.anchors,id)&&document.getElementById(id);
+ if(t){t.scrollIntoView({block:'start'});return}
+ window.scrollTo(0,0);const v=document.querySelector('.view:not([hidden]) h1');if(v)v.focus({preventScroll:true})
+});
+document.addEventListener('mj-ready',()=>{window.__mjFail=window.__mjSlow=false;document.querySelectorAll('.mjnote').forEach(n=>n.remove());const el=$('#v-chapter').firstChild;if(el)typeset(el)});
+document.addEventListener('mj-fail',()=>{const el=$('#v-chapter').firstChild;if(el)typeset(el)});
 
 async function boot(){
  try{
   const[a,b]=await Promise.all([fetch('site.json').then(r=>r.json()),fetch('papers.json').then(r=>r.json())]);
   SITE=a;PAPERS=b;
  }catch(e){$('#figs').insertAdjacentHTML('afterend',`<p>数据没能载入（${esc(e.message)}），图表与论文库暂不可用。</p>`);return}
+ PAPERS.forEach(p=>{p._h=norm([p.ti,p.v,p.fa,p.la,p.d,p.y].join(' '))});
+ if(SITE.counts)document.querySelectorAll('[data-count]').forEach(x=>{const v=SITE.counts[x.dataset.count];if(v!=null)x.textContent=v});
+ new ResizeObserver(()=>{document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');navFade()}).observe($('.top'));
+ $('#nav').addEventListener('scroll',navFade,{passive:true});
  figures();legend();threads();papersUI();
  const ro=new ResizeObserver(()=>{if(!$('#v-home').hidden)drawRiver()});ro.observe($('#river'));
  window.addEventListener('hashchange',route);

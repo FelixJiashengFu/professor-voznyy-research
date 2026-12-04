@@ -61,7 +61,7 @@
 <li>新增 DFT 数据中<strong>最有价值的是 Li 结合不利的材料</strong>（原始数据集缺这一类）→ 类别平衡；</li>
 <li>在比以往研究多一个数量级的材料中筛选，DFT 验证最佳候选；加上稳定性与电导约束，预测 <strong>572 种电压 &gt; 3.5 V</strong> 的材料，其中一些<strong>不基于常规过渡金属</strong>。</li>
 </ul>
-<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 正极电压公式见 <a href="#batteries-voltage">05</a>。类别不平衡的标准处理：加权损失 $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$，$w_c\propto 1/n_c$；或过采样少数类。本文的做法是<strong>主动补算</strong>少数类数据，这在数据可由计算生成的领域尤其有效。</p>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 正极电压公式见 <a href="#batteries-voltage">电池</a>。类别不平衡的标准处理：加权损失 $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$，$w_c\propto 1/n_c$；或过采样少数类。本文的做法是<strong>主动补算</strong>少数类数据，这在数据可由计算生成的领域尤其有效。</p>
 <p>相关：直接带隙发光/光伏材料的 ML 发现 <a href="https://doi.org/10.1016/j.commatsci.2023.112580" target="_blank" rel="noopener">Dinic &amp; Voznyy, <em>Comput. Mater. Sci.</em> 2023</a>；综述 <a href="https://doi.org/10.1002/adfm.202104195" target="_blank" rel="noopener">Dinic … Voznyy, <em>Adv. Funct. Mater.</em> 2021</a> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span>（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 <a href="https://doi.org/10.1016/j.matt.2020.04.016" target="_blank" rel="noopener">Choubisa, <em>Matter</em> 2020</a>；可解释的半导体 ML 发现 <a href="https://doi.org/10.1038/s41524-023-01066-9" target="_blank" rel="noopener">Choubisa, <em>npj Comput. Mater.</em> 2023</a>。</p>
 <hr>
 <h2 id="ml-s6">5. 机器学习力场 MLFF / MLIP</h2>
@@ -138,8 +138,8 @@
 <hr>
 <h2 id="ml-s15">9. 主动学习与闭环 · Active learning &amp; closed loops <a id="ml-active-learning"></a></h2>
 <ul>
-<li><strong>ML 在环合成</strong>：<a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy, <em>ACS Nano</em> 2019</a>（见 <a href="#qd">01 §4.5</a>）；</li>
-<li><strong>主动学习发现 CO₂ 催化剂</strong>：<a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong, <em>Nature</em> 2020</a>（见 <a href="#catalysis">03 §3.4</a>）；</li>
+<li><strong>ML 在环合成</strong>：<a href="https://doi.org/10.1021/acsnano.9b03864" target="_blank" rel="noopener">Voznyy, <em>ACS Nano</em> 2019</a>（见 <a href="#qd-s18">量子点 §4.5</a>）；</li>
+<li><strong>主动学习发现 CO₂ 催化剂</strong>：<a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong, <em>Nature</em> 2020</a>（见 <a href="#catalysis-s16">电催化 §3.4</a>）；</li>
 <li>AI+高通量实验加速反应机理发现（特邀报告）<a href="https://doi.org/10.1149/ma2025-01381828mtgabs" target="_blank" rel="noopener">Han … Sargent, ECS 2025</a>。</li>
 </ul>
 <p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 贝叶斯优化：高斯过程代理给出后验均值 $\mu(\mathbf x)$ 与标准差 $\sigma(\mathbf x)$，用采集函数选下一个实验：</p>

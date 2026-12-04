@@ -1,7 +1,7 @@
 # 07 · 计算方法：密度泛函理论及其在 Voznyy 工作中的用法
 # Methods: Density Functional Theory and how it is used in this body of work
 
-> 📘 本章是教科书级背景，用于读懂前面各章的计算部分。Voznyy 自 2019 年起在多伦多大学讲授研究生课程 **CHM 1453 Density Functional Theory**（[CV](https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf)）。各论文使用的具体软件、泛函、参数请以原文方法部分为准。
+> 📘 本章是教科书级背景，用于读懂前面各章的计算部分。据 CV，Voznyy 2019–2024 年在多伦多大学讲授研究生课程 **CHM 1453 Density Functional Theory**（[CV](https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf)）。各论文使用的具体软件、泛函、参数请以原文方法部分为准。
 
 ---
 

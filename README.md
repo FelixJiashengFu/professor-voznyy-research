@@ -17,18 +17,18 @@
 | 学历 Education | 博士 半导体物理，切尔诺夫策国立大学（乌克兰），2004 | CV |
 | 博后/研究员 | 舍布鲁克大学（2005–08）→ 加拿大国家研究委员会 NRC（2008–11）→ 多伦多大学 ECE Sargent 组高级研究员（2011–18） | CV |
 | ORCID | [0000-0002-8656-5074](https://orcid.org/0000-0002-8656-5074) | OpenAlex |
-| 论文 Publications | OpenAlex 收录 284 条；去重期刊论文 **234 篇**，OpenAlex 引用 **≈52,600**，按此列表计算 h ≈ 106 | [`papers/statistics.md`](papers/statistics.md) |
+| 论文 Publications | 本库 284 条（OpenAlex 返回 293 条作品，去除勘误与附文）；去重期刊论文 **234 篇**，OpenAlex 引用 **≈52,600**，按此列表计算 h ≈ 106 | [`papers/statistics.md`](papers/statistics.md) |
 | 获奖 Awards | 2023 Strem Chemicals Award（CSC，无机化学）；2023 UTSC Pre-Tenure Research Award 等 | CV |
 
 ## 五大研究方向 · Five research threads
 
-```
-2003 ──── 2008 ──── 2011 ─────────── 2018 ──────────────── 2026
- III-N 合金 │ SAM/表面 │ 胶体量子点表面与陷阱理论 ─┐
- (博士)     │ (Sherbrooke)│ (NRC → Sargent 组)      ├─ 钙钛矿（缺陷、准二维、发光）
-            │ 石墨烯量子点 │                         ├─ 电催化（OER / CO2RR / NRR）
-            │ (NRC)       │                         └─ ML 材料发现、电池、碳捕集（UTSC 独立课题组）
-```
+| 时期 Period | 单位 Where | 主要课题 Main topics |
+|---|---|---|
+| 2000–2004 | 切尔诺夫策国立大学（博士） | III 族氮化物合金的带隙弯曲（bowing） |
+| 2005–2008 | 舍布鲁克大学（博士后） | 硫醇自组装单层（SAM）在 GaAs/Au 上的结构与吸附 |
+| 2008–2011 | 加拿大国家研究委员会 NRC（博士后） | 石墨烯量子点、CdSe 纳米晶激子/双激子精细结构 |
+| 2011–2018 | 多伦多大学 Sargent 组（高级研究员） | 胶体量子点表面与陷阱理论 → 钙钛矿、电催化 |
+| 2018– | UTSC 独立课题组 | ML 材料发现、电池、碳捕集，以及钙钛矿与电催化 |
 
 | # | 方向 Thread | 深度解析 Deep dive | 关键词 |
 |---|---|---|---|
@@ -38,13 +38,13 @@
 | 4 | 机器学习与计算发现 ML discovery | [`docs/04-machine-learning-materials.md`](docs/04-machine-learning-materials.md) | GNN、PDOS 指纹、MLIP、Δ-学习、主动学习、GNN 反演生成分子 |
 | 5 | 电池与储能 Batteries | [`docs/05-batteries-energy-storage.md`](docs/05-batteries-energy-storage.md) | 正极电压、富锂层状氧化物、CEI、固态电解质、锌离子电容 |
 | — | 学术履历 Biography | [`docs/00-biography.md`](docs/00-biography.md) | 学历、任职、奖项、教学、服务 |
-| 0 | 早期工作 Early work | [`docs/06-early-work.md`](docs/06-early-work.md) | III 族氮化物能带弯曲、硫醇 SAM、石墨烯量子点、激子精细结构 |
+| 0 | 早期工作 Early work | [`docs/06-early-work.md`](docs/06-early-work.md) | III 族氮化物带隙弯曲（bowing）、硫醇 SAM、石墨烯量子点、激子精细结构 |
 
 ## 底层方法与数学 · Methods & math
 
 | 文件 | 内容 |
 |---|---|
-| [`docs/07-dft-and-methods.md`](docs/07-dft-and-methods.md) | 密度泛函理论（他在 UofT 讲授研究生课 CHM1453 DFT）、缺陷形成能、NEB、AIMD、Bader 电荷 |
+| [`docs/07-dft-and-methods.md`](docs/07-dft-and-methods.md) | 密度泛函理论（据 CV，他 2019–2024 年在 UofT 讲授研究生课 CHM 1453 DFT）、缺陷形成能、NEB、AIMD、Bader 电荷 |
 | [`math/derivations.md`](math/derivations.md) | 逐步推导：Brus 方程、Shockley–Queisser 极限、Marcus/Miller–Abrahams 跃迁、Förster 能量转移、Nernst/Butler–Volmer、计算氢电极、Debye 屏蔽、Nernst–Einstein、正极电压、GNN 消息传递与输入梯度 |
 | [`docs/08-glossary.md`](docs/08-glossary.md) | 中英术语表 Glossary |
 

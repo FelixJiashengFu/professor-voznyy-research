@@ -4,17 +4,17 @@
 
 | 主题 Topic | 篇数 Papers | 总引用 Citations |
 |---|---:|---:|
-| [胶体量子点与纳米晶 · Colloidal quantum dots & nanocrystals](#qd) | 118 | 20732 |
+| [胶体量子点与纳米晶 · Colloidal quantum dots & nanocrystals](#qd) | 116 | 20488 |
 | [金属卤化物钙钛矿 · Metal-halide perovskites](#pvk) | 70 | 23263 |
 | [电催化与碳捕集 · Electrocatalysis & carbon capture](#cat) | 28 | 11971 |
 | [电池与储能 · Batteries & energy storage](#bat) | 11 | 258 |
 | [机器学习与计算材料发现 · Machine learning & computational discovery](#ml) | 13 | 2410 |
-| [表面科学与自组装单层（早期） · Surface science & SAMs (early career)](#surf) | 12 | 1073 |
-| [量子点/石墨烯/合金的电子结构理论（早期） · Electronic-structure theory: QDs, graphene, alloys (early)](#theory) | 10 | 714 |
+| [表面科学与自组装单层 · Surface science & SAMs](#surf) | 12 | 1073 |
+| [量子点/石墨烯/合金的电子结构理论 · Electronic-structure theory: QDs, graphene, alloys](#theory) | 9 | 712 |
 | [其他合作 · Other collaborations](#other) | 6 | 225 |
 
 <a id="qd"></a>
-## QD — 胶体量子点与纳米晶 · Colloidal quantum dots & nanocrystals  (118)
+## QD — 胶体量子点与纳米晶 · Colloidal quantum dots & nanocrystals  (116)
 
 | 年 Year | 引用 Cites | 论文 Paper | 器件 Device | Role |
 |---|---:|---|---|---|
@@ -130,11 +130,9 @@
 | 2012 | 248 | [All‐Inorganic Colloidal Quantum Dot Photovoltaics Employing Solution‐Phase Halide Passivation](https://doi.org/10.1002/adma.201202942) — *Advanced Materials* | 光伏 PV | 合作 co (4/9) |
 | 2012 | 225 | [N‐Type Colloidal‐Quantum‐Dot Solids for Photovoltaics](https://doi.org/10.1002/adma.201202825) — *Advanced Materials* | 光伏 PV | 合作 co (6/8) |
 | 2011 | 174 | [Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands](https://doi.org/10.1021/jp205784g) — *The Journal of Physical Chemistry C* |  | 独著 sole |
-| 2011 | 85 | [Effect of edge reconstruction and passivation on zero-energy states and magnetism in triangular graphene quantum dots with zigzag edges](https://doi.org/10.1103/physrevb.83.165417) — *Physical Review B* |  | 一作 1st (1/4) |
 | 2011 | 70 | [Electronic and optical properties of semiconductor and graphene quantum dots](https://doi.org/10.1007/s11467-011-0200-5) — *Frontiers of Physics* |  | 合作 co (7/8) |
 | 2011 | 28 | [Theory of highly excited semiconductor nanostructures including Auger coupling: Exciton-biexciton mixing in CdSe nanocrystals](https://doi.org/10.1103/physrevb.84.155327) — *Physical Review B* |  | 合作 co (2/3) |
 | 2010 | 110 | [Fine structure and size dependence of exciton and biexciton optical spectra in CdSe nanocrystals](https://doi.org/10.1103/physrevb.82.245304) — *Physical Review B* |  | 合作 co (2/3) |
-| 2009 | 159 | [Magnetism and Correlations in Fractionally Filled Degenerate Shells of Graphene Quantum Dots](https://doi.org/10.1103/physrevlett.103.246805) — *Physical Review Letters* | 发光 LED/发射 | 合作 co (3/5) |
 | 2009 | 65 | [Magic-Sized Cd3P2 II−V Nanoparticles Exhibiting Bandgap Photoemission](https://doi.org/10.1021/jp907642b) — *The Journal of Physical Chemistry C* | 发光 LED/发射 | 合作 co (4/6) |
 
 <a id="pvk"></a>
@@ -284,7 +282,7 @@
 | 2017 | 189 | [High-Throughput Screening of Lead-Free Perovskite-like Materials for Optoelectronic Applications](https://doi.org/10.1021/acs.jpcc.7b02221) — *The Journal of Physical Chemistry C* |  | 合作 co (2/3) |
 
 <a id="surf"></a>
-## SURF — 表面科学与自组装单层（早期） · Surface science & SAMs (early career)  (12)
+## SURF — 表面科学与自组装单层 · Surface science & SAMs  (12)
 
 | 年 Year | 引用 Cites | 论文 Paper | 器件 Device | Role |
 |---|---:|---|---|---|
@@ -302,11 +300,10 @@
 | 2006 | 0 | [First-principles Study of Adsorption Energetics of Alkanethiols on GaAs(001)](https://doi.org/10.1557/proc-0950-d04-44) — *MRS Proceedings* |  | 一作 1st (1/2) |
 
 <a id="theory"></a>
-## THEORY — 量子点/石墨烯/合金的电子结构理论（早期） · Electronic-structure theory: QDs, graphene, alloys (early)  (10)
+## THEORY — 量子点/石墨烯/合金的电子结构理论 · Electronic-structure theory: QDs, graphene, alloys  (9)
 
 | 年 Year | 引用 Cites | 论文 Paper | 器件 Device | Role |
 |---|---:|---|---|---|
-| 2026 | 2 | [CuSn bimetallic aerogel supported by B, N co-doped graphene oxide for selective and durable electrochemical reduction of CO2 to formate](https://doi.org/10.1016/j.apcata.2026.121140) — *Applied Catalysis A General* |  | 合作 co (7/8) |
 | 2011 | 174 | [Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands](https://doi.org/10.1021/jp205784g) — *The Journal of Physical Chemistry C* |  | 独著 sole |
 | 2011 | 85 | [Effect of edge reconstruction and passivation on zero-energy states and magnetism in triangular graphene quantum dots with zigzag edges](https://doi.org/10.1103/physrevb.83.165417) — *Physical Review B* |  | 一作 1st (1/4) |
 | 2011 | 70 | [Electronic and optical properties of semiconductor and graphene quantum dots](https://doi.org/10.1007/s11467-011-0200-5) — *Frontiers of Physics* |  | 合作 co (7/8) |

@@ -4,6 +4,7 @@
 > These are textbook derivations supporting the formulas used throughout Lumen & Lattice.
 
 目录：
+
 1. [Brus 方程（量子限域）](#brus)
 2. [尺寸分布 → 光谱展宽 → Voc 损失](#voc-disorder)
 3. [Shockley–Queisser 极限](#sq)
