@@ -29,7 +29,7 @@ $$t = \frac{r_A + r_X}{\sqrt{2}\,(r_B + r_X)},\qquad \mu = \frac{r_B}{r_X}$$
 
 - 价带顶（VBM）由 **Pb 6s 与 I 5p 的反键态** 构成，导带底（CBM）主要是 Pb 6p；
 - 由于 VBM 是反键态，形成空位等"断键"缺陷时产生的能级倾向于落在**价带内或带边附近**（浅能级），这就是所谓"缺陷容忍"；
-- 但并非所有缺陷都浅：**反位缺陷（如 Pb 位上的 I，记作 I_Pb 或 PbI₃⁻ 反位）** 和间隙 I 可以形成深能级。
+- 但并非所有缺陷都浅：**反位缺陷（如 Pb 位上的 I，记作 $\mathrm{I_{Pb}}$）** 和间隙 I 可以形成深能级。
 
 ### 1.3 缺陷形成能 · Defect formation energy 📘
 
@@ -41,7 +41,7 @@ $$E_f[X^q] = E_{\text{tot}}[X^q] - E_{\text{tot}}[\text{bulk}] - \sum_i n_i\mu_i
 
 $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm{MAPbI_3}),\quad \mu_{\mathrm{Pb}}+2\mu_{\mathrm{I}} < \Delta H_f(\mathrm{PbI_2}),\quad \mu_{\mathrm{MA}}+\mu_{\mathrm{I}} < \Delta H_f(\mathrm{MAI})$$
 
-"富碘（I-rich）"对应 $\mu_{\mathrm{I}}$ 接近上限，此时**含碘缺陷（I 间隙、I_Pb 反位）形成能低**；"贫碘（I-poor）"则相反。
+"富碘（I-rich）"对应 $\mu_{\mathrm{I}}$ 接近上限，此时**含碘缺陷（I 间隙、$\mathrm{I_{Pb}}$ 反位）形成能低**；"贫碘（I-poor）"则相反。
 
 ---
 
@@ -92,7 +92,7 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 
 ### 3.1 结构 📘
 
-Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L_2A_{n-1}B_nX_{3n+1}}$：大体积有机间隔阳离子 L（如苯乙铵 PEA⁺、丁铵 BA⁺）把 $n$ 层八面体切成"量子阱"。
+Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n\mathrm{X}_{3n+1}$：大体积有机间隔阳离子 L（如苯乙铵 PEA⁺、丁铵 BA⁺）把 $n$ 层八面体切成"量子阱"。
 
 - **量子限域**：阱宽约 $n\times 0.63$ nm，带隙随 $n$ 减小而增大（$n=1$ 的 PEA₂PbI₄ ≈ 2.4 eV，$n=\infty$ 的 MAPbI₃ ≈ 1.6 eV）；
 - **介电限域**：有机层介电常数低，屏蔽弱，激子结合能可达数百 meV（$n=1$）；
@@ -166,9 +166,9 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 - **[Voznyy, *Joule* 2018 — Black and Stable: A Path to All-Inorganic Halide Perovskite Solar Cells](https://doi.org/10.1016/j.joule.2018.07.001)**（独著评论）：讨论全无机黑相钙钛矿的稳定化路线（⚠️ 具体论点见原文）。
 - **[Liu et al., *Nature* 2019 — Lattice anchoring stabilizes solution-processed semiconductors](https://doi.org/10.1038/s41586-019-1239-7)**（Voznyy 第 8 作者）：⚠️ 据标题与领域背景，"晶格锚定"指利用晶格匹配的异质组分相互稳定亚稳相；具体体系请查原文。
 - **[Pansa-Ngat et al., *Chem. Mater.* 2022 — Stereoelectronic Effect from B-Site Dopants Stabilizes Black Phase of CsPbI₃](https://doi.org/10.1021/acs.chemmater.2c03159)**（末位/通讯）✅：
-  - 单一掺杂物难以大量掺入晶格 → 提出**双掺杂**：同时引入适量 **Ca²⁺ 和 Mn²⁺**；
-  - DFT 揭示**掺杂物的立体电子效应**对相稳定的重要性；
-  - CaMn 共掺薄膜在室温、40–60% RH 下**保持黑相长达 16 天**，而单掺和未掺样品**几秒内**变回黄相。
+    - 单一掺杂物难以大量掺入晶格 → 提出**双掺杂**：同时引入适量 **Ca²⁺ 和 Mn²⁺**；
+    - DFT 揭示**掺杂物的立体电子效应**对相稳定的重要性；
+    - CaMn 共掺薄膜在室温、40–60% RH 下**保持黑相长达 16 天**，而单掺和未掺样品**几秒内**变回黄相。
 - 铋稳定 α-FAPbI₃ 单晶 [Kundu, *ACS Mater. Lett.* 2022](https://doi.org/10.1021/acsmaterialslett.1c00778)；反过来利用正交非钙钛矿 CsPbI₃ 微米线做稳定的 X 射线探测器 [Kundu, *Adv. Opt. Mater.* 2022](https://doi.org/10.1002/adom.202200516)。
 - 铯金属卤化物在固-固相变前后混合离子-电子导电的实验与理论研究 [Cheung & Voznyy, ECS 2025](https://doi.org/10.1149/ma2025-02602836mtgabs)。
 

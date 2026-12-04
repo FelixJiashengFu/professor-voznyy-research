@@ -11,7 +11,7 @@
 |---:|---|---|---|---|
 | 2 | [Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts](https://doi.org/10.1021/acscatal.6c04297) | *ACS Catalysis* | 合作 co (7/10) | CAT |
 | 2 | [Superblackbody Metasurface Activates CO 2 Vibrational Mode for Enhanced Selectivity in CO 2 Reduction](https://doi.org/10.1021/acsnano.6c03111) | *ACS Nano* | 合作 co (6/7) | CAT |
-| 2 | [CuSn bimetallic aerogel supported by B, N co-doped graphene oxide for selective and durable electrochemical reduction of CO2 to formate](https://doi.org/10.1016/j.apcata.2026.121140) | *Applied Catalysis A General* | 合作 co (7/8) | CAT THEORY |
+| 2 | [CuSn bimetallic aerogel supported by B, N co-doped graphene oxide for selective and durable electrochemical reduction of CO2 to formate](https://doi.org/10.1016/j.apcata.2026.121140) | *Applied Catalysis A General* | 合作 co (7/8) | CAT |
 | 1 | [Suppressing dendrites via lateral lithium flux in Li metal solid-state batteries](https://doi.org/10.1039/d6ee02327d) | *Energy & Environmental Science* | 合作 co (9/12) | BAT |
 | 1 | [Navigating the Materials Space with Machine-Learning-Generated Electronic Fingerprints](https://doi.org/10.1103/g86f-dn26) | *PRX Intelligence* | 末位 last (9/9) | ML |
 | 0 | [Programming CO and syngas production under large current density via lanthanide family-guided doped silver aerogels in electrochemical CO2 reduction](https://doi.org/10.1016/j.jcis.2026.140712) | *Journal of Colloid and Interface Science* | 合作 co (8/10) | CAT |
@@ -301,7 +301,7 @@
 | 引用 Cites | 论文 Paper | 期刊 Venue | Voznyy 位次 Role | 主题 Tags |
 |---:|---|---|---|---|
 | 174 | [Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands](https://doi.org/10.1021/jp205784g) | *The Journal of Physical Chemistry C* | 独著 sole | QD THEORY |
-| 85 | [Effect of edge reconstruction and passivation on zero-energy states and magnetism in triangular graphene quantum dots with zigzag edges](https://doi.org/10.1103/physrevb.83.165417) | *Physical Review B* | 一作 1st (1/4) | QD THEORY |
+| 85 | [Effect of edge reconstruction and passivation on zero-energy states and magnetism in triangular graphene quantum dots with zigzag edges](https://doi.org/10.1103/physrevb.83.165417) | *Physical Review B* | 一作 1st (1/4) | THEORY |
 | 70 | [Electronic and optical properties of semiconductor and graphene quantum dots](https://doi.org/10.1007/s11467-011-0200-5) | *Frontiers of Physics* | 合作 co (7/8) | QD THEORY |
 | 68 | [Electronic and magnetic properties of triangular graphene quantum rings](https://doi.org/10.1103/physrevb.83.174441) | *Physical Review B* | 合作 co (3/5) | THEORY |
 | 28 | [Theory of highly excited semiconductor nanostructures including Auger coupling: Exciton-biexciton mixing in CdSe nanocrystals](https://doi.org/10.1103/physrevb.84.155327) | *Physical Review B* | 合作 co (2/3) | QD THEORY |
@@ -319,7 +319,7 @@
 | 引用 Cites | 论文 Paper | 期刊 Venue | Voznyy 位次 Role | 主题 Tags |
 |---:|---|---|---|---|
 | 203 | [The Role of Gold Adatoms and Stereochemistry in Self-Assembly of Methylthiolate on Au(111)](https://doi.org/10.1021/ja902629y) | *Journal of the American Chemical Society* | 一作 1st (1/4) | SURF |
-| 159 | [Magnetism and Correlations in Fractionally Filled Degenerate Shells of Graphene Quantum Dots](https://doi.org/10.1103/physrevlett.103.246805) | *Physical Review Letters* | 合作 co (3/5) | QD THEORY |
+| 159 | [Magnetism and Correlations in Fractionally Filled Degenerate Shells of Graphene Quantum Dots](https://doi.org/10.1103/physrevlett.103.246805) | *Physical Review Letters* | 合作 co (3/5) | THEORY |
 | 65 | [Magic-Sized Cd3P2 II−V Nanoparticles Exhibiting Bandgap Photoemission](https://doi.org/10.1021/jp907642b) | *The Journal of Physical Chemistry C* | 合作 co (4/6) | QD |
 | 40 | [c(4 × 2) Structures of Alkanethiol Monolayers on Au (111) Compatible with the Constraint of Dense Packing](https://doi.org/10.1021/la8043347) | *Langmuir* | 一作 1st (1/2) | SURF |
 

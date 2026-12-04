@@ -27,10 +27,10 @@ TAGS = [
      r"batter|cathode|lithium|Li-ion|Li‐Ion|sodium-ion|supercapacitor|capacitor|zinc-ion|aluminum metal|silicane|anode|solid-state electrolyte|ionic conductor|lithium-ion|Ni-Rich"),
     ("ML", "机器学习与计算材料发现", "Machine learning & computational discovery",
      r"machine learning|machine-learning|\bML\b|GNN|graph network|neural|force field|MLIP|data augmentation|foundation model|delta learning|periodic table|chemical continuity|atomic charge|electronic fingerprint|feature embedding|interpretable discovery|QM9|high-throughput (computational )?screening|High-Throughput Screening"),
-    ("SURF", "表面科学与自组装单层（早期）", "Surface science & SAMs (early career)",
+    ("SURF", "表面科学与自组装单层", "Surface science & SAMs",
      r"thiol|thiolate|Au ?\(111\)|GaAs|organosulfur|self-assembled monolayer"),
-    ("THEORY", "量子点/石墨烯/合金的电子结构理论（早期）", "Electronic-structure theory: QDs, graphene, alloys (early)",
-     r"graphene|nitride|exciton-biexciton|biexciton optical|biexciton fine|Auger coupling|surface states in CdSe|exciton fine structure|Mobile Surface Traps"),
+    ("THEORY", "量子点/石墨烯/合金的电子结构理论", "Electronic-structure theory: QDs, graphene, alloys",
+     r"graphene quantum|nitride|exciton-biexciton|biexciton optical|biexciton fine|Auger coupling|surface states in CdSe|exciton fine structure|Mobile Surface Traps"),
 ]
 DEVICE = [
     ("光伏 PV", r"photovolta|solar"),
@@ -54,6 +54,8 @@ def load():
         r["voznyy_pos"] = int(r["voznyy_pos"])
         t = r["title"]
         tags = [tag for tag, _, _, rx in TAGS if re.search(rx, t, re.I)]
+        if "QD" in tags and re.search(r"graphene quantum", t, re.I) and not re.search(r"semiconductor", t, re.I):
+            tags.remove("QD")  # graphene QDs are a theory topic, not colloidal nanocrystals
         r["tags"] = tags or [OTHER[0]]
         r["devices"] = [d for d, rx in DEVICE if re.search(rx, t, re.I)]
     return rows
@@ -148,17 +150,18 @@ def main():
 
     # ---------- stats ----------
     S = ["# 统计 · Statistics", "",
-         "> 来自 OpenAlex 快照（2026-12-04）。Google Scholar 口径更宽（简历记载 h-index 102、约 47,500 引用，2025-04）。",
-         "> From the OpenAlex snapshot. Google Scholar counts more broadly (CV: h-index 102, ~47,500 citations, Apr 2025).", ""]
+         "> 来自 OpenAlex 快照（2026-12-04）。Google Scholar 的数字（简历记载 h-index 102、约 47,500 引用，2025-04）口径与时间点不同，不能直接比较。",
+         "> From the OpenAlex snapshot. Google Scholar figures (CV: h-index 102, ~47,500 citations, Apr 2025) use a different scope and date, so they are not directly comparable.", ""]
     total = sum(r["cited_by"] for r in journal)
     cites = sorted((r["cited_by"] for r in journal), reverse=True)
     h = sum(1 for i, c in enumerate(cites, 1) if c >= i)
     first = sum(1 for r in journal if r["voznyy_pos"] == 1)
-    last = sum(1 for r in journal if r["voznyy_pos"] == r["n_authors"] and r["n_authors"] > 1)
+    last = sum(1 for r in journal if r["voznyy_pos"] == r["n_authors"])
+    sole = sum(1 for r in journal if r["n_authors"] == 1)
     S += [f"- 期刊论文（去重）Journal items (dedup): **{len(journal)}**",
           f"- 总引用（OpenAlex，期刊条目）Total citations: **{total}**",
           f"- 由该列表计算的 h 指数 h-index computed from this list: **{h}**",
-          f"- Voznyy 为第一作者 first-author: **{first}**；末位作者 last-author: **{last}**", "",
+          f"- Voznyy 为第一作者 first-author: **{first}**；末位作者 last-author: **{last}**（两者都含 {sole} 篇独著 both include {sole} sole-author papers）", "",
           "## 每年论文数 · Papers per year", "", "| 年 | 篇数 | 引用 |", "|---|---:|---:|"]
     for y in sorted(by_year):
         S.append(f"| {y} | {len(by_year[y])} | {sum(r['cited_by'] for r in by_year[y])} |")
@@ -172,7 +175,7 @@ def main():
     for a, c in Counter(r["last_author"] for r in journal).most_common(12):
         S.append(f"| {a} | {c} |")
     (OUT / "statistics.md").write_text("\n".join(S) + "\n", encoding="utf-8")
-    print(f"journal={len(journal)} other={len(other)} total_cites={total} h={h} first={first} last={last}")
+    print(f"journal={len(journal)} other={len(other)} total_cites={total} h={h} first={first} last={last} sole={sole}")
     for tag in order:
         print(tag, sum(1 for r in journal if tag in r["tags"]))
 

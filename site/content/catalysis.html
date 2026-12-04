@@ -1,0 +1,262 @@
+<blockquote>
+<p>标记 Legend：<span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span> 已对照摘要核实 · <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 教科书背景 · <span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 推断/待核实。</p>
+</blockquote>
+<p>2016 年起，Sargent 组把材料设计能力扩展到电催化，Voznyy 负责 DFT 和后来的机器学习筛选。独立建组后，他把方向收窄到<strong>氮/碳电还原、酸性析氧、可靠的产物检测</strong>和<strong>电化学 CO₂ 捕集</strong>（CV 研究概述："nitrogen and carbon electroreduction; CO₂ capture"）。</p>
+<hr>
+<h2 id="catalysis-s1">1. 共同的理论框架 · Shared theory</h2>
+<h3 id="catalysis-s2">1.1 计算氢电极 Computational Hydrogen Electrode (CHE) <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<p>Nørskov 等人的 CHE 模型把每一步"质子-电子对"转移的自由能写成</p>
+<p>$$\Delta G_i(U) = \Delta E_i + \Delta \text{ZPE}_i - T\Delta S_i - eU + k_BT\ln 10\cdot \text{pH}$$</p>
+<ul>
+<li>$\Delta E$ 来自 DFT 吸附能；ZPE 与熵来自振动频率/气相表；</li>
+<li>关键技巧：在 RHE 标度 0 V 时 $\mathrm{H^+ + e^- \rightleftharpoons \tfrac12 H_2}$ 处于平衡，所以 $\mu(\mathrm{H^+}+e^-) = \tfrac12\mu(\mathrm{H_2}) - eU$，无需显式计算溶剂化质子。</li>
+</ul>
+<p><strong>极限电位</strong> $U_L = \max_i(\Delta G_i)/e$，<strong>理论过电位</strong> $\eta = U_L - U^0$。推导见 <a href="#math-che">数学推导</a>。</p>
+<h3 id="catalysis-s3">1.2 标度关系与火山图 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<p>同一表面上的含氧中间体吸附能高度相关，例如</p>
+<p>$$\Delta G_{\mathrm{OOH^*}} \approx \Delta G_{\mathrm{OH^*}} + 3.2\ \text{eV}$$</p>
+<p>OER 理想情况每步应为 1.23 eV，即 $\Delta G_{\mathrm{OOH^*}} - \Delta G_{\mathrm{OH^*}} = 2.46$ eV；标度关系把它"锁"在 3.2 eV，导致</p>
+<p>$$\eta_{\text{OER}}^{\min} \approx \frac{3.2 - 2.46}{2}\ \text{V} \approx 0.37\ \text{V}$$</p>
+<p>以描述符 $\Delta G_{\mathrm{O^*}} - \Delta G_{\mathrm{OH^*}}$ 作横坐标画活性得到"火山图"：太强吸附 → 产物脱附难；太弱 → 活化难。<strong>打破标度关系</strong>（多位点、晶格氧参与、局域场）是该方向的核心主题。</p>
+<h3 id="catalysis-s4">1.3 d 带模型 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<p>过渡金属表面吸附强度与 d 带中心 $\varepsilon_d$（相对费米能级）相关：$\varepsilon_d$ 越高，反键态越空，吸附越强。合金化、应变、配体效应都通过移动 $\varepsilon_d$ 来调吸附能。</p>
+<h3 id="catalysis-s5">1.4 实验指标 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>指标</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="指标"><span class="lab">指标</span>法拉第效率 FE</td>
+<td data-l="公式"><span class="lab">公式</span>$\text{FE}_k = \dfrac{z_k F n_k}{Q}$（$z_k$：生成 1 mol 产物所需电子数）</td>
+</tr>
+<tr>
+<td data-l="指标"><span class="lab">指标</span>分电流密度</td>
+<td data-l="公式"><span class="lab">公式</span>$j_k = \text{FE}_k\cdot j_{\text{total}}$</td>
+</tr>
+<tr>
+<td data-l="指标"><span class="lab">指标</span>半电池能量效率</td>
+<td data-l="公式"><span class="lab">公式</span>$\text{EE}_{\text{half}} = \dfrac{(E_{\text{OER}}^0 - E_k^0)\,\text{FE}_k}{E_{\text{OER}}^0 - E_{\text{applied}}}$，常取 $E^0_{\text{OER}} = 1.23$ V</td>
+</tr>
+<tr>
+<td data-l="指标"><span class="lab">指标</span>Tafel 关系</td>
+<td data-l="公式"><span class="lab">公式</span>$\eta = b\log_{10}(j/j_0)$，由 Butler–Volmer 高过电位极限得到</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="catalysis-s6">2. 析氧反应 OER：高价金属与酸性稳定性</h2>
+<h3 id="catalysis-s7">2.1 四电子机理 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<p>吸附质演化机理（AEM，酸性写法）：</p>
+<p>$$\begin{aligned}
+\mathrm{H_2O} + {*} &amp;\to \mathrm{OH^*} + \mathrm{H^+} + e^- \\
+\mathrm{OH^*} &amp;\to \mathrm{O^*} + \mathrm{H^+} + e^- \\
+\mathrm{O^*} + \mathrm{H_2O} &amp;\to \mathrm{OOH^*} + \mathrm{H^+} + e^- \\
+\mathrm{OOH^*} &amp;\to {*} + \mathrm{O_2} + \mathrm{H^+} + e^-
+\end{aligned}\qquad \sum \Delta G = 4.92\ \text{eV}$$</p>
+<p><strong>晶格氧机理（LOM）</strong>：晶格 O 直接参与 O–O 成键，可绕开标度关系，活性更高，但会导致晶格坍塌、金属溶出（稳定性差）。</p>
+<h3 id="catalysis-s8">2.2 高价金属调制 3d 氧化物</h3>
+<p><strong><a href="https://doi.org/10.1126/science.aaf1525" target="_blank" rel="noopener">Zhang et al., <em>Science</em> 2016 — Homogeneously dispersed multimetal oxygen-evolving catalysts</a></strong>（Voznyy 第 3 作者，引用 ~2500，<strong>本库被引最高</strong>）<span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>DFT 预测：<strong>非 3d 的高价金属（如 W）可调制 3d 金属氧化物</strong>，为 OER 中间体提供近最优吸附能；</li>
+<li>开发<strong>室温溶胶-凝胶合成</strong>得到金属原子级均匀分布的<strong>凝胶态 FeCoW 羟基氧化物</strong>；</li>
+<li>碱性电解液中 10 mA/cm² 下过电位 <strong>191 mV</strong>（当时报道最低），运行 <strong>&gt;500 h</strong> 无衰减；</li>
+<li>X 射线吸收与计算揭示 W、Fe、Co 之间的协同作用优化了局域配位和电子结构。</li>
+</ul>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 为什么要"原子级均匀"：若用高温退火，W 会相分离成 WO₃，Fe/Co/W 不再处于同一局域环境，协同效应消失；室温凝胶法动力学上"冻结"了均匀分布。</p>
+<p>后续：理论驱动设计高价金属位并用原位软 X 射线吸收确认 <a href="https://doi.org/10.1038/nchem.2886" target="_blank" rel="noopener">Zheng et al., <em>Nat. Chem.</em> 2017</a>；高价金属调制 3d 金属氧化循环能量学 <a href="https://doi.org/10.1038/s41929-020-00525-6" target="_blank" rel="noopener">Zhang et al., <em>Nat. Catal.</em> 2020</a>（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 两篇细节见原文）。</p>
+<h3 id="catalysis-s9">2.3 酸性 OER：用 Ir 抑制 Ru 的晶格氧参与</h3>
+<p><strong><a href="https://doi.org/10.1021/jacs.1c00384" target="_blank" rel="noopener">Wen et al., <em>JACS</em> 2021 — Stabilizing Highly Active Ru Sites by Suppressing Lattice Oxygen Participation in Acidic Water Oxidation</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>质子交换膜（PEM）电解槽阳极：Ir 基催化剂活性不足，Ru 基更活泼但会溶解——与 <strong>LOM</strong> 相关；</li>
+<li>开发 <strong>Sr–Ru–Ir 三元氧化物</strong>：酸性 10 mA/cm² 过电位 <strong>190 mV</strong>，<strong>1500 h</strong> 后仍 &lt; 225 mV；</li>
+<li>XAS 与 <strong>¹⁸O 同位素标记在线质谱</strong>表明，<strong>Ru–O–Ir 局域结构抑制了晶格氧参与</strong>；Sr 和 Ir 调制 Ru 的电子结构、优化含氧中间体吸附。</li>
+</ul>
+<h3 id="catalysis-s10">2.4 廉价酸性 OER（Voznyy 通讯）</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>论文</th>
+<th>结果 <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsmaterialslett.0c00123" target="_blank" rel="noopener">Singh et al., <em>ACS Mater. Lett.</em> 2020 — Manganese MOF Enables Efficient OER in Acid</a></td>
+<td data-l="结果"><span class="lab">结果</span>首次在酸中（pH 1.3）展示 Mn-MOF 的 OER 能力；MOF/炭黑复合物在 10 与 50 mA/cm² 下过电位 <strong>539 / 764 mV</strong>，优于 MnO₂ 的 715 / 898 mV</td>
+</tr>
+<tr>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.rinma.2022.100303" target="_blank" rel="noopener">Singh &amp; Voznyy, <em>Results Mater.</em> 2022 — FeAlCr is an economical catalyst for OER in acid</a></td>
+<td data-l="结果"><span class="lab">结果</span>价格约为 IrO₂ 的 <strong>1/670</strong>；652 mV 过电位达 10 mA/cm²，法拉第效率约 70%，pH 1.3 下维持 <strong>100 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> Pourbaix 图视角：酸性氧化电位下，大多数 3d 金属热力学上会溶解（$\mathrm{M \to M^{n+}}$），只有 Ir/Ru 氧化物以及少数钝化合金（如含 Cr、Al 形成致密氧化膜）可动力学稳定。</p>
+<h3 id="catalysis-s11">2.5 析氢 HER</h3>
+<p><strong><a href="https://doi.org/10.1038/s41560-018-0296-8" target="_blank" rel="noopener">Dinh et al., <em>Nat. Energy</em> 2018 — Multi-site electrocatalysts for hydrogen evolution in neutral media by destabilization of water molecules</a></strong>：中性介质中水解离是 HER 速控步，多位点催化剂通过"去稳定化"水分子加速 Volmer 步（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 具体材料见原文）。光电化学分解水：ZnFe₂O₄ "叶子"长在 TiO₂ "树"上 <a href="https://doi.org/10.1002/smll.201600534" target="_blank" rel="noopener">Zheng, <em>Small</em> 2016</a>。</p>
+<hr>
+<h2 id="catalysis-s12">3. CO₂ 电还原 CO₂RR</h2>
+<h3 id="catalysis-s13">3.1 反应网络 <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span></h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>产物</th>
+<th>半反应</th>
+<th>电子数 $z$</th>
+<th>$E^0$ (V vs RHE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>CO</td>
+<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to CO + H_2O}$</td>
+<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>2</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.10</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>甲酸 HCOOH</td>
+<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 2H^+ + 2e^- \to HCOOH}$</td>
+<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>2</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>−0.12</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>甲烷 CH₄</td>
+<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{CO_2 + 8H^+ + 8e^- \to CH_4 + 2H_2O}$</td>
+<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>8</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.17</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>乙烯 C₂H₄</td>
+<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_4 + 4H_2O}$</td>
+<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>12</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.08</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>乙醇 C₂H₅OH</td>
+<td data-l="半反应"><span class="lab">半反应</span>$\mathrm{2CO_2 + 12H^+ + 12e^- \to C_2H_5OH + 3H_2O}$</td>
+<td data-l="电子数 $z$"><span class="lab">电子数 $z$</span>12</td>
+<td data-l="$E^0$ (V vs RHE)"><span class="lab">$E^0$ (V vs RHE)</span>+0.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>选择性由关键中间体吸附决定：$^*\mathrm{COOH}$ 弱结合、$^*\mathrm{CO}$ 易脱附 → CO（Au、Ag）；$^*\mathrm{OCHO}$ 稳定 → 甲酸（Sn、Pd、Bi）；$^*\mathrm{CO}$ 中等结合并能 C–C 偶联 → C₂₊（只有 Cu）。</p>
+<h3 id="catalysis-s14">3.2 场致试剂浓缩</h3>
+<p><strong><a href="https://doi.org/10.1038/nature19060" target="_blank" rel="noopener">Liu et al., <em>Nature</em> 2016 — Enhanced electrocatalytic CO₂ reduction via field-induced reagent concentration</a></strong>（Voznyy 第 5 作者，引用 ~2100）：纳米尖端的高曲率产生强局域电场，吸引水合阳离子聚集，进而提高尖端附近 CO₂ 浓度（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 体系与数据见原文）。</p>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 物理：半径 $r$ 的导体尖端表面场强 $E\approx \phi/r$；离子浓度服从 Boltzmann 分布 $c(x) = c_\infty\exp(-z e\phi(x)/k_BT)$；扩散层厚度由 Debye 长度给出</p>
+<p>$$\lambda_D = \sqrt{\frac{\varepsilon_r\varepsilon_0 k_BT}{2N_Ae^2 I}}$$</p>
+<p>1 M 电解液中 $\lambda_D\approx0.3$ nm，所以只有曲率半径接近纳米尺度时才会显著放大局域场。</p>
+<h3 id="catalysis-s15">3.3 选择性设计</h3>
+<div class="scroll"><table class="stk">
+<thead>
+<tr>
+<th>产物</th>
+<th>论文</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>甲酸</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acscatal.6b01719" target="_blank" rel="noopener">Klinkova, <em>ACS Catal.</em> 2016</a></td>
+<td data-l="要点"><span class="lab">要点</span>理性设计 Pd 催化剂</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>甲酸</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.joule.2017.09.014" target="_blank" rel="noopener">Zheng, <em>Joule</em> 2017</a></td>
+<td data-l="要点"><span class="lab">要点</span><strong>硫调制 Sn 位</strong>高选择性生成甲酸（引用 ~530）</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>甲酸</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1002/aenm.202300402" target="_blank" rel="noopener">Abdinejad, <em>Adv. Energy Mater.</em> 2023</a>；<a href="https://doi.org/10.1016/j.apcata.2026.121140" target="_blank" rel="noopener">Fang, <em>Appl. Catal. A</em> 2026</a></td>
+<td data-l="要点"><span class="lab">要点</span>MXene 插入 Cu–Pd 气凝胶；B,N 共掺石墨烯负载 CuSn 气凝胶</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>乙醇</td>
+<td data-l="论文"><span class="lab">论文</span><strong><a href="https://doi.org/10.1021/jacs.9b02945" target="_blank" rel="noopener">Li et al., <em>JACS</em> 2019 — Binding Site Diversity Promotes CO₂ Electroreduction to Ethanol</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></td>
+<td data-l="要点"><span class="lab">要点</span>在 Cu 中引入<strong>多样化结合位点</strong>，去稳定乙烯路径中间体，从而促进乙醇；Ag/Cu 双金属在 250 mA/cm²、−0.67 V vs RHE 下乙醇 FE <strong>41%</strong>，阴极半电池能量效率 <strong>24.7%</strong>；原位 Raman 的 CO 伸缩带显著宽于纯 Cu，对应结合构型多样性</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>CO</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1016/j.jechem.2025.07.084" target="_blank" rel="noopener">Wang, <em>J. Energy Chem.</em> 2025</a>；<a href="https://doi.org/10.1016/j.jcis.2026.140712" target="_blank" rel="noopener">Wang, <em>JCIS</em> 2026</a></td>
+<td data-l="要点"><span class="lab">要点</span>Re 氧化物掺杂 Ag 气凝胶 + 表面离子液体；镧系掺杂 Ag 气凝胶调控 CO/合成气</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>CH₄/CO、乙酸</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acssuschemeng.0c02791" target="_blank" rel="noopener">Abdinejad, <em>ACS Sustain. Chem. Eng.</em> 2020</a>；<a href="https://doi.org/10.1002/chem.202203977" target="_blank" rel="noopener">Abdinejad, <em>Chem. Eur. J.</em> 2023</a></td>
+<td data-l="要点"><span class="lab">要点</span>碳纳米管上的吡啶卟啉；异相化亲水 Mn 卟啉</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>碳酸盐直接还原</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsenergylett.9b00975" target="_blank" rel="noopener">Li et al., <em>ACS Energy Lett.</em> 2019</a></td>
+<td data-l="要点"><span class="lab">要点</span>直接从碳酸盐电解液还原，避免 CO₂ 气体纯化（引用 ~310）</td>
+</tr>
+<tr>
+<td data-l="产物"><span class="lab">产物</span>光热/振动激活</td>
+<td data-l="论文"><span class="lab">论文</span><a href="https://doi.org/10.1021/acsnano.6c03111" target="_blank" rel="noopener">Loh et al., <em>ACS Nano</em> 2026</a></td>
+<td data-l="要点"><span class="lab">要点</span>超黑体超表面激活 CO₂ 振动模式提升选择性</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>用公式复核 Li 2019 的能量效率</strong> <span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span>：乙醇 $E^0=0.09$ V，</p>
+<p>$$\text{EE}_{\text{half}} = \frac{(1.23-0.09)\times0.41}{1.23-(-0.67)} = \frac{1.14\times0.41}{1.90} \approx 24.6\%$$</p>
+<p>与论文报告的 24.7% 一致（差异来自取整）。</p>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 碳酸盐问题：碱性/中性 GDE 中 $\mathrm{CO_2 + 2OH^- \to CO_3^{2-} + H_2O}$ 消耗大量 CO₂（单程碳利用率理论上限约 50% 对 CO），碳酸盐电解或酸性 CO₂RR 都是针对这一问题。</p>
+<h3 id="catalysis-s16">3.4 主动机器学习发现 CO₂ 催化剂</h3>
+<p><strong><a href="https://doi.org/10.1038/s41586-020-2242-8" target="_blank" rel="noopener">Zhong et al., <em>Nature</em> 2020 — Accelerated discovery of CO₂ electrocatalysts using active machine learning</a></strong>（Voznyy 第 12 作者，引用 ~1700）</p>
+<p><span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 以下细节来自对该论文的普遍认知，未能在本次检索中取得摘要原文核对，请以原文为准：用 DFT + 机器学习主动学习循环，在大量含 Cu 金属间化合物的表面/位点上筛选 CO 吸附能接近最优值的候选，识别出 <strong>Cu–Al</strong> 体系，实验上在高电流密度下获得很高的乙烯法拉第效率。</p>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 主动学习循环：代理模型 $\hat f(\mathbf x)$ 预测吸附能 → 选取"最接近最优描述符"或"不确定度最大"的位点做 DFT → 加入训练集 → 重训练。详见 <a href="#ml-active-learning">机器学习</a>。</p>
+<h3 id="catalysis-s17">3.5 "吸附能必要但不充分"</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.6c04297" target="_blank" rel="noopener">Chatterjee et al., <em>ACS Catal.</em> 2026 — Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts</a></strong>（Voznyy 第 7 作者）：标题即结论——仅靠吸附能描述符筛选不足以识别好催化剂（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 文中提出的额外判据请查原文）。<span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 常被忽视的因素包括：动力学势垒（非热力学）、表面在工况下的重构与覆盖度、溶剂与电场效应、传质。</p>
+<h3 id="catalysis-s18">3.6 开放数据集 OC22</h3>
+<p><strong><a href="https://doi.org/10.1021/acscatal.2c05426" target="_blank" rel="noopener">Tran et al., <em>ACS Catal.</em> 2023 — The Open Catalyst 2022 (OC22) Dataset and Challenges for Oxide Electrocatalysts</a></strong>（Voznyy 第 14 作者，引用 ~525）<span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>针对 OER 关键的<strong>氧化物</strong>缺少训练数据：<strong>62,331</strong> 次 DFT 弛豫（约 <strong>985 万</strong>次单点计算），覆盖多种氧化物、覆盖度和吸附质；</li>
+<li>定义广义总能任务（超越吸附能预测），测试多种 GNN 基线并给出标准划分；</li>
+<li>把化学差异很大的 OC20 与 OC22 结合微调，GemNet-OC 能量预测提升约 <strong>36%</strong>；联合训练使 OC20 总能提升约 19%、OC22 力预测提升约 9%；能复现文献吸附能和 OER 标度关系。</li>
+</ul>
+<hr>
+<h2 id="catalysis-s19">4. 氮循环：NRR、硝酸盐与尿素</h2>
+<h3 id="catalysis-s20">4.1 氮气电还原 NRR</h3>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> $\mathrm{N_2 + 6H^+ + 6e^- \to 2NH_3}$，$E^0\approx+0.09$ V vs RHE，但与 HER（0 V）几乎同电位，而 N≡N 键能 941 kJ/mol，弱吸附使 HER 占绝对优势。</p>
+<p><strong><a href="https://doi.org/10.1021/acsmaterialslett.0c00611" target="_blank" rel="noopener">Hao et al., <em>ACS Mater. Lett.</em> 2021 — Underappreciated Role of Low-Energy Facets in Nitrogen Electroreduction</a></strong>（Voznyy 通讯）<span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>挑战"高指数晶面/晶界/边缘位才活泼"的常识，把<strong>低能光滑晶面</strong>纳入 NRR 设计规则；</li>
+<li>具有低能晶面的 <strong>Ni₃S₄</strong> NRR 法拉第效率 <strong>6.8 ± 3.3%</strong>，同结构同组成但表面更无序的对照为 <strong>1.9 ± 3.6%</strong>；</li>
+<li>第一性原理计算：合成条件决定富 Ni 还是富 S 表面更稳定，从而影响活性 Ni 位的配位与反应性；</li>
+<li><strong>Lewis 酸位与 Lewis 碱位</strong>的组合让不同反应物分开吸附，抑制竞争的 HER。</li>
+</ul>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 注意误差棒：6.8 ± 3.3% 与 1.9 ± 3.6% 的误差较大，这正是 NRR 领域需要严格对照和同位素实验（¹⁵N₂）的原因——参见 §4.3 对检测方法的强调。</p>
+<h3 id="catalysis-s21">4.2 硝酸盐还原制氨</h3>
+<p><strong><a href="https://doi.org/10.1016/j.xcrp.2024.101977" target="_blank" rel="noopener">Yuan et al., <em>Cell Rep. Phys. Sci.</em> 2024 — Sequential electrocatalytic reactions along a membrane electrode assembly drive efficient nitrate-to-ammonia conversion</a></strong>：在膜电极组件（MEA）中沿流动方向串联电催化反应。<span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> $\mathrm{NO_3^- + 9H^+ + 8e^- \to NH_3 + 3H_2O}$（8 电子），中间经历 $\mathrm{NO_2^-}$；串联设计让 NO₃⁻→NO₂⁻ 和 NO₂⁻→NH₃ 分别在最适合的催化剂区段进行（<span class="ev wa" title="推断，或未能对照原文核实">待核实</span> 对设计的这种解读基于标题推断）。</p>
+<h3 id="catalysis-s22">4.3 可靠的尿素检测</h3>
+<p><strong><a href="https://doi.org/10.1016/j.xcrp.2023.101521" target="_blank" rel="noopener">Yuan &amp; Voznyy, <em>Cell Rep. Phys. Sci.</em> 2023 — Guidelines for reliable urea detection in electrocatalysis</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>电化学合成尿素（CO₂ + 含氮物种 C–N 偶联）可替代化石路线；但常规检测（如二乙酰一肟比色法、脲酶法）结果不一致，存在<strong>假阳性和假阴性</strong>；</li>
+<li>提出严格的 <strong>¹³C NMR</strong> 与 <strong>LC-MS</strong> 协议：¹³C NMR 中必须识别 <strong>HCO₃⁻/CO₃²⁻ 的干扰</strong>，做适当对照并加内标；</li>
+<li>推荐 <strong>LC-MS</strong>：检出限低、测量快，兼容 ¹⁵N 和 ¹³C 同位素实验。</li>
+</ul>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> $\mathrm{CO_2 + 2NO_3^- + 18H^+ + 16e^- \to CO(NH_2)_2 + 7H_2O}$（16 电子）。¹³C 标记 CO₂ 时，尿素羰基 ¹³C 约 160 ppm，而碳酸氢根/碳酸根 ¹³C 约 160–168 ppm 且随 pH 移动，二者容易混淆——这就是该文强调干扰识别的原因。</p>
+<hr>
+<h2 id="catalysis-s23">5. 电化学 CO₂ 捕集 · Electrochemical carbon capture</h2>
+<p><strong><a href="https://doi.org/10.1021/acs.jpclett.6c01786" target="_blank" rel="noopener">Morozova &amp; Voznyy, <em>J. Phys. Chem. Lett.</em> 2026 — High-Throughput Computational Screening of Quinones for Electrochemical CO₂ Capture</a></strong> <span class="ev ok" title="已对照原文摘要或官方页面核实">已核实</span></p>
+<ul>
+<li>醌类电化学碳捕集（ECC）比热法更节能，但<strong>对氧敏感</strong>；</li>
+<li>存在 CO₂ 亲和力 $K_{\mathrm{CO_2}}$ 与还原电位 $E_{\text{red}}$ 之间的持续<strong>权衡</strong>，需要找"临界"物种做系统级优化；</li>
+<li>DFT 筛选 <strong>31,000</strong> 种醌，找到 <strong>681</strong> 个适合耐氧 ECC 的候选；发现杂环和扩展芳香体系、分子内氢键等未开发结构基元；识别出与 CO₂ 结合时易<strong>碎裂</strong>的官能团（不适合长期运行）；</li>
+<li>用双指标评估合成可行性，最终缩小到 <strong>20</strong> 个优先实验验证的醌。</li>
+</ul>
+<p><span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span> 原理：</p>
+<p>$$\mathrm{Q} + 2e^- \rightleftharpoons \mathrm{Q^{2-}},\qquad \mathrm{Q^{2-}} + \mathrm{CO_2} \rightleftharpoons \mathrm{Q(CO_2)^{2-}}\ (K_{\mathrm{CO_2}})$$</p>
+<p>还原态醌是亲核试剂，捕获 CO₂ 形成碳酸酯加合物；氧化时释放 CO₂。权衡来自线性自由能关系：$E_{\text{red}}$ 越负，$\mathrm{Q^{2-}}$ 电子越富集，$\log K_{\mathrm{CO_2}}$ 越大；但 $E_{\text{red}}$ 太负时 $\mathrm{Q^{2-}}$ 会把 O₂ 还原为超氧（失效）。Nernst 方程把平衡电位与浓度联系：</p>
+<p>$$E = E^0 - \frac{RT}{nF}\ln\frac{[\mathrm{Q^{2-}}]}{[\mathrm{Q}]}$$</p>
+<p>从 400 ppm 空气中分离 CO₂ 的理论最小功近似为 $W_{\min}\approx RT\ln(1/x) = 8.314\times298\times\ln 2500 \approx 19$ kJ/mol（忽略混合项修正），电化学捕集的目标是逼近这一极限。</p>
+<hr>
+<h2 id="catalysis-s24">6. 小结 · Takeaways</h2>
+<ol>
+<li>从<strong>调节吸附能</strong>（FeCoW：高价 W 调制 3d 氧化物，使吸附能接近最优）、<strong>抑制晶格氧参与以稳定活性位</strong>（Sr–Ru–Ir）、<strong>多样化结合位点调控产物选择性</strong>（Ag/Cu 制乙醇），到<strong>"吸附能不充分"</strong>，体现了领域从热力学描述符向动力学/工况真实性的转变。</li>
+<li>Voznyy 独立后高度重视<strong>测量可靠性</strong>（尿素检测指南、NRR 误差棒），这是氮电化学领域的痛点。</li>
+<li>计算筛选（OC22、醌类 ECC）与 ML（<a href="#ml">机器学习</a>）结合，是他把"材料发现"推广到分子体系的路径。</li>
+</ol>

@@ -1,12 +1,12 @@
 # 统计 · Statistics
 
-> 来自 OpenAlex 快照（2026-12-04）。Google Scholar 口径更宽（简历记载 h-index 102、约 47,500 引用，2025-04）。
-> From the OpenAlex snapshot. Google Scholar counts more broadly (CV: h-index 102, ~47,500 citations, Apr 2025).
+> 来自 OpenAlex 快照（2026-12-04）。Google Scholar 的数字（简历记载 h-index 102、约 47,500 引用，2025-04）口径与时间点不同，不能直接比较。
+> From the OpenAlex snapshot. Google Scholar figures (CV: h-index 102, ~47,500 citations, Apr 2025) use a different scope and date, so they are not directly comparable.
 
 - 期刊论文（去重）Journal items (dedup): **234**
 - 总引用（OpenAlex，期刊条目）Total citations: **52561**
 - 由该列表计算的 h 指数 h-index computed from this list: **106**
-- Voznyy 为第一作者 first-author: **19**；末位作者 last-author: **18**
+- Voznyy 为第一作者 first-author: **19**；末位作者 last-author: **22**（两者都含 4 篇独著 both include 4 sole-author papers）
 
 ## 每年论文数 · Papers per year
 

@@ -8,7 +8,7 @@
 
 ## A. Voznyy 一作 / 末位（通讯）论文 · First- or last-author papers
 
-### 机器学习与计算发现（→ [docs/04](../docs/04-machine-learning-materials.md)）
+### 机器学习与计算发现（→ [章节详解](../docs/04-machine-learning-materials.md)）
 
 1. **Neporozhnii … Voznyy, *PRX Intelligence* 2026** — [ML-Generated Electronic Fingerprints](https://doi.org/10.1103/g86f-dn26) ✅
    ProDosNet 图卷积网络预测原子/轨道分辨 PDOS，为 Materials Project 全库生成电子指纹并聚类，找到电子相似而结构迥异的材料。
@@ -55,7 +55,7 @@
 12. **Dinic … Voznyy, *Comput. Mater. Sci.* 2023** — [ML for direct-bandgap materials](https://doi.org/10.1016/j.commatsci.2023.112580) ⚠️
 13. **Dinic … Voznyy, *Adv. Funct. Mater.* 2021** — [Applied ML for next-generation functional materials](https://doi.org/10.1002/adfm.202104195) ✅（综述：光电、电池、电催化中的 ML 方法、挑战与趋势）
 
-### 电催化与碳捕集（→ [docs/03](../docs/03-electrocatalysis.md)）
+### 电催化与碳捕集（→ [章节详解](../docs/03-electrocatalysis.md)）
 
 14. **Morozova & Voznyy, *JPCL* 2026** — [High-throughput screening of quinones for electrochemical CO₂ capture](https://doi.org/10.1021/acs.jpclett.6c01786) ✅
     DFT 筛 31,000 种醌 → 681 个耐氧候选 → 20 个优先合成；揭示 $K_{\mathrm{CO_2}}$–$E_{\text{red}}$ 权衡与易碎官能团。
@@ -74,7 +74,7 @@
 18. **Singh … Voznyy, *ACS Mater. Lett.* 2020** — [Manganese MOF for OER in acid](https://doi.org/10.1021/acsmaterialslett.0c00123) ✅
     首次在 pH 1.3 展示 Mn-MOF OER；10/50 mA/cm² 过电位 539/764 mV（MnO₂：715/898 mV）。
 
-### 电池与储能（→ [docs/05](../docs/05-batteries-energy-storage.md)）
+### 电池与储能（→ [章节详解](../docs/05-batteries-energy-storage.md)）
 
 19. **Kim & Voznyy, *ACS Appl. Eng. Mater.* 2026** — [Cathode vs electrolyte degradation in NMC811](https://doi.org/10.1021/acsaenm.6c00999) ✅
     LiPF₆/EC/DMC 在惰性电极 ≥4.2 V 即氧化；约 4.3 V 下电解质氧化是主触发；4.5 V 正极表面岩盐化；4.3 V 下 20 圈氧化峰电流损失 68 ± 13%。
@@ -87,7 +87,7 @@
 22. **Khosrozadeh … Voznyy, *J. Mater. Chem. A* 2022** — [2 V zinc-ion hybrid capacitors via reduced water activity](https://doi.org/10.1039/d2ta02345h) ✅
     水/乙腈混合电解质：无枝晶 Zn 沉积、减轻水去质子化，实现 2 V 长寿命。
 
-### 钙钛矿（→ [docs/02](../docs/02-halide-perovskites.md)）
+### 钙钛矿（→ [章节详解](../docs/02-halide-perovskites.md)）
 
 23. **Pansa-Ngat … Voznyy, *Chem. Mater.* 2022** — [B-site dual dopants stabilize black CsPbI₃](https://doi.org/10.1021/acs.chemmater.2c03159) ✅
     Ca²⁺+Mn²⁺ 双掺；DFT 揭示立体电子效应；40–60% RH 室温黑相维持 16 天（对照几秒失效）。
@@ -95,7 +95,7 @@
 24. **Voznyy, *Rare Metals* 2020** — [Ultra-pure red emission with Sn-based lead-free perovskites](https://doi.org/10.1007/s12598-020-01402-8)（亮点评述）⚠️
 25. **Voznyy, *Joule* 2018** — [Black and Stable: all-inorganic halide perovskite solar cells](https://doi.org/10.1016/j.joule.2018.07.001)（独著评论）⚠️
 
-### 胶体量子点（→ [docs/01](../docs/01-colloidal-quantum-dots.md)）
+### 胶体量子点（→ [章节详解](../docs/01-colloidal-quantum-dots.md)）
 
 26. **Voznyy et al., *ACS Nano* 2019** — [ML accelerates optimal CQD synthesis](https://doi.org/10.1021/acsnano.9b03864) ✅
     ML 在环指导 PbS 合成；油胺减缓生长使成核占优；611 nm 激子峰（HWHM 145 meV）；950 nm/1500 nm 处 HWHM 55/24 meV（此前最佳 75/26）。
@@ -125,9 +125,9 @@
 35. **Voznyy, *J. Phys. Chem. C* 2011** — [Mobile surface traps in CdSe with carboxylic acid ligands](https://doi.org/10.1021/jp205784g) ✅
     悬挂键不必然成陷阱；配体可产生近价带顶陷阱；配体迁移 → 光谱扩散 → 闪烁的原子图像。
 
-36. Voznyy 会议报告：[III–V QD 单分散与去氧化 (MATSUS 2025)](https://doi.org/10.29363/nanoge.matsusspring.2025.523)；[CsPbBr₃ QD 激子精细结构 (nanoGe 2021)](https://doi.org/10.29363/nanoge.nfm.2021.168)；[纳米晶表面化学与激子精细结构 (nanoGe 2019)](https://doi.org/10.29363/nanoge.nfm.2019.231)；[带电 PbS/CdSe QD 深陷阱消除 (APS 2013)]
+36. Voznyy 会议报告：[III–V QD 单分散与去氧化 (MATSUS 2025)](https://doi.org/10.29363/nanoge.matsusspring.2025.523)；[CsPbBr₃ QD 激子精细结构 (nanoGe 2021)](https://doi.org/10.29363/nanoge.nfm.2021.168)；[纳米晶表面化学与激子精细结构 (nanoGe 2019)](https://doi.org/10.29363/nanoge.nfm.2019.231)；带电 PbS/CdSe QD 深陷阱消除（APS March Meeting 2013 摘要，无 DOI）
 
-### 早期（→ [docs/06](../docs/06-early-work.md)）
+### 早期（→ [章节详解](../docs/06-early-work.md)）
 
 37. **Voznyy et al., *PRB* 2011** — [Edge reconstruction & magnetism in triangular graphene QDs](https://doi.org/10.1103/physrevb.83.165417) ✅（H 钝化锯齿边更稳定；5-7 重构边零能带更宽、净磁化消失）
 38. **Voznyy et al., *JACS* 2009** — [Gold adatoms & stereochemistry in methylthiolate SAMs on Au(111)](https://doi.org/10.1021/ja902629y) ✅（RS–Au–SR 为基本单元）
@@ -154,7 +154,7 @@
 | 52 | [Xu et al., *Nat. Commun.* 2015 — Perovskite–PCBM hybrids](https://doi.org/10.1038/ncomms8081) | 5/18 | PCBM 钝化 PbI₃⁻ 反位、抑制离子迁移与迟滞 | ✅ |
 | 53 | [Pan et al., *Adv. Mater.* 2016 — PQD LEDs by surface engineering](https://doi.org/10.1002/adma.201600784) | 13/20 | 卤素离子对配体两步交换 | ✅ |
 | 54 | [Dong et al., *Nat. Nanotechnol.* 2020 — Bipolar-shell PQDs](https://doi.org/10.1038/s41565-020-0714-5) | 28/30 | 强限域钙钛矿 QD 双极壳，蓝光 LED | ⚠️ |
-| 55 | [Buin et al., *Nano Lett.* 2014 — Trap-free perovskites](https://doi.org/10.1021/nl502612m) | 4/7 | 富碘 → 深陷阱（I_Pb 反位）；Cl/醋酸铅路线避免；扩散长度 600 ± 40 nm | ✅ |
+| 55 | [Buin et al., *Nano Lett.* 2014 — Trap-free perovskites](https://doi.org/10.1021/nl502612m) | 4/7 | 富碘 → 深陷阱（$\mathrm{I_{Pb}}$ 反位）；Cl/醋酸铅路线避免；扩散长度 600 ± 40 nm | ✅ |
 | 56 | [Zhang et al., *Nat. Catal.* 2020 — High-valence metals & 3d oxidation cycle](https://doi.org/10.1038/s41929-020-00525-6) | 12/26 | 高价金属调制 3d 金属氧化循环能量学 | ⚠️ |
 | 57 | [Liu et al., *Nat. Mater.* 2016 — Hybrid inks flatten energy landscape](https://doi.org/10.1038/nmat4800) | 2/14 | 有机-无机杂化墨水降低 CQD 固体能量无序 | ⚠️ |
 | 58 | [Saidaminov et al., *Nat. Energy* 2018 — Isovalent small ions](https://doi.org/10.1038/s41560-018-0192-2) | 10/11 | 等价小离子抑制空位、提升空气稳定性 | ⚠️ |
