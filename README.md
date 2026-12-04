@@ -1,0 +1,77 @@
+# Oleksandr (Alex) Voznyy 研究图谱 · Research Atlas
+
+> 一个系统整理多伦多大学士嘉堡校区（UTSC）**Oleksandr (Alex) Voznyy** 教授全部可查研究的知识库：论文全集索引、按方向的深度解析、背后的化学原理、器件/技术原理，以及底层数学推导。
+>
+> A structured knowledge base of Prof. Oleksandr (Alex) Voznyy's research (University of Toronto Scarborough): a complete publication index, per-topic deep dives, and the chemistry, device physics and mathematics underneath. **Chinese first, English alongside.**
+
+---
+
+## 一页速览 · At a glance
+
+| 项目 Item | 内容 Detail | 来源 Source |
+|---|---|---|
+| 现职 Position | 副教授（清洁能源），UTSC 物理与环境科学系（2024–）；2018–2024 助理教授 | [CV](https://ukrdiaspora.nauka.gov.ua/media/user_uploaded/documents/Voznyy_CV_2025.pdf) |
+| 实验室 Lab | Clean Energy Lab, UTSC | [U of T News 2023](https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently) |
+| 学历 Education | 博士 半导体物理，切尔诺夫策国立大学（乌克兰），2004 | CV |
+| 博后/研究员 | 舍布鲁克大学（2005–08）→ 加拿大国家研究委员会 NRC（2008–11）→ 多伦多大学 ECE Sargent 组高级研究员（2011–18） | CV |
+| ORCID | [0000-0002-8656-5074](https://orcid.org/0000-0002-8656-5074) | OpenAlex |
+| 论文 Publications | OpenAlex 收录 284 条；去重期刊论文 **234 篇**，OpenAlex 引用 **≈52,600**，按此列表计算 h ≈ 106 | [`papers/statistics.md`](papers/statistics.md) |
+| 获奖 Awards | 2023 Strem Chemicals Award（CSC，无机化学）；2023 UTSC Pre-Tenure Research Award 等 | CV |
+
+## 五大研究方向 · Five research threads
+
+```
+2003 ──── 2008 ──── 2011 ─────────── 2018 ──────────────── 2026
+ III-N 合金 │ SAM/表面 │ 胶体量子点表面与陷阱理论 ─┐
+ (博士)     │ (Sherbrooke)│ (NRC → Sargent 组)      ├─ 钙钛矿（缺陷、准二维、发光）
+            │ 石墨烯量子点 │                         ├─ 电催化（OER / CO2RR / NRR）
+            │ (NRC)       │                         └─ ML 材料发现、电池、碳捕集（UTSC 独立课题组）
+```
+
+| # | 方向 Thread | 深度解析 Deep dive | 关键词 |
+|---|---|---|---|
+| 1 | 胶体量子点 Colloidal QDs | [`docs/01-colloidal-quantum-dots.md`](docs/01-colloidal-quantum-dots.md) | 量子限域、配体化学、陷阱态、掺杂、Stokes 位移、光伏/LED/探测器 |
+| 2 | 金属卤化物钙钛矿 Perovskites | [`docs/02-halide-perovskites.md`](docs/02-halide-perovskites.md) | 容忍因子、缺陷容忍、准二维、能量漏斗、相稳定性、无铅 |
+| 3 | 电催化与碳捕集 Electrocatalysis | [`docs/03-electrocatalysis.md`](docs/03-electrocatalysis.md) | 计算氢电极、标度关系、OER、CO2RR、NRR、醌类电化学碳捕集 |
+| 4 | 机器学习与计算发现 ML discovery | [`docs/04-machine-learning-materials.md`](docs/04-machine-learning-materials.md) | GNN、PDOS 指纹、MLIP、Δ-学习、主动学习、GNN 反演生成分子 |
+| 5 | 电池与储能 Batteries | [`docs/05-batteries-energy-storage.md`](docs/05-batteries-energy-storage.md) | 正极电压、富锂层状氧化物、CEI、固态电解质、锌离子电容 |
+| — | 学术履历 Biography | [`docs/00-biography.md`](docs/00-biography.md) | 学历、任职、奖项、教学、服务 |
+| 0 | 早期工作 Early work | [`docs/06-early-work.md`](docs/06-early-work.md) | III 族氮化物能带弯曲、硫醇 SAM、石墨烯量子点、激子精细结构 |
+
+## 底层方法与数学 · Methods & math
+
+| 文件 | 内容 |
+|---|---|
+| [`docs/07-dft-and-methods.md`](docs/07-dft-and-methods.md) | 密度泛函理论（他在 UofT 讲授研究生课 CHM1453 DFT）、缺陷形成能、NEB、AIMD、Bader 电荷 |
+| [`math/derivations.md`](math/derivations.md) | 逐步推导：Brus 方程、Shockley–Queisser 极限、Marcus/Miller–Abrahams 跃迁、Förster 能量转移、Nernst/Butler–Volmer、计算氢电极、Debye 屏蔽、Nernst–Einstein、正极电压、GNN 消息传递与输入梯度 |
+| [`docs/08-glossary.md`](docs/08-glossary.md) | 中英术语表 Glossary |
+
+## 论文索引 · Paper indexes
+
+- [`papers/key-papers.md`](papers/key-papers.md) — **70 篇关键论文逐篇解读**（基于原文摘要，中文解读 + 英文要点）
+- [`papers/index-by-year.md`](papers/index-by-year.md) — 全部条目按年份（含 DOI 链接、作者位次、引用数）
+- [`papers/index-by-topic.md`](papers/index-by-topic.md) — 全部条目按主题
+- [`papers/statistics.md`](papers/statistics.md) — 统计：年度产出、期刊分布、Top-25 高被引、合作者
+- [`data/openalex_works.psv`](data/openalex_works.psv) — 原始数据（管道符分隔），`python3 scripts/build_index.py` 重新生成索引
+
+## 可信度约定 · Evidence legend
+
+本库**只引用真实文献**，每条都带 DOI。正文使用三种标记：
+
+| 标记 | 含义 |
+|---|---|
+| ✅ | 已对照原文摘要或官方页面核实 Verified against the paper's abstract or an official page |
+| 📘 | 教科书级背景知识，用于解释原理，**不是**对该论文内容的断言 Textbook background, not a claim about the paper |
+| ⚠️ | 推断，或未能对照原文核实的细节，请阅读原文确认 Inference / not verified — check the paper |
+
+方法、数据来源与局限见 [`docs/09-sources-and-methodology.md`](docs/09-sources-and-methodology.md)。
+
+## 如何阅读 · Suggested reading path
+
+1. 先看 [`papers/statistics.md`](papers/statistics.md) 了解全貌；
+2. 按兴趣进入某个方向的深度解析，每篇文档都是「问题 → 化学/物理原理 → 数学 → 代表论文 → 开放问题」结构；
+3. 遇到公式看 [`math/derivations.md`](math/derivations.md)，遇到术语查 [`docs/08-glossary.md`](docs/08-glossary.md)。
+
+---
+
+*本库为独立整理的学习资料，与 Voznyy 教授及多伦多大学无隶属关系。This is an independent study resource, not affiliated with Prof. Voznyy or the University of Toronto.*

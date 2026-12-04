@@ -1,0 +1,285 @@
+year|cited_by|type|doi|venue|n_authors|voznyy_pos|first_author|last_author|title
+2026|2|article|10.1021/acscatal.6c04297|ACS Catalysis|10|7|Chatterjee|Therrien|Adsorption Energies Are Necessary but Not Sufficient to Identify Good Catalysts
+2026|2|article|10.1021/acsnano.6c03111|ACS Nano|7|6|Loh|Ozin|Superblackbody Metasurface Activates CO 2 Vibrational Mode for Enhanced Selectivity in CO 2 Reduction
+2026|2|article|10.1016/j.apcata.2026.121140|Applied Catalysis A General|8|7|Fang|Kraatz|CuSn bimetallic aerogel supported by B, N co-doped graphene oxide for selective and durable electrochemical reduction of CO2 to formate
+2026|1|article|10.1039/d6ee02327d|Energy & Environmental Science|12|9|Zhang|Kravchyk|Suppressing dendrites via lateral lithium flux in Li metal solid-state batteries
+2026|1|article|10.1103/g86f-dn26|PRX Intelligence|9|9|Neporozhnii|Voznyy|Navigating the Materials Space with Machine-Learning-Generated Electronic Fingerprints
+2026|1|dataset|10.5281/zenodo.24203174|Zenodo|2|2|Gameel|Voznyy|Psi4 total electronic energies of 130,807 QM9 molecules at the ωB97M-V/def2-SVPD level of theory
+2026|0|article|10.1016/j.jcis.2026.140712|Journal of Colloid and Interface Science|10|8|Wang|Kraatz|Programming CO and syngas production under large current density via lanthanide family-guided doped silver aerogels in electrochemical CO2 reduction
+2026|0|preprint|10.26434/chemrxiv.15003869/v1|ChemRxiv|17|17|Davis|Voznyy|Accelerating discovery of phosphorescent blue OLED emitters using chemical foundation models
+2026|0|preprint|10.48550/arxiv.2605.24073|arXiv|3|3|Neporozhnii|Voznyy|Multitask learning with semiempirical orbital charges enables sample-efficient MLIPs
+2026|0|preprint|10.21203/rs.3.rs-10463738/v1|Research Square|8|1|Voznyy|Hoogland|The Illusion of Chemical Continuity Limits Machine Learning Generalization
+2026|0|preprint|10.21203/rs.3.rs-11733069/v1|Research Square|4|4|Gameel|Voznyy|When a better baseline makes delta learning worse: separating residual scale from learnability to guide target design
+2026|0|article|10.1021/acsaenm.6c00999|ACS Applied Engineering Materials|2|2|Kim|Voznyy|Cathode vs Electrolyte: Decoupling the Origins of Degradation in High-Voltage Ni-Rich Lithium-Ion
+2026|0|preprint|10.26434/chemrxiv.15003869/v2|ChemRxiv|17|17|Davis|Voznyy|Accelerating discovery of phosphorescent blue OLED emitters using chemical foundation models
+2026|0|article|10.1021/acs.jpclett.6c01786|The Journal of Physical Chemistry Letters|2|2|Morozova|Voznyy|High-Throughput Computational Screening of Quinones for Electrochemical CO2 Capture
+2026|0|preprint|10.26434/chemrxiv-2025-vj4fk/v2|ChemRxiv|8|8|Wang|Voznyy|The Illusion of Chemical Continuity Limits Machine Learning Generalization
+2026|0|conference-paper|10.29363/nanoge.matsusfall.2026.277|MATSUS Fall Conference (MATSUS)|5|5|VanOrman|Voznyy|Toward Lead-Free Halide Perovskites for Optoelectronic Applications
+2026|0|article|10.1002/adma.75563|Advanced Materials|8|6|Hu|Sargent|Orthogonal Passivation of Polar Facets for Efficient InSb Quantum Dot SWIR Photodetectors
+2025|45|article|10.1038/s41467-025-59439-1|Nature Communications|3|3|Therrien|Voznyy|Using GNN property predictors as molecule generators
+2025|30|article|10.1002/adma.202420273|Advanced Materials|12|9|Imran|Sargent|Control Over Metal‐Halide Reactivity Enables Uniform Growth of InSb Colloidal Quantum Dots for Enhanced SWIR Light Detection
+2025|21|article|10.1016/j.nanoen.2025.111026|Nano Energy|16|13|Yuan|Huang|Zinc halide enables highly monodisperse Ag2Te colloidal quantum dots for short-wave infrared photodetectors
+2025|14|article|10.1002/adma.202419879|Advanced Materials|10|9|VanOrman|Feldmann|Narrow‐Linewidth Emission and Weak Exciton‐Phonon Coupling in 2D Layered Germanium Halide Perovskites
+2025|4|article|10.1016/j.jechem.2025.07.084|Journal of Energy Chemistry|10|8|Wang|Kraatz|Quantitative electroreduction of CO2 to CO using Re-oxide doped Ag aerogels with surface-supported ionic liquids
+2025|1|conference-abstract|10.1149/ma2025-01381828mtgabs|ECS Meeting Abstracts|13|10|Han|Sargent|(Invited) AI-Hte Accelerated the Discovery of Reaction Mechanisms for Green Technologies
+2025|1|preprint|10.26434/chemrxiv-2025-vj4fk|ChemRxiv|6|6|Wang|Voznyy|How the Discreteness of the Periodic Table Undermines Machine Learning Predictions
+2025|0|preprint|10.26434/chemrxiv-2025-tblnm|ChemRxiv|11|5|Bertolotti|Guagliardi|Ligand-induced symmetry breaking, size andmorphology in colloidal lead sulfide QDs: fromclassic to thiourea precursors
+2025|0|conference-abstract|10.1149/ma2025-02602836mtgabs|ECS Meeting Abstracts|2|2|Cheung|Voznyy|Experimental and Theoretical Investigation of Mixed Conductivity Behavior of Cesium Metal Halide Perovskites across a Solid-to-Solid Phase Transition
+2025|0|preprint|10.26434/chemrxiv-2025-p3wd5|ChemRxiv|3|3|Davis|Voznyy|Training Models of Atomic Charge by Predicting a Generalized Force
+2024|284|article|10.1038/s41566-023-01344-4|Nature Photonics|17|11|Xu|Fan|Dipole–dipole-interaction-assisted self-assembly of quantum dots for highly efficient light-emitting diodes
+2024|45|article|10.1021/acsami.3c15667|ACS Applied Materials & Interfaces|9|7|Jamil|Xu|Sb-Doped Biphasic P2/O3-Type Mn-Rich Layered Oxide Cathode Material for High-Performance Sodium-Ion Batteries
+2024|42|article|10.1002/anie.202316733|Angewandte Chemie International Edition|17|15|Zhang|Sargent|Dicarboxylic Acid‐Assisted Surface Oxide Removal and Passivation of Indium Antimonide Colloidal Quantum Dots for Short‐Wave Infrared Photodetectors
+2024|40|article|10.1021/jacs.3c09730|Journal of the American Chemical Society|12|9|Frere|Prosser|Next-Generation Tags for Fluorine Nuclear Magnetic Resonance: Designing Amplification of Chemical Shift Sensitivity
+2024|18|article|10.1016/j.xcrp.2024.101977|Cell Reports Physical Science|8|7|Yuan|Burdyny|Sequential electrocatalytic reactions along a membrane electrode assembly drive efficient nitrate-to-ammonia conversion
+2024|17|article|10.1002/ange.202316733|Angewandte Chemie|17|15|Zhang|Sargent|Dicarboxylic Acid‐Assisted Surface Oxide Removal and Passivation of Indium Antimonide Colloidal Quantum Dots for Short‐Wave Infrared Photodetectors
+2024|14|article|10.1039/d4dd00140k|Digital Discovery|3|3|Duangdangchote|Voznyy|Stability and transferability of machine learning force fields for molecular dynamics applications
+2024|8|article|10.1039/d4cb00176a|RSC Chemical Biology|14|10|Suleiman|Prosser|Characterization of conformational states of the homodimeric enzyme fluoroacetate dehalogenase by 19 F– 13 C two-dimensional NMR
+2024|1|article|10.1016/j.xcrp.2024.101964|Cell Reports Physical Science|2|2|Yuan|Voznyy|Guidelines for reliable urea detection in electrocatalysis
+2024|0|conference-paper|10.29363/nanoge.matsusspring.2025.523|MATSUS Spring Conference|1|1|Voznyy|Voznyy|Improving the monodispersity and removing oxidation in In-based III-V quantum dots
+2023|525|article|10.1021/acscatal.2c05426|ACS Catalysis|17|14|Tran|Zitnick|The Open Catalyst 2022 (OC22) Dataset and Challenges for Oxide Electrocatalysts
+2023|139|article|10.1038/s41586-023-06209-y|Nature|12|10|Najarian|Sargent|Homomeric chains of intermolecular bonds scaffold octahedral germanium perovskites
+2023|112|article|10.1002/aenm.202300402|Advanced Energy Materials|15|13|Abdinejad|Burdyny|Insertion of MXene‐Based Materials into Cu–Pd 3D Aerogels for Electroreduction of CO 2 to Formate
+2023|73|article|10.1038/s41524-023-01066-9|npj Computational Materials|8|6|Choubisa|Sargent|Interpretable discovery of semiconductors with machine learning
+2023|71|article|10.1002/adma.202306147|Advanced Materials|14|12|Muhammad|Sargent|Halide‐Driven Synthetic Control of InSb Colloidal Quantum Dots Enables Short‐Wave Infrared Photodetectors
+2023|40|article|10.1016/j.xcrp.2023.101521|Cell Reports Physical Science|2|2|Yuan|Voznyy|Guidelines for reliable urea detection in electrocatalysis
+2023|29|article|10.1002/chem.202203977|Chemistry - A European Journal|12|11|Abdinejad|Burdyny|Electroreduction of Carbon Dioxide to Acetate using Heterogenized Hydrophilic Manganese Porphyrins
+2023|25|article|10.1021/acs.chemmater.2c02673|Chemistry of Materials|17|15|Wan|Sargent|Enhanced Blue Emission in Rb 2 HfCl 6 Double Perovskite via Bi 3+ Doping and Cs + Alloying
+2023|23|article|10.1016/j.commatsci.2023.112580|Computational Materials Science|3|3|Dinic|Voznyy|Machine learning models for the discovery of direct band gap materials for light emission and photovoltaics
+2023|21|article|10.1016/j.matdes.2023.111864|Materials & Design|12|9|Ekström|Eklund|Microstructure control and property switching in stress-free van der Waals epitaxial VO2 films on mica
+2023|13|article|10.1021/acs.inorgchem.2c04508|Inorganic Chemistry|5|4|Zhang|Azimi|Investigating Metal–Tributyl Phosphate Complexes during Supercritical Fluid Extraction of the NdFeB Magnet Using Density Functional Theory and X-ray Absorption Spectroscopy
+2023|11|article|10.1002/adts.202300081|Advanced Theory and Simulations|2|2|Dinic|Voznyy|Unconstrained Machine Learning Screening for New Li‐Ion Cathode Materials Enhanced by Class Balancing
+2023|3|article|10.1016/j.patter.2022.100663|Patterns|9|9|Dinic|Voznyy|Strain data augmentation enables machine learning of inorganic crystal geometry optimization
+2023|2|preprint|10.26434/chemrxiv-2023-j1szt-v2|ChemRxiv|8|8|Neporozhnii|Voznyy|Navigating Materials Space with ML-Generated Electronic Fingerprints
+2023|0|article|10.1063/5.0150919|APL Energy|3|3|Vahdatkhah|Voznyy|In situ cathode-electrolyte interphase enables high cycling stability of Co-free Li-rich layered cathodes
+2023|0|conference-abstract|10.1149/ma2023-01452471mtgabs|ECS Meeting Abstracts|2|2|Duangdangchote|Voznyy|Materials Graph Networks Assisting the Discovery of New Solid-State Electrolyte Materials
+2023|0|dataset|10.5517/ccdc.csd.cc2f7y9y|The Cambridge Structural Database|12|10|Najarian|Sargent|CCDC 2241960: Experimental Crystal Structure Determination
+2022|206|article|10.1002/adma.202200854|Advanced Materials|18|14|Wang|Sargent|In Situ Inorganic Ligand Replenishment Enables Bandgap Stability in Mixed‐Halide Perovskite Quantum Dot Solids
+2022|166|article|10.1021/jacs.1c12556|Journal of the American Chemical Society|12|11|Liu|Sargent|Wide-Bandgap Perovskite Quantum Dots in Perovskite Matrix for Sky-Blue Light-Emitting Diodes
+2022|141|article|10.1002/adma.202203039|Advanced Materials|22|18|Sun|Sargent|Fast Near‐Infrared Photodetection Using III–V Colloidal Quantum Dots
+2022|90|article|10.1038/s41563-022-01223-3|Nature Materials|14|9|Han|Robinson|Multiscale hierarchical structures from a nanocluster mesophase
+2022|74|article|10.1016/j.chempr.2022.06.025|Chem|7|5|Bootharaju|Hyeon|Structure of a subnanometer-sized semiconductor Cd14Se13 cluster
+2022|40|article|10.1126/sciadv.abl8219|Science Advances|8|7|Yang|Du|Enhanced emission directivity from asymmetrically strained colloidal quantum dots
+2022|39|article|10.1038/s43246-022-00235-5|Communications Materials|6|5|Moradi|Saidaminov|High-throughput exploration of halide perovskite compositionally-graded films and degradation mechanisms
+2022|31|article|10.1002/adom.202200516|Advanced Optical Materials|12|10|Kundu|Saidaminov|Orthorhombic Non‐Perovskite CsPbI3 Microwires for Stable High‐Resolution X‐Ray Detectors
+2022|29|article|10.1021/acs.chemmater.2c03159|Chemistry of Materials|6|6|Pansa‐Ngat|Voznyy|Stereoelectronic Effect from B-Site Dopants Stabilizes Black Phase of CsPbI3
+2022|24|article|10.1021/acsmaterialslett.1c00778|ACS Materials Letters|11|10|Kundu|Saidaminov|Bismuth Stabilizes the α-Phase of Formamidinium Lead Iodide Perovskite Single Crystals
+2022|15|article|10.1016/j.jelechem.2022.116317|Journal of Electroanalytical Chemistry|3|3|Vahdatkhah|Voznyy|On the functionality of the polypyrrole nanostructures for surface modification of Co-free Li-rich layered oxide cathode applied in lithium-ion batteries
+2022|15|article|10.1021/acscentsci.2c00041|ACS Central Science|10|8|Anwar|Sargent|High-Throughput Evaluation of Emission and Structure in Reduced-Dimensional Perovskites
+2022|14|article|10.1039/d2ta02345h|Journal of Materials Chemistry A|5|5|Khosrozadeh|Voznyy|Reduced water activity in co-solvent electrolyte enables 2 V zinc-ion hybrid capacitors with prolonged stability and high energy density
+2022|12|article|10.1016/j.mtsust.2022.100309|Materials Today Sustainability|3|2|Vahdatkhah|Sadrnezhaad|Engineering of surface oxygen vacancies in Co-free concentration-gradient Li-rich cathodes for high-capacity batteries
+2022|11|article|10.1021/jacs.2c07423|Journal of the American Chemical Society|5|4|Chen|Gu|Asymmetric Interfacet Adatom Migration as a Mode of Anisotropic Nanocrystal Growth
+2022|8|article|10.1039/d1ta09544g|Journal of Materials Chemistry A|16|9|Zhong|Amassian|Conjugated polymers with controllable interfacial order and energetics enable tunable heterojunctions in organic and colloidal quantum dot photovoltaics
+2022|6|article|10.3390/nano12122027|Nanomaterials|9|8|Jeon|Sullan|Buffer Components Incorporate into the Framework of Polyserotonin Nanoparticles and Films during Synthesis
+2022|1|article|10.1016/j.rinma.2022.100303|Results in Materials|2|2|Singh|Voznyy|FeAlCr is an economical catalyst for oxygen evolution in acid
+2022|0|dataset|10.25505/fiz.icsd.cc299m5f|The Cambridge Structural Database|7|5|Bootharaju|Hyeon|CSD 2124404: Experimental Crystal Structure Determination
+2022|0|dataset|10.5517/ccdc.csd.cc25c46x|The Cambridge Structural Database|9|7|Sun|Sargent|CCDC 2006698: Experimental Crystal Structure Determination
+2022|0|dataset|10.5517/ccdc.csd.cc25c44v|The Cambridge Structural Database|9|7|Sun|Sargent|CCDC 2006696: Experimental Crystal Structure Determination
+2022|0|dataset|10.5517/ccdc.csd.cc25c45w|The Cambridge Structural Database|9|7|Sun|Sargent|CCDC 2006697: Experimental Crystal Structure Determination
+2021|611|article|10.1021/jacs.1c00384|Journal of the American Chemical Society|25|19|Wen|Sargent|Stabilizing Highly Active Ru Sites by Suppressing Lattice Oxygen Participation in Acidic Water Oxidation
+2021|173|article|10.1021/jacs.1c02148|Journal of the American Chemical Society|22|20|Liu|Sargent|Bright and Stable Light-Emitting Diodes Based on Perovskite Quantum Dots in Perovskite Matrix
+2021|119|article|10.1002/aenm.202100077|Advanced Energy Materials|5|4|Dong|Azimi|Solid Electrolyte Interphase Engineering for Aqueous Aluminum Metal Batteries: A Critical Evaluation
+2021|95|article|10.1002/adma.202101056|Advanced Materials|21|19|Biondi|Sargent|Facet‐Oriented Coupling Enables Fast and Sensitive Colloidal Quantum Dot Photodetectors
+2021|82|article|10.1002/adfm.202104195|Advanced Functional Materials|8|8|Dinic|Voznyy|Applied Machine Learning for Developing Next‐Generation Functional Materials
+2021|28|article|10.1021/acsami.1c03406|ACS Applied Materials & Interfaces|15|13|Gao|Sargent|Electro-Optic Modulation Using Metal-Free Perovskites
+2021|21|article|10.1016/j.jpowsour.2021.229905|Journal of Power Sources|6|5|Khosrozadeh|Liu|Water/acetonitrile hybrid electrolyte enables using smaller ions for achieving superior energy density in carbon-based supercapacitors
+2021|20|article|10.1021/acs.chemmater.1c03254|Chemistry of Materials|8|6|Deng|Yang|Ligand Impact of Silicanes as Anode Materials for Lithium-Ion Batteries
+2021|18|article|10.1021/acsmaterialslett.0c00611|ACS Materials Letters|8|8|Hao|Voznyy|Underappreciated Role of Low-Energy Facets in Nitrogen Electroreduction
+2021|16|article|10.1021/acs.jpcc.1c07064|The Journal of Physical Chemistry C|9|7|Krawczyk|Miller|Anisotropic, Nonthermal Lattice Disordering Observed in Photoexcited PbS Quantum Dots
+2021|3|letter|10.1038/s41586-021-03424-3|Nature|10|6|Ning|Sargent|Reply to: Perovskite decomposition and missing crystal planes in HRTEM
+2021|0|conference-abstract|10.1149/ma2021-017425mtgabs|ECS Meeting Abstracts|5|4|Dong|Azimi|Evaluating Solid Electrolyte Interphase Engineering for Rechargeable Aqueous Aluminum Metal Batteries
+2021|0|conference-paper|10.29363/nanoge.nfm.2021.168|nanoGe Fall Meeting|2|1|Voznyy|Singh|Exciton fine structure of CsPbBr3 perovskite quantum dots, a first-principles study
+2020|1720|article|10.1038/s41586-020-2242-8|Nature|22|12|Zhong|Sargent|Accelerated discovery of CO2 electrocatalysts using active machine learning
+2020|862|article|10.1038/s41565-020-0714-5|Nature Nanotechnology|30|28|Dong|Sargent|Bipolar-shell resurfacing for blue LEDs based on strongly confined perovskite quantum dots
+2020|813|article|10.1038/s41929-020-00525-6|Nature Catalysis|26|12|Zhang|Sargent|High-valence metals improve oxygen evolution reaction performance by modulating 3d metal oxidation cycle energetics
+2020|309|article|10.1038/s41467-019-13437-2|Nature Communications|20|16|Choi|Sargent|Cascade surface modification of colloidal quantum dot inks enables efficient bulk homojunction photovoltaics
+2020|262|article|10.1126/sciadv.abb0253|Science Advances|17|13|Yuan|Sargent|Color-pure red light-emitting diodes based on two-dimensional lead-free perovskites
+2020|235|article|10.1038/s41467-019-13944-2|Nature Communications|30|4|Quan|Sargent|Edge stabilization in reduced-dimensional perovskites
+2020|230|article|10.1038/s41566-019-0577-1|Nature Photonics|17|11|Gao|Sargent|Efficient near-infrared light-emitting diodes based on quantum dots in layered perovskite
+2020|221|article|10.1016/j.joule.2020.05.011|Joule|21|19|Sun|Sargent|Monolayer Perovskite Bridges Enable Strong Quantum Dot Coupling for Efficient Solar Cells
+2020|213|article|10.1002/adma.201907058|Advanced Materials|20|18|Wei|Sargent|Combining Efficiency and Stability in Mixed Tin–Lead Perovskite Solar Cells by Capping Grains with an Ultrathin 2D Layer
+2020|184|article|10.1038/s41467-020-17482-0|Nature Communications|18|16|Wang|Sargent|Chelating-agent-assisted control of CsPbBr3 quantum well growth enables stable blue perovskite emitters
+2020|184|article|10.1016/j.joule.2020.07.002|Joule|15|10|Wang|Yang|A Multi-functional Molecular Modifier Enabling Efficient Large-Area Perovskite Light-Emitting Diodes
+2020|162|article|10.1021/jacs.9b12323|Journal of the American Chemical Society|21|18|Ma|Sargent|Chloride Insertion–Immobilization Enables Bright, Narrowband, and Stable Blue-Emitting Perovskite Diodes
+2020|129|article|10.1021/acsnano.9b09466|ACS Nano|17|12|Guan|Odom|Quantum Dot-Plasmon Lasing with Controlled Polarization Patterns
+2020|109|article|10.1016/j.nanoen.2020.104985|Nano Energy|10|8|Kim|Kim|Hydrophobic stabilizer-anchored fully inorganic perovskite quantum dots enhance moisture resistance and photovoltaic performance
+2020|104|article|10.1038/s41467-020-18655-7|Nature Communications|14|13|Lee|Sargent|Orthogonal colloidal quantum dot inks enable efficient multilayer optoelectronic devices
+2020|89|article|10.1021/acs.nanolett.9b05342|Nano Letters|16|11|Guan|Odom|Engineering Directionality in Quantum Dot Shell Lasing Using Plasmonic Lattices
+2020|80|article|10.1002/adma.201906497|Advanced Materials|12|11|Choi|Sargent|Stabilizing Surface Passivation Enables Stable Operation of Colloidal Quantum Dot Photovoltaic Devices at Maximum Power Point in an Air Ambient
+2020|73|article|10.1021/acs.nanolett.0c00638|Nano Letters|19|13|Sun|Sargent|Ligand-Assisted Reconstruction of Colloidal Quantum Dots Decreases Trap State Density
+2020|67|article|10.1021/acssuschemeng.0c02791|ACS Sustainable Chemistry & Engineering|7|5|Abdinejad|Kraatz|Electrocatalytic Reduction of CO2 to CH4 and CO in Aqueous Solution Using Pyridine-Porphyrins Immobilized onto Carbon Nanotubes
+2020|54|article|10.1002/adma.202006368|Advanced Materials|9|7|Sun|Sargent|Linear Electro‐Optic Modulation in Highly Polarizable Organic Perovskites
+2020|53|article|10.1021/jacs.0c04764|Journal of the American Chemical Society|8|7|Han|Robinson|Tertiary Hierarchical Complexity in Assemblies of Sulfur-Bridged Metal Chiral Clusters
+2020|50|article|10.1016/j.matt.2020.04.016|Matter|7|4|Choubisa|Sargent|Crystal Site Feature Embedding Enables Exploration of Large Chemical Spaces
+2020|47|article|10.1021/acs.jpclett.0c02909|The Journal of Physical Chemistry Letters|7|5|Wang|Sargent|Structural Distortion and Bandgap Increase of Two-Dimensional Perovskites Induced by Trifluoromethyl Substitution on Spacer Cations
+2020|34|article|10.1002/adfm.202004612|Advanced Functional Materials|28|27|Sytnyk|Heiß|Epitaxial Metal Halide Perovskites by Inkjet‐Printing on Various Substrates
+2020|32|article|10.1021/acsmaterialslett.0c00123|ACS Materials Letters|6|6|Singh|Voznyy|Manganese MOF Enables Efficient Oxygen Evolution in Acid
+2020|32|article|10.1021/acs.chemmater.0c01788|Chemistry of Materials|13|12|Sagar|Sargent|Suppression of Auger Recombination by Gradient Alloying in InAs/CdSe/CdS QDs
+2020|10|article|10.1039/d0tc03252b|Journal of Materials Chemistry C|6|5|Green|Wilson|Glycol ether additives control the size of PbS nanocrystals at reaction completion
+2020|7|article|10.1007/s12598-020-01402-8|Rare Metals|1|1|Voznyy|Voznyy|Realizing ultra‐pure red emission with Sn‐based lead‐free perovskites
+2020|0|dataset|10.5517/ccdc.csd.cc23s7rx|The Cambridge Structural Database|8|7|Han|Robinson|CCDC 1959719: Experimental Crystal Structure Determination
+2019|631|article|10.1021/jacs.9b02945|Journal of the American Chemical Society|15|13|Li|Sargent|Binding Site Diversity Promotes CO 2 Electroreduction to Ethanol
+2019|536|article|10.1038/s41566-019-0557-5|Nature Photonics|17|14|Yuan|Sargent|Bright high-colour-purity deep-blue carbon dot light-emitting diodes via efficient edge amination
+2019|313|article|10.1021/acsenergylett.9b00975|ACS Energy Letters|11|10|Li|Sargent|CO 2 Electroreduction from Carbonate Electrolyte
+2019|302|article|10.1038/s41586-019-1239-7|Nature|18|8|Liu|Sargent|Lattice anchoring stabilizes solution-processed semiconductors
+2019|199|article|10.1021/acsnano.9b03864|ACS Nano|10|1|Voznyy|Sargent|Machine Learning Accelerates Discovery of Optimal Colloidal Quantum Dot Synthesis
+2019|180|article|10.1038/s41560-019-0492-1|Nature Energy|18|6|Baek|Sargent|Efficient hybrid colloidal quantum dot/organic solar cells mediated by near-infrared sensitizing small molecules
+2019|175|article|10.1002/adma.201807435|Advanced Materials|24|18|Tan|Sargent|In Situ Back‐Contact Passivation Improves Photovoltage and Fill Factor in Perovskite Solar Cells
+2019|154|article|10.1002/adma.201805580|Advanced Materials|22|6|Kim|Sargent|A Facet‐Specific Quantum Dot Passivation Strategy for Colloid Management and Efficient Infrared Photovoltaics
+2019|113|article|10.1021/acs.jpclett.9b00018|The Journal of Physical Chemistry Letters|15|3|Proppe|Scholes|Spectrally Resolved Ultrafast Exciton Transfer in Mixed Perovskite Quantum Wells
+2019|82|article|10.1038/s41467-019-09538-7|Nature Communications|11|9|Gong|Sargent|Contactless measurements of photocarrier transport properties in perovskite single crystals
+2019|82|article|10.1021/acsenergylett.9b00388|ACS Energy Letters|15|4|Liu|Sargent|Controlled Steric Hindrance Enables Efficient Ligand Exchange for Stable, Infrared-Bandgap Quantum Dot Inks
+2019|74|article|10.1021/jacs.9b02565|Journal of the American Chemical Society|16|3|Yang|Sargent|Anchored Ligands Facilitate Efficient B-Site Doping in Metal Halide Perovskites
+2019|64|article|10.1039/c9ta11462a|Journal of Materials Chemistry A|13|9|Manekkathodi|Sargent|Solution-processed perovskite-colloidal quantum dot tandem solar cells for photon collection beyond 1000 nm
+2019|28|article|10.1002/adom.201901606|Advanced Optical Materials|9|8|Johnston|Sargent|Narrow Emission from Rb3Sb2I9 Nanoparticles
+2019|19|article|10.1016/j.nanoen.2019.103876|Nano Energy|11|3|Zhao|Sargent|Accelerated solution-phase exchanges minimize defects in colloidal quantum dot solids
+2019|11|article|10.1021/acsnano.9b02834|ACS Nano|9|8|Sabatini|Sargent|Temperature-Induced Self-Compensating Defect Traps and Gain Thresholds in Colloidal Quantum Dots
+2019|11|article|10.1016/j.chempr.2019.06.015|Chem|2|2|Singh|Voznyy|It’s a Trap! Fused Quantum Dots Are Undesired Defects in Thin-Film Solar Cells
+2019|2|preprint|10.48550/arxiv.1905.01818|arXiv|11|10|Li|Sargent|Direct CO2 Electroreduction from Carbonate
+2019|0|conference-paper|10.29363/nanoge.nfm.2019.220|nanoGe Fall Meeting|16|15|Sytnyk|Story|Epitaxial Metal Halide Perovskites by InkJet Printing
+2019|0|conference-paper|10.29363/nanoge.ngfm.2019.231|nanoGe Fall Meeting|1|1|Voznyy|Voznyy|Ab initio studies of surface chemistry and exciton fine structure in semiconductor nanocrystals
+2019|0|conference-paper|10.29363/nanoge.iperop.2020.093|IPEROP|13|9|Ashhab|Sargent|Solution-processed Perovskite-colloidal Quantum Dot Tandem Solar Cells for Photon Collection Beyond 1000 nm
+2019|0|conference-paper|10.29363/nanoge.nfm.2019.231|nanoGe Fall Meeting|1|1|Voznyy|Voznyy|Ab Initio Studies of Surface Chemistry and Exciton Fine Structure in Semiconductor Nanocrystals
+2019|0|dataset|10.5517/ccdc.csd.cc21ws6y|The Cambridge Structural Database|15|2|Gong|Sargent|CCDC 1903530: Experimental Crystal Structure Determination
+2019|0|dataset|10.5517/ccdc.csd.cc21ws4w|The Cambridge Structural Database|15|2|Gong|Sargent|CCDC 1903528: Experimental Crystal Structure Determination
+2019|0|dataset|10.5517/ccdc.csd.cc21ws7z|The Cambridge Structural Database|15|2|Gong|Sargent|CCDC 1903531: Experimental Crystal Structure Determination
+2019|0|dataset|10.5517/ccdc.csd.cc21ws5x|The Cambridge Structural Database|15|2|Gong|Sargent|CCDC 1903529: Experimental Crystal Structure Determination
+2018|808|article|10.1038/s41560-018-0192-2|Nature Energy|11|10|Saidaminov|Sargent|Suppression of atomic vacancies via incorporation of isovalent small ions to increase the stability of halide perovskite solar cells in ambient air
+2018|753|article|10.1038/s41467-018-05909-8|Nature Communications|16|12|Xing|Sargent|Color-stable highly luminescent sky-blue perovskite light-emitting diodes
+2018|749|article|10.1038/s41560-018-0296-8|Nature Energy|15|10|Dinh|Sargent|Multi-site electrocatalysts for hydrogen evolution in neutral media by destabilization of water molecules
+2018|720|article|10.1038/s41563-018-0081-x|Nature Materials|15|2|Gong|Sargent|Electron–phonon interaction in efficient perovskite blue emitters
+2018|670|article|10.1038/s41566-018-0220-6|Nature Photonics|24|19|Long|Sargent|Spin control in reduced-dimensional chiral perovskites
+2018|448|article|10.1038/s41566-018-0105-8|Nature Photonics|14|12|Li|Sargent|Bright colloidal quantum dot light-emitting diodes enabled by efficient chlorination
+2018|447|article|10.1038/s41467-018-04029-7|Nature Communications|14|7|Zhao|Sargent|Perovskite seeding growth of formamidinium-lead-iodide-based perovskites for efficient and stable solar cells
+2018|361|article|10.1021/jacs.7b12551|Journal of the American Chemical Society|6|4|Proppe|Sargent|Synthetic Control over Quantum Well Width Distribution and Carrier Migration in Low-Dimensional Perovskite Photovoltaics
+2018|343|article|10.1038/s41565-018-0117-z|Nature Nanotechnology|25|2|Xu|Sargent|2D matrix engineering for homogeneous quantum dot coupling in photovoltaic solids
+2018|327|article|10.1038/s41467-018-05531-8|Nature Communications|19|17|Tan|Sargent|Dipolar cations confer defect tolerance in wide-bandgap metal halide perovskites
+2018|122|article|10.1002/adma.201706275|Advanced Materials|14|13|Kim|Sargent|Amide‐Catalyzed Phase‐Selective Crystallization Reduces Defect Density in Wide‐Bandgap Perovskites
+2018|119|article|10.1002/adma.201801661|Advanced Materials|14|9|Kirmani|Amassian|Overcoming the Ambient Manufacturability‐Scalability‐Performance Bottleneck in Colloidal Quantum Dot Photovoltaics
+2018|108|article|10.1038/s41467-018-06746-5|Nature Communications|10|3|Walters|Sargent|The quantum-confined Stark effect in layered hybrid perovskites mediated by orientational polarizability of confined dipoles
+2018|90|article|10.1002/adma.201803830|Advanced Materials|17|3|Kim|Sargent|Butylamine‐Catalyzed Synthesis of Nanocrystal Inks Enables Efficient Infrared CQD Solar Cells
+2018|88|article|10.1021/acs.nanolett.8b01470|Nano Letters|19|18|Jo|Sargent|Acid-Assisted Ligand Exchange Enhances Coupling in Colloidal Quantum Dot Solids
+2018|84|article|10.1038/s41467-018-06342-7|Nature Communications|19|4|Sun|Sargent|Multibandgap quantum dot ensembles for solar-matched infrared energy harvesting
+2018|75|article|10.1002/adma.201801720|Advanced Materials|19|15|Choi|Sargent|Activated Electron‐Transport Layers for Infrared Quantum Dot Optoelectronics
+2018|74|article|10.1021/acs.nanolett.8b03020|Nano Letters|9|8|Proppe|Sargent|Picosecond Charge Transfer and Long Carrier Diffusion Lengths in Colloidal Quantum Dot Solids
+2018|31|article|10.1038/s41467-018-07422-4|Nature Communications|11|4|Li|Yu|Pulsed axial epitaxy of colloidal quantum dots in nanowires enables facet-selective passivation
+2018|11|article|10.28954/2018.csq.02.001|Chemistry Squared|11|5|Bertolotti|Guagliardi|Ligand-induced symmetry breaking, size and morphology in colloidal lead sulfide QDs: from classic to thiourea precursors
+2018|8|article|10.1016/j.joule.2018.07.001|Joule|1|1|Voznyy|Voznyy|Black and Stable: A Path to All-Inorganic Halide Perovskite Solar Cells
+2017|2440|article|10.1126/science.aai9081|Science|18|3|Tan|Sargent|Efficient and stable solution-processed planar perovskite solar cells via contact passivation
+2017|683|article|10.1038/nchem.2886|Nature Chemistry|18|6|Zheng|Burdyny|Theory-driven design of high-valence metal sites for water oxidation confirmed using in situ soft X-ray absorption
+2017|534|article|10.1021/acs.nanolett.7b00976|Nano Letters|16|6|Quan|Sargent|Tailoring the Energy Landscape in Quasi-2D Halide Perovskites Enables Efficient Green-Light Emission
+2017|534|article|10.1016/j.joule.2017.09.014|Joule|18|11|Zheng|Sargent|Sulfur-Modulated Tin Sites Enable Highly Selective Electrochemical Reduction of CO2 to Formate
+2017|455|article|10.1038/nature21424|Nature|19|2|Fan|Sargent|Continuous-wave lasing in colloidal quantum dot solids enabled by facet-selective epitaxy
+2017|386|article|10.1002/adma.201605945|Advanced Materials|9|3|Quan|Sargent|Highly Emissive Green Perovskite Nanocrystals in a Solid State Crystalline Matrix
+2017|224|article|10.1038/s41467-017-01362-1|Nature Communications|15|6|Yang|Sargent|Mixed-quantum-dot solar cells
+2017|189|article|10.1021/acs.jpcc.7b02221|The Journal of Physical Chemistry C|3|2|Jain|Sargent|High-Throughput Screening of Lead-Free Perovskite-like Materials for Optoelectronic Applications
+2017|168|article|10.1002/adma.201702350|Advanced Materials|16|15|Choi|Sargent|Chloride Passivation of ZnO Electrodes Improves Charge Extraction in Colloidal Quantum Dot Photovoltaics
+2017|158|review|10.1038/natrevmats.2017.26|Nature Reviews Materials|5|1|Voznyy|Sargent|Engineering charge transport by heterostructuring solution-processed semiconductors
+2017|128|article|10.1021/acs.nanolett.7b01843|Nano Letters|11|1|Voznyy|Sargent|Origins of Stokes Shift in PbS Nanocrystals
+2017|123|article|10.1038/ncomms14757|Nature Communications|12|7|Arquer|Sargent|Field-emission from quantum-dot-in-perovskite solids
+2017|100|article|10.1002/adma.201700749|Advanced Materials|16|2|Sun|Sargent|Pseudohalide‐Exchanged Quantum Dot Solids Achieve Record Quantum Efficiency in Infrared Photovoltaics
+2017|67|article|10.1002/adma.201703627|Advanced Materials|15|14|Jo|Sargent|Enhanced Open‐Circuit Voltage in Colloidal Quantum Dot Photovoltaics via Reactivity‐Controlled Solution‐Phase Ligand Exchange
+2017|53|article|10.1021/acs.jpclett.7b01621|The Journal of Physical Chemistry Letters|8|4|Elkins|Scholes|Biexciton Resonances Reveal Exciton Localization in Stacked Perovskite Quantum Wells
+2017|44|article|10.1038/s41598-017-09442-4|Scientific Reports|5|2|Ashhab|Madjet|Effect of disorder on transport properties in a tight-binding model for lead halide perovskites
+2017|43|article|10.1021/acsami.7b11449|ACS Applied Materials & Interfaces|11|3|Fan|Sargent|Halide Re-Shelled Quantum Dot Inks for Infrared Photovoltaics
+2017|38|article|10.1021/acsnano.7b06363|ACS Nano|5|4|Quintero‐Bermudez|Sargent|Small-Band-Offset Perovskite Shells Increase Auger Lifetime in Quantum Dot Solids
+2017|35|article|10.1021/acsphotonics.6b00865|ACS Photonics|8|2|Yang|Sargent|Quantum Dots in Two-Dimensional Perovskite Matrices for Efficient Near-Infrared Light Emission
+2017|25|article|10.1021/acs.jpclett.7b01503|The Journal of Physical Chemistry Letters|5|2|Jain|Sargent|Ultrafast Carrier Trapping in Thick-Shell Colloidal Quantum Dots
+2017|22|article|10.1021/acs.chemmater.7b00164|Chemistry of Materials|12|4|Wang|Sargent|Quantum Dot Color-Converting Solids Operating Efficiently in the kW/cm2 Regime
+2017|0|conference-abstract||Bulletin of the American Physical Society|5|2|Ashhab|Madjet|Effect of disorder on transport properties in a tight-binding model for organo-metal halide perovskites
+2016|2538|article|10.1126/science.aaf1525|Science|25|3|Zhang|Sargent|Homogeneously dispersed multimetal oxygen-evolving catalysts
+2016|2425|article|10.1038/nnano.2016.110|Nature Nanotechnology|13|6|Yuan|Sargent|Perovskite energy funnels for efficient light-emitting diodes
+2016|2085|article|10.1038/nature19060|Nature|19|5|Liu|Sargent|Enhanced electrocatalytic CO2 reduction via field-induced reagent concentration
+2016|1517|article|10.1021/jacs.5b11740|Journal of the American Chemical Society|12|4|Quan|Sargent|Ligand-Stabilized Reduced-Dimensionality Perovskites
+2016|1157|article|10.1002/adma.201600784|Advanced Materials|20|13|Pan|Bakr|Highly Efficient Perovskite‐Quantum‐Dot Light‐Emitting Diodes by Surface Engineering
+2016|810|article|10.1038/nmat4800|Nature Materials|14|2|Liu|Sargent|Hybrid organic–inorganic inks flatten the energy landscape in colloidal quantum dot solids
+2016|479|article|10.1038/nphoton.2016.11|Nature Photonics|9|8|Gong|Sargent|Highly efficient quantum dot near-infrared light-emitting diodes
+2016|442|article|10.1002/adfm.201604580|Advanced Functional Materials|17|3|Yassitepe|Sargent|Amine‐Free Synthesis of Cesium Lead Halide Perovskite Quantum Dots for Efficient Light‐Emitting Diodes
+2016|440|article|10.1021/acs.jpclett.5b02681|The Journal of Physical Chemistry Letters|13|5|Abdelhady|Bakr|Heterovalent Dopant Incorporation for Bandgap and Type Engineering of Perovskite Crystals
+2016|373|article|10.1021/acs.nanolett.6b01957|Nano Letters|13|2|Lan|Sargent|10.6% Certified Colloidal Quantum Dot Solar Cells via Solvent-Polarity-Engineered Halide Passivation
+2016|363|article|10.1021/acscatal.6b01719|ACS Catalysis|7|4|Klinkova|Sargent|Rational Design of Efficient Palladium Catalysts for Electroreduction of Carbon Dioxide to Formate
+2016|268|article|10.1021/acsnano.6b03908|ACS Nano|10|5|Castañeda|Junior|Efficient Biexciton Interaction in Perovskite Quantum Dots Under Weak and Strong Confinement
+2016|261|article|10.1002/anie.201603608|Angewandte Chemie International Edition|11|4|Kim|Sargent|Pure Cubic‐Phase Hybrid Iodobismuthates AgBi 2 I 7 for Thin‐Film Photovoltaics
+2016|144|article|10.1038/nmat4661|Nature Materials|11|7|Bertolotti|Masciocchi|Crystal symmetry breaking and vacancies in colloidal lead chalcogenide quantum dots
+2016|141|article|10.1002/adma.201506213|Advanced Materials|13|6|Liu|Sargent|Double‐Sided Junctions Enable High‐Performance Colloidal‐Quantum‐Dot Photovoltaics
+2016|133|article|10.1002/adma.201505630|Advanced Materials|9|2|Xu|Sargent|Crosslinked Remote‐Doped Hole‐Extracting Contacts Enhance Stability under Accelerated Lifetime Testing in Perovskite Solar Cells
+2016|70|article|10.1021/acs.nanolett.6b03059|Nano Letters|6|2|Jain|Sargent|Atomistic Design of CdSe/CdS Core–Shell Quantum Dots with Suppressed Auger Recombination
+2016|69|article|10.1063/1.4966217|Applied Physics Letters|17|9|Kiani|Sargent|Single-step colloidal quantum dot films for infrared solar harvesting
+2016|68|article|10.1002/smll.201600534|Small|12|6|Zheng|Sargent|ZnFe2O4 Leaves Grown on TiO2 Trees Enhance Photoelectrochemical Water Splitting
+2016|58|article|10.1002/ange.201603608|Angewandte Chemie|11|4|Kim|Sargent|Pure Cubic‐Phase Hybrid Iodobismuthates AgBi2I7 for Thin‐Film Photovoltaics
+2016|50|article|10.1021/acsenergylett.6b00429|ACS Energy Letters|10|4|Kirmani|Amassian|Remote Molecular Doping of Colloidal Quantum Dot Photovoltaics
+2016|43|article|10.1021/acs.jpcc.5b10908|The Journal of Physical Chemistry C|5|1|Voznyy|Schwingenschlögl|Computational Study of Magic-Size CdSe Clusters with Complementary Passivation by Carboxylic and Amine Ligands
+2016|14|article|10.1021/acsenergylett.6b00314|ACS Energy Letters|11|4|Kiani|Sargent|Gradient-Doped Colloidal Quantum Dot Solids Enable Thermophotovoltaic Harvesting of Waste Heat
+2016|13|article|10.1021/acs.chemmater.6b03527|Chemistry of Materials|5|2|Mezour|Perepichka|Controlling C60 Organization through Dipole-Induced Band Alignment at Self-Assembled Monolayer Interfaces
+2016|6|preprint|10.48550/arxiv.1608.05113|arXiv|8|1|Voznyy|Sargent|Passivation-sensitive exciton finestructure produces excess Stokes shifts in colloidal quantum dots
+2016|4|article|10.1117/2.1201608.006639|SPIE Newsroom|6|4|Quan|Sargent|Quasi-2D perovskites for efficient solar cells and LEDs
+2015|1192|article|10.1038/ncomms8081|Nature Communications|18|5|Xu|Sargent|Perovskite–fullerene hybrid materials suppress hysteresis in planar diodes
+2015|627|article|10.1038/nature14563|Nature|10|6|Ning|Sargent|Quantum-dot-in-perovskite solids
+2015|567|article|10.1021/acsami.5b09084|ACS Applied Materials & Interfaces|9|3|Kim|Sargent|Efficient Luminescence from Perovskite Quantum Dot Solids
+2015|366|article|10.1002/adma.201503657|Advanced Materials|20|2|Lan|Sargent|Passivation Using Molecular Halides Increases Quantum Dot Solar Cell Performance
+2015|256|article|10.1021/acs.nanolett.5b03677|Nano Letters|13|6|Kim|Sargent|High-Efficiency Colloidal Quantum Dot Photovoltaics via Robust Self-Assembled Monolayers
+2015|223|article|10.1039/c5tc01718a|Journal of Materials Chemistry C|6|4|Comin|Sargent|Structural, optical, and electronic studies of wide-bandgap lead halide perovskites
+2015|213|article|10.1021/acs.nanolett.5b03271|Nano Letters|11|5|Yang|Sargent|Colloidal Quantum Dot Photovoltaics Enhanced by Perovskite Shelling
+2015|162|article|10.1021/acs.nanolett.5b01233|Nano Letters|13|8|Fan|Sargent|Colloidal CdSe 1– x S x Nanoplatelets with Narrow and Continuously-Tunable Electroluminescence
+2015|159|article|10.1002/adma.201405782|Advanced Materials|5|4|Carey|Sargent|Record Charge Carrier Diffusion Length in Colloidal Quantum Dot Solids via Mutual Dot‐To‐Dot Surface Passivation
+2015|141|article|10.1038/ncomms9694|Nature Communications|10|5|Adachi|Sargent|Microsecond-sustained lasing from colloidal quantum dot solids
+2015|127|article|10.1021/acsnano.5b02164|ACS Nano|9|4|Ip|Sargent|Infrared Colloidal Quantum Dot Photovoltaics via Coupling Enhancement and Agglomeration Suppression
+2015|90|article|10.1038/ncomms8772|Nature Communications|15|4|Kim|Sargent|Single-step fabrication of quantum funnels via centrifugal colloidal casting of nanoparticle films
+2015|82|article|10.1021/acsnano.5b05617|ACS Nano|10|2|Yang|Sargent|All-Quantum-Dot Infrared Light-Emitting Diodes
+2015|77|article|10.1002/adma.201503212|Advanced Materials|8|5|Masala|Sargent|The Silicon:Colloidal Quantum Dot Heterojunction
+2015|67|article|10.1021/ja510862c|Journal of the American Chemical Society|10|3|Proteşescu|Kovalenko|Atomistic Description of Thiostannate-Capped CdSe Nanocrystals: Retention of Four-Coordinate SnS4 Motif and Preservation of Cd-Rich Stoichiometry
+2015|13|article|10.1021/acsami.5b06890|ACS Applied Materials & Interfaces|5|4|Carey|Sargent|Cleavable Ligands Enable Uniform Close Packing in Colloidal Quantum Dot Solids
+2015|11|article|10.1021/jacs.5b10641|Journal of the American Chemical Society|8|3|Yang|Sargent|Self-Assembled PbSe Nanowire:Perovskite Hybrids
+2015|0|conference-paper|10.1117/12.2188567|Proceedings of SPIE|4|2|Yassitepe|Nogueira|Surface passivated colloidal CuIn(S,Se)2 quantum dots for quantum dot heterojunction solar cells (Presentation Recording)
+2015|0|conference-paper|10.1364/ose.2015.rm4c.3|OSA Light, Energy and the Environment Congress|11|6|Ning|Sargent|Colloidal quantum dot surface engineering for high performance optoelectronic devices
+2014|820|article|10.1021/nl502612m|Nano Letters|7|4|Buin|Sargent|Materials Processing Routes to Trap-Free Halide Perovskites
+2014|666|article|10.1038/nmat4007|Nature Materials|22|2|Ning|Sargent|Air-stable n-type colloidal quantum dot solids
+2014|412|article|10.1002/adma.201304366|Advanced Materials|9|3|Liu|Tang|Physically Flexible, Rapid‐Response Gas Sensor Based on Colloidal Quantum Dot Solids
+2014|282|article|10.1038/ncomms4803|Nature Communications|8|2|Zhitomirsky|Sargent|Engineering colloidal quantum dot solids within and beyond the mobility-invariant regime
+2014|263|article|10.1002/adma.201403965|Advanced Materials|11|8|Sutherland|Sargent|Perovskite Thin Films via Atomic Layer Deposition
+2014|222|article|10.1021/nn503569p|ACS Nano|5|4|Ning|Sargent|Solar Cells Based on Inks of n‑Type Colloidal Quantum Dots
+2014|100|article|10.1103/physrevlett.112.157401|Physical Review Letters|2|1|Voznyy|Sargent|Atomistic Model of Fluorescence Intermittency of Colloidal Quantum Dots
+2014|93|article|10.1002/adma.201404411|Advanced Materials|5|2|Yuan|Sargent|Synergistic Doping of Fullerene Electron Transport Layer and Colloidal Quantum Dot Solids Enhances Solar Cell Performance
+2014|45|article|10.1021/nn505343e|ACS Nano|9|5|Carey|Sargent|Electronically Active Impurities in Colloidal Quantum Dot Solids
+2013|531|article|10.1002/adma.201301947|Advanced Materials|4|2|Kim|Sargent|25th Anniversary Article: Colloidal Quantum Dot Materials and Devices: A Quarter‐Century of Advances
+2013|230|article|10.1021/nn402197a|ACS Nano|4|2|Zhitomirsky|Sargent|Measuring Charge Carrier Diffusion in Coupled Colloidal Quantum Dot Solids
+2013|213|article|10.1002/adma.201204502|Advanced Materials|11|6|Ning|Sargent|Graded Doping for Enhanced Colloidal Quantum Dot Photovoltaics
+2013|158|article|10.1021/jz400125r|The Journal of Physical Chemistry Letters|4|1|Voznyy|Sargent|Dynamic Trap Formation and Elimination in Colloidal Quantum Dots
+2013|154|article|10.1002/adma.201302147|Advanced Materials|11|7|Fischer|Sargent|Directly Deposited Quantum Dot Solids Using a Colloidally Stable Nanoparticle Ink
+2013|120|article|10.1021/nn404397d|ACS Nano|8|4|Pan|Bakr|Automated Synthesis of Photovoltaic-Quality Colloidal Quantum Dots Using Separate Nucleation and Growth Stages
+2013|93|article|10.1021/nn4021983|ACS Nano|8|3|Thon|Sargent|Role of Bond Adaptability in the Passivation of Colloidal Quantum Dot Solids
+2013|75|article|10.1002/adma201302802|Advanced Materials|11|4|Yuan|Sargent|Doping Control Via Molecularly Engineered Surface Ligand Coordination
+2013|68|article|10.1002/adma.201304166|Advanced Materials|16|7|Katsiev|Bakr|The Complete In‐Gap Electronic Structure of Colloidal Quantum Dot Solids and Its Correlation with Electronic Transport and Photovoltaic Performance
+2013|23|article|10.1021/ja4000905|Journal of the American Chemical Society|4|3|Maksymovych|Yates|Hybridization of Phenylthiolate- and Methylthiolate-Adatom Species at Low Coverage on the Au(111) Surface
+2013|21|article|10.1063/1.4806969|The Journal of Chemical Physics|5|3|Li|Guo|The striped phases of ethylthiolate monolayers on the Au(111) surface: A scanning tunneling microscopy study
+2013|0|conference-abstract|10.1149/ma2013-01/18/786|ECS Meeting Abstracts|12|5|Zhitomirsky|Sargent|Colloidal Quantum Dot Solids for Photovoltaics: Doping Control and New Device Architectures
+2013|0|conference-abstract||Bulletin of the American Physical Society|17|4|Thon|Sargent|Hybrid passivated colloidal quantum dot solids for photovoltaics
+2013|0|conference-abstract||Bulletin of the American Physical Society|4|1|Voznyy|Sargent|Elimination of deep surface traps in charged colloidal PbS and CdSe quantum dots
+2012|1412|article|10.1038/nnano.2012.127|Nature Nanotechnology|17|4|Ip|Sargent|Hybrid passivated colloidal quantum dot solids
+2012|280|article|10.1021/nn303364d|ACS Nano|6|1|Voznyy|Sargent|A Charge-Orbital Balance Picture of Doping in Colloidal Quantum Dot Solids
+2012|248|article|10.1002/adma.201202942|Advanced Materials|9|4|Ning|Sargent|All‐Inorganic Colloidal Quantum Dot Photovoltaics Employing Solution‐Phase Halide Passivation
+2012|225|article|10.1002/adma.201202825|Advanced Materials|8|6|Zhitomirsky|Sargent|N‐Type Colloidal‐Quantum‐Dot Solids for Photovoltaics
+2012|0|conference-paper|10.1364/pv.2012.pt4c.5|OSA Light, Energy and the Environment Congress|18|4|Hoogland|Sargent|Inorganic passivation and doping control in colloidal quantum dot photovoltaics
+2011|174|article|10.1021/jp205784g|The Journal of Physical Chemistry C|1|1|Voznyy|Voznyy|Mobile Surface Traps in CdSe Nanocrystals with Carboxylic Acid Ligands
+2011|85|article|10.1103/physrevb.83.165417|Physical Review B|4|1|Voznyy|Hawrylak|Effect of edge reconstruction and passivation on zero-energy states and magnetism in triangular graphene quantum dots with zigzag edges
+2011|70|article|10.1007/s11467-011-0200-5|Frontiers of Physics|8|7|Sheng|Hawrylak|Electronic and optical properties of semiconductor and graphene quantum dots
+2011|68|article|10.1103/physrevb.83.174441|Physical Review B|5|3|Potasz|Hawrylak|Electronic and magnetic properties of triangular graphene quantum rings
+2011|28|article|10.1103/physrevb.84.155327|Physical Review B|3|2|Korkusiński|Hawrylak|Theory of highly excited semiconductor nanostructures including Auger coupling: Exciton-biexciton mixing in CdSe nanocrystals
+2011|0|conference-abstract||Bulletin of the American Physical Society|3|2|Korkusiński|Hawrylak|Atomistic calculations of the exciton-biexciton mixing and biexciton lifetime in CdSe nanocrystals
+2011|0|conference-abstract||Bulletin of the American Physical Society|1|1|Voznyy|Voznyy|Surface states in CdSe nanocrystals with carboxylic acid ligands: an ab initio study
+2010|331|review|10.1016/j.progsurf.2010.05.001|Progress in Surface Science|5|2|Maksymovych|Yates|Gold adatom as a key structural component in self-assembled monolayers of organosulfur molecules on Au(111)
+2010|110|article|10.1103/physrevb.82.245304|Physical Review B|3|2|Korkusiński|Hawrylak|Fine structure and size dependence of exciton and biexciton optical spectra in CdSe nanocrystals
+2010|50|article|10.1016/j.apsusc.2010.03.090|Applied Surface Science|3|2|Dubowski|Marshall|Molecular self-assembly and passivation of GaAs (001) with alkanethiol monolayers: A view towards bio-functionalization
+2010|0|conference-abstract||Bulletin of the American Physical Society|4|1|Voznyy|Hawrylak|Atomistic calculations of the biexciton fine structure in CdSe nanocrystals
+2010|0|conference-abstract||Bulletin of the American Physical Society|5|3|Güçlü|Hawrylak|Magnetism and Correlations of Fractionally Filled Zero-energy States in Graphene Quantum Dots
+2009|203|article|10.1021/ja902629y|Journal of the American Chemical Society|4|1|Voznyy|Maksymovych|The Role of Gold Adatoms and Stereochemistry in Self-Assembly of Methylthiolate on Au(111)
+2009|159|article|10.1103/physrevlett.103.246805|Physical Review Letters|5|3|Güçlü|Hawrylak|Magnetism and Correlations in Fractionally Filled Degenerate Shells of Graphene Quantum Dots
+2009|65|article|10.1021/jp907642b|The Journal of Physical Chemistry C|6|4|Wang|Yu|Magic-Sized Cd3P2 II−V Nanoparticles Exhibiting Bandgap Photoemission
+2009|40|article|10.1021/la8043347|Langmuir|2|1|Voznyy|Dubowski|c(4 × 2) Structures of Alkanethiol Monolayers on Au (111) Compatible with the Constraint of Dense Packing
+2008|57|article|10.1021/la8010635|Langmuir|2|1|Voznyy|Dubowski|Structure of Thiol Self-Assembled Monolayers Commensurate with the GaAs (001) Surface
+2008|44|article|10.1021/jp075968x|The Journal of Physical Chemistry C|2|1|Voznyy|Dubowski|Adsorption Kinetics of Hydrogen Sulfide and Thiols on GaAs (001) Surfaces in a Vacuum
+2008|0|conference-abstract||Bulletin of the American Physical Society|2|1|Voznyy|Dubowski|Structure and adsorption mechanisms of thiol self-assembled monolayers on GaAs (001) surfaces
+2006|35|article|10.1021/jp064675l|The Journal of Physical Chemistry B|2|1|Voznyy|Dubowski|Structure, Bonding Nature, and Binding Energy of Alkanethiolate on As-Rich GaAs (001) Surface: A Density Functional Theory Study
+2006|3|conference-paper|10.1109/leos.2006.279089|IEEE LEOS Annual Meeting|2|1|Voznyy|Dubowski|Adsorption and Self-Assembly of Alkanethiols on GaAs (001) Surface
+2006|0|article|10.1557/proc-0950-d04-44|MRS Proceedings|2|1|Voznyy|Dubowski|First-principles Study of Adsorption Energetics of Alkanethiols on GaAs(001)
+2004|14|article|10.1134/1.1682332|Semiconductors|2|1|Voznyy|Deĭbuk|The role of alloying effects in the formation of electronic structure of unordered Group III nitride solid solutions
+2003|4|article|10.15407/spqeo6.02.115|Semiconductor Physics Quantum Electronics & Optoelectronics|1|1|Voznyy|Voznyy|Chemical bonding and optical bowing in III-nitrides solid solutions
