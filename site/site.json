@@ -1,108 +1,295 @@
 {
+ "langs": [
+  "zh",
+  "en",
+  "uk"
+ ],
  "chapters": [
   {
    "route": "bio",
-   "label": "履历",
    "colour": "INK",
-   "title": "学术履历",
-   "subtitle": "Academic Biography",
-   "src": "docs/00-biography.md"
+   "src": "docs/00-biography.md",
+   "zh": {
+    "label": "履历",
+    "title": "学术履历",
+    "subtitle": "Academic Biography"
+   },
+   "en": {
+    "label": "Biography",
+    "title": "学术履历",
+    "subtitle": "Academic Biography",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Біографія",
+    "title": "学术履历",
+    "subtitle": "Academic Biography",
+    "fallback": true
+   }
   },
   {
    "route": "qd",
-   "label": "量子点",
    "colour": "QD",
-   "title": "胶体量子点：表面化学、陷阱态与光电器件",
-   "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices",
-   "src": "docs/01-colloidal-quantum-dots.md"
+   "src": "docs/01-colloidal-quantum-dots.md",
+   "zh": {
+    "label": "量子点",
+    "title": "胶体量子点：表面化学、陷阱态与光电器件",
+    "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices"
+   },
+   "en": {
+    "label": "Quantum dots",
+    "title": "胶体量子点：表面化学、陷阱态与光电器件",
+    "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Квантові точки",
+    "title": "胶体量子点：表面化学、陷阱态与光电器件",
+    "subtitle": "Colloidal Quantum Dots: surface chemistry, traps, and optoelectronic devices",
+    "fallback": true
+   }
   },
   {
    "route": "perovskite",
-   "label": "钙钛矿",
    "colour": "PVK",
-   "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
-   "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability",
-   "src": "docs/02-halide-perovskites.md"
+   "src": "docs/02-halide-perovskites.md",
+   "zh": {
+    "label": "钙钛矿",
+    "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
+    "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability"
+   },
+   "en": {
+    "label": "Perovskites",
+    "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
+    "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Перовскіти",
+    "title": "金属卤化物钙钛矿：缺陷、维度与稳定性",
+    "subtitle": "Metal-Halide Perovskites: defects, dimensionality and stability",
+    "fallback": true
+   }
   },
   {
    "route": "catalysis",
-   "label": "电催化",
    "colour": "CAT",
-   "title": "电催化与碳捕集：从吸附能到选择性",
-   "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity",
-   "src": "docs/03-electrocatalysis.md"
+   "src": "docs/03-electrocatalysis.md",
+   "zh": {
+    "label": "电催化",
+    "title": "电催化与碳捕集：从吸附能到选择性",
+    "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity"
+   },
+   "en": {
+    "label": "Catalysis",
+    "title": "电催化与碳捕集：从吸附能到选择性",
+    "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Електрокаталіз",
+    "title": "电催化与碳捕集：从吸附能到选择性",
+    "subtitle": "Electrocatalysis & Carbon Capture: from adsorption energies to selectivity",
+    "fallback": true
+   }
   },
   {
    "route": "ml",
-   "label": "机器学习",
    "colour": "ML",
-   "title": "机器学习与计算材料发现",
-   "subtitle": "Machine Learning for Materials & Molecular Discovery",
-   "src": "docs/04-machine-learning-materials.md"
+   "src": "docs/04-machine-learning-materials.md",
+   "zh": {
+    "label": "机器学习",
+    "title": "机器学习与计算材料发现",
+    "subtitle": "Machine Learning for Materials & Molecular Discovery"
+   },
+   "en": {
+    "label": "Machine learning",
+    "title": "机器学习与计算材料发现",
+    "subtitle": "Machine Learning for Materials & Molecular Discovery",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Машинне навчання",
+    "title": "机器学习与计算材料发现",
+    "subtitle": "Machine Learning for Materials & Molecular Discovery",
+    "fallback": true
+   }
   },
   {
    "route": "batteries",
-   "label": "电池",
    "colour": "BAT",
-   "title": "电池与储能：正极、电解质与界面",
-   "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces",
-   "src": "docs/05-batteries-energy-storage.md"
+   "src": "docs/05-batteries-energy-storage.md",
+   "zh": {
+    "label": "电池",
+    "title": "电池与储能：正极、电解质与界面",
+    "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces"
+   },
+   "en": {
+    "label": "Batteries",
+    "title": "电池与储能：正极、电解质与界面",
+    "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Акумулятори",
+    "title": "电池与储能：正极、电解质与界面",
+    "subtitle": "Batteries & Energy Storage: cathodes, electrolytes and interfaces",
+    "fallback": true
+   }
   },
   {
    "route": "early",
-   "label": "早期工作",
    "colour": "SURF",
-   "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
-   "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures",
-   "src": "docs/06-early-work.md"
+   "src": "docs/06-early-work.md",
+   "zh": {
+    "label": "早期工作",
+    "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
+    "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures"
+   },
+   "en": {
+    "label": "Early work",
+    "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
+    "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Ранні роботи",
+    "title": "早期工作（2003–2011）：合金、表面与纳米结构的电子理论",
+    "subtitle": "Early Work: electronic theory of alloys, surfaces and nanostructures",
+    "fallback": true
+   }
   },
   {
    "route": "methods",
-   "label": "DFT 方法",
    "colour": "INK",
-   "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
-   "subtitle": "Methods: Density Functional Theory and how it is used in this body of work",
-   "src": "docs/07-dft-and-methods.md"
+   "src": "docs/07-dft-and-methods.md",
+   "zh": {
+    "label": "DFT 方法",
+    "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
+    "subtitle": "Methods: Density Functional Theory and how it is used in this body of work"
+   },
+   "en": {
+    "label": "DFT methods",
+    "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
+    "subtitle": "Methods: Density Functional Theory and how it is used in this body of work",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Методи DFT",
+    "title": "计算方法：密度泛函理论及其在 Voznyy 工作中的用法",
+    "subtitle": "Methods: Density Functional Theory and how it is used in this body of work",
+    "fallback": true
+   }
   },
   {
    "route": "math",
-   "label": "数学推导",
    "colour": "INK",
-   "title": "数学推导",
-   "subtitle": "Mathematical Derivations",
-   "src": "math/derivations.md"
+   "src": "math/derivations.md",
+   "zh": {
+    "label": "数学推导",
+    "title": "数学推导",
+    "subtitle": "Mathematical Derivations"
+   },
+   "en": {
+    "label": "Derivations",
+    "title": "数学推导",
+    "subtitle": "Mathematical Derivations",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Виведення",
+    "title": "数学推导",
+    "subtitle": "Mathematical Derivations",
+    "fallback": true
+   }
   },
   {
    "route": "key-papers",
-   "label": "关键论文",
    "colour": "INK",
-   "title": "关键论文逐篇解读",
-   "subtitle": "Annotated Key Papers",
-   "src": "papers/key-papers.md"
+   "src": "papers/key-papers.md",
+   "zh": {
+    "label": "关键论文",
+    "title": "关键论文逐篇解读",
+    "subtitle": "Annotated Key Papers"
+   },
+   "en": {
+    "label": "Key papers",
+    "title": "关键论文逐篇解读",
+    "subtitle": "Annotated Key Papers",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Ключові статті",
+    "title": "关键论文逐篇解读",
+    "subtitle": "Annotated Key Papers",
+    "fallback": true
+   }
   },
   {
    "route": "stats",
-   "label": "统计",
    "colour": "INK",
-   "title": "统计",
-   "subtitle": "Statistics",
-   "src": "papers/statistics.md"
+   "src": "papers/statistics.md",
+   "zh": {
+    "label": "统计",
+    "title": "统计",
+    "subtitle": "Statistics"
+   },
+   "en": {
+    "label": "Statistics",
+    "title": "统计",
+    "subtitle": "Statistics",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Статистика",
+    "title": "统计",
+    "subtitle": "Statistics",
+    "fallback": true
+   }
   },
   {
    "route": "glossary",
-   "label": "术语表",
    "colour": "INK",
-   "title": "术语表",
-   "subtitle": "Glossary（中 ↔ EN）",
-   "src": "docs/08-glossary.md"
+   "src": "docs/08-glossary.md",
+   "zh": {
+    "label": "术语表",
+    "title": "术语表",
+    "subtitle": "Glossary（中 ↔ EN）"
+   },
+   "en": {
+    "label": "Glossary",
+    "title": "术语表",
+    "subtitle": "Glossary（中 ↔ EN）",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Глосарій",
+    "title": "术语表",
+    "subtitle": "Glossary（中 ↔ EN）",
+    "fallback": true
+   }
   },
   {
    "route": "sources",
-   "label": "来源与方法",
    "colour": "INK",
-   "title": "来源与方法",
-   "subtitle": "Sources & Methodology",
-   "src": "docs/09-sources-and-methodology.md"
+   "src": "docs/09-sources-and-methodology.md",
+   "zh": {
+    "label": "来源与方法",
+    "title": "来源与方法",
+    "subtitle": "Sources & Methodology"
+   },
+   "en": {
+    "label": "Sources",
+    "title": "来源与方法",
+    "subtitle": "Sources & Methodology",
+    "fallback": true
+   },
+   "uk": {
+    "label": "Джерела",
+    "title": "来源与方法",
+    "subtitle": "Sources & Methodology",
+    "fallback": true
+   }
   }
  ],
  "anchors": {
@@ -275,35 +462,43 @@
  "tags": {
   "QD": {
    "zh": "胶体量子点与纳米晶",
-   "en": "Colloidal quantum dots & nanocrystals"
+   "en": "Colloidal quantum dots & nanocrystals",
+   "uk": "Колоїдні квантові точки й нанокристали"
   },
   "PVK": {
    "zh": "金属卤化物钙钛矿",
-   "en": "Metal-halide perovskites"
+   "en": "Metal-halide perovskites",
+   "uk": "Металогалогенідні перовскіти"
   },
   "CAT": {
    "zh": "电催化与碳捕集",
-   "en": "Electrocatalysis & carbon capture"
+   "en": "Electrocatalysis & carbon capture",
+   "uk": "Електрокаталіз і вловлювання вуглецю"
   },
   "BAT": {
    "zh": "电池与储能",
-   "en": "Batteries & energy storage"
+   "en": "Batteries & energy storage",
+   "uk": "Акумулятори та накопичення енергії"
   },
   "ML": {
    "zh": "机器学习与计算材料发现",
-   "en": "Machine learning & computational discovery"
+   "en": "Machine learning & computational discovery",
+   "uk": "Машинне навчання й обчислювальний пошук матеріалів"
   },
   "SURF": {
    "zh": "表面科学与自组装单层",
-   "en": "Surface science & SAMs"
+   "en": "Surface science & SAMs",
+   "uk": "Фізика поверхні та самоорганізовані моношари"
   },
   "THEORY": {
    "zh": "量子点/石墨烯/合金的电子结构理论",
-   "en": "Electronic-structure theory: QDs, graphene, alloys"
+   "en": "Electronic-structure theory: QDs, graphene, alloys",
+   "uk": "Теорія електронної структури: квантові точки, графен, сплави"
   },
   "OTHER": {
    "zh": "其他合作",
-   "en": "Other collaborations"
+   "en": "Other collaborations",
+   "uk": "Інші співпраці"
   }
  },
  "repo": "https://github.com/FelixJiashengFu/professor-voznyy-research",
