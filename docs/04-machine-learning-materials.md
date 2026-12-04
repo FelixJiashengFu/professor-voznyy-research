@@ -3,7 +3,7 @@
 
 > 标记 Legend：✅ 已对照摘要核实 · 📘 教科书背景 · ⚠️ 推断/待核实。
 
-这是 Voznyy **独立课题组（2018–）的主轴**。CV 中列出的研究概述首条即"用图卷积网络预测态密度与本征矢、晶体材料的机器学习力场、缺陷与缺陷容忍"。他在 U of T 新闻中把传统量子化学称为"computing by brute force"，目标是**用 ML 把筛选提速约 1000 倍**，从而"更快、更有把握地开始合成新材料"（[U of T News, 2023](https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently)）。
+这是 Voznyy **独立课题组（2018–）的主轴**。CV 中列出的研究概述首条即"用图卷积网络预测态密度与本征矢、晶体材料的机器学习力场、缺陷与缺陷容忍"。他在 U of T 新闻中把传统量子化学称为"computing by brute force"，**其团队的 ML 模型可把这类计算提速 1000 倍**，从而"更早、更有把握（确信其可行）地开始实际制备这些材料"（[U of T News, 2023](https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently)）。
 
 近年他的 ML 工作呈现一条清晰主线：**从"把 DFT 数据拟合得更好"转向"追问 ML 为什么在某些性质上失败"**，并提出把量子力学信息（轨道电荷、哈密顿量、PDOS）显式注入模型。
 
@@ -51,7 +51,7 @@ $$\mathbf m_i^{(t)} = \sum_{j\in\mathcal N(i)} M_t(\mathbf h_i^{(t)},\mathbf h_j
 - 为 **Materials Project 全部化合物**生成 PDOS 指纹，并按轨道分辨 PDOS 相似度聚类；
 - 演示可找到**电子性质相似但结构截然不同**的材料，用于光伏、催化和电池。
 
-相关项目页：[Lawson Climate Institute 项目 "Accelerated discovery of battery materials using ML-predicted PDOS"](https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/)（博士生 Ihor Neporozhnii）。
+相关项目页：[Lawson Climate Institute 项目 "Accelerated discovery of battery materials using ML-predicted projected density of states"](https://lci.utoronto.ca/project/accelerated-discovery-of-battery-materials-using-ml-predicted-projected-density-of-states/)（博士生 Ihor Neporozhnii）。
 
 📘 PDOS 定义：
 
@@ -65,7 +65,7 @@ $$g_{i,l}(E) = \sum_{n,\mathbf k} w_{\mathbf k}\,\big|\langle \phi_{i,l}|\psi_{n
 
 ## 3. 不需要先知道平衡结构：应变增强与几何优化
 
-**[Dinic & Voznyy et al., *Patterns* 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization](https://doi.org/10.1016/j.patter.2022.100663)** ✅
+**[Dinic et al., *Patterns* 2023 — Strain data augmentation enables machine learning of inorganic crystal geometry optimization](https://doi.org/10.1016/j.patter.2022.100663)** ✅
 
 - 现有 ML 模型需要**已优化的平衡结构**才能准确预测形成能，而新材料的平衡结构未知、需昂贵优化 → 筛选瓶颈；
 - 用现成的**弹性数据**对数据集做增强，让模型学习**晶体能量对全局应变的响应**；
@@ -94,7 +94,7 @@ $$\mathbf F_i = -\frac{\partial\hat E}{\partial\mathbf r_i},\qquad \boldsymbol\s
 
 📘 正极电压公式见 [05](05-batteries-energy-storage.md#voltage)。类别不平衡的标准处理：加权损失 $\mathcal L = \sum_c w_c\sum_{i\in c}\ell_i$，$w_c\propto 1/n_c$；或过采样少数类。本文的做法是**主动补算**少数类数据，这在数据可由计算生成的领域尤其有效。
 
-相关：直接带隙发光/光伏材料的 ML 发现 [Dinic & Voznyy, *Comput. Mater. Sci.* 2023](https://doi.org/10.1016/j.commatsci.2023.112580)；综述 [Dinic … Voznyy, *Adv. Funct. Mater.* 2021](https://doi.org/10.1002/adfm.202104195) ✅（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 [Choubisa, *Matter* 2020](https://doi.org/10.1016/j.matt.2020.04.016)；可解释的半导体 ML 发现 [Choubisa, *npj Comput. Mater.* 2023](https://doi.org/10.1038/s41524-023-01066-9)。
+相关：直接带隙发光/光伏材料的 ML 发现 [Dinic et al., *Comput. Mater. Sci.* 2023](https://doi.org/10.1016/j.commatsci.2023.112580)；综述 [Dinic … Voznyy, *Adv. Funct. Mater.* 2021](https://doi.org/10.1002/adfm.202104195) ✅（总结光电、电池、电催化中的 ML 材料发现及方法、挑战与趋势）；晶体位点特征嵌入探索大化学空间 [Choubisa, *Matter* 2020](https://doi.org/10.1016/j.matt.2020.04.016)；可解释的半导体 ML 发现 [Choubisa, *npj Comput. Mater.* 2023](https://doi.org/10.1038/s41524-023-01066-9)。
 
 ---
 

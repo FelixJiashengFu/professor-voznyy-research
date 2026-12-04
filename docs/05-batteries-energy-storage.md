@@ -46,7 +46,7 @@ $$Q_{\text{theo}} = \frac{n F}{3.6\,M}\ \ [\mathrm{mAh\,g^{-1}}],\qquad E = \int
 - 无机包覆层**抑制氧释放**、提供良好的锂离子传输、阻止与电解质的副反应；
 - **0.2 C 下 1000 次循环保持 76% 容量**，且完全不含 Co。
 
-同组相关：聚吡咯纳米结构修饰无 Co 富锂正极 [Vahdatkhah, *J. Electroanal. Chem.* 2022](https://doi.org/10.1016/j.jelechem.2022.116317)；浓度梯度无 Co 富锂正极的表面氧空位工程 [Vahdatkhah, *Mater. Today Sustain.* 2022](https://doi.org/10.1016/j.mtsust.2022.100309)。
+相关合作：聚吡咯纳米结构修饰无 Co 富锂正极 [Vahdatkhah, *J. Electroanal. Chem.* 2022](https://doi.org/10.1016/j.jelechem.2022.116317)；浓度梯度无 Co 富锂正极的表面氧空位工程 [Vahdatkhah, *Mater. Today Sustain.* 2022](https://doi.org/10.1016/j.mtsust.2022.100309)。
 
 ### 2.3 高电压 NMC811：到底是正极坏了还是电解液坏了？
 
@@ -76,7 +76,7 @@ $$Q_{\text{theo}} = \frac{n F}{3.6\,M}\ \ [\mathrm{mAh\,g^{-1}}],\qquad E = \int
 
 - **ML 力场模拟离子导体**：[Duangdangchote & Voznyy, *Digital Discovery* 2024](https://doi.org/10.1039/d4dd00140k)（见 [04 §5.2](04-machine-learning-materials.md)）；材料图网络辅助发现固态电解质 [ECS 2023](https://doi.org/10.1149/ma2023-01452471mtgabs)。
 - **侧向锂通量抑制枝晶**：[Zhang et al., *Energy Environ. Sci.* 2026 — Suppressing dendrites via lateral lithium flux in Li metal solid-state batteries](https://doi.org/10.1039/d6ee02327d)（Voznyy 第 9 作者）。⚠️ 据标题推断：促进锂沿界面横向扩散/再分布，使沉积均匀化，避免局部电流集中引发枝晶。
-- **硅烷负极的配体效应**：[Deng et al., *Chem. Mater.* 2021](https://doi.org/10.1021/acs.chemmater.1c03254)。
+- **硅烷（silicane）负极的配体效应**：[Deng et al., *Chem. Mater.* 2021](https://doi.org/10.1021/acs.chemmater.1c03254)。
 
 📘 离子电导：$\sigma T = A\exp(-E_a/k_BT)$；Nernst–Einstein $\sigma = nq^2D/(k_BT)$。枝晶起始的 Sand 时间（液态、二元电解质）：
 

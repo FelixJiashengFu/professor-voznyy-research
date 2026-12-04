@@ -139,7 +139,7 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 
 ### 3.5 其他功能
 - 手性准二维钙钛矿的自旋控制 [Long, *Nat. Photon.* 2018](https://doi.org/10.1038/s41566-018-0220-6)；
-- 层状钙钛矿中受限偶极取向极化介导的量子限域 Stark 效应 [Walters, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06746-5)；
+- 层状钙钛矿中受限偶极取向极化率介导的量子限域 Stark 效应 [Walters, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06746-5)；
 - 线性电光调制 [Sun, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.202006368)、无金属钙钛矿电光调制 [Gao, *ACS AMI* 2021](https://doi.org/10.1021/acsami.1c03406)；
 - 降维钙钛矿边缘稳定 [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2)；准二维量子阱宽度分布控制 [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551)。
 
