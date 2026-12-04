@@ -430,8 +430,7 @@ function chapter(r){
  nodes[r]=el;
  el._load=(async()=>{
   const art=el.querySelector('article');
-  try{const res=await fetch(`content/${r}.html`);if(!res.ok)throw new Error('HTTP '+res.status);
-   art.innerHTML=await res.text()+`<nav class="pager">${prev?`<a href="#${prev.route}"><small>上一章</small>${esc(prev.label)}</a>`:'<span></span>'}${next?`<a href="#${next.route}" style="text-align:right"><small>下一章</small>${esc(next.label)}</a>`:'<a href="#papers" style="text-align:right"><small>继续</small>论文库</a>'}</nav>`;
+  try{art.innerHTML=await get(`content/${r}.html`)+`<nav class="pager">${prev?`<a href="#${prev.route}"><small>上一章</small>${esc(prev.label)}</a>`:'<span></span>'}${next?`<a href="#${next.route}" style="text-align:right"><small>下一章</small>${esc(next.label)}</a>`:'<a href="#papers" style="text-align:right"><small>继续</small>论文库</a>'}</nav>`;
    const hs=[...art.querySelectorAll('h2')];
    el.querySelector('.toc').innerHTML=hs.length?'<b>本章目录</b>'+hs.map(h=>{const c=h.cloneNode(true);c.querySelectorAll('.ev').forEach(x=>x.remove());return `<a href="#${h.id}">${esc(c.textContent.trim())}</a>`}).join(''):'';
    if(r==='qd')demo(art);
@@ -492,9 +491,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('mj-ready',()=>{window.__mjFail=window.__mjSlow=false;document.querySelectorAll('.mjnote').forEach(n=>n.remove());const el=$('#v-chapter').firstChild;if(el)typeset(el)});
 document.addEventListener('mj-fail',()=>{const el=$('#v-chapter').firstChild;if(el)typeset(el)});
 
+/* 数据读取：http(s) 下用 fetch；直接双击打开（file://）时 fetch 被浏览器禁止，改读 offline.js 里的同一份数据。
+   Data: fetch over http(s); from disk (file://) read the copy in offline.js instead. */
+async function get(p,json){const o=window.__OFFLINE;if(o){if(!Object.hasOwn(o,p))throw new Error('offline.js 缺少 '+p);return o[p]}
+ const res=await fetch(p);if(!res.ok)throw new Error('HTTP '+res.status);return json?res.json():res.text()}
 async function boot(){
  try{
-  const[a,b]=await Promise.all([fetch('site.json').then(r=>r.json()),fetch('papers.json').then(r=>r.json())]);
+  if(location.protocol==='file:')await new Promise(ok=>{const s=document.createElement('script');s.src='offline.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
+  const[a,b]=await Promise.all([get('site.json',1),get('papers.json',1)]);
   SITE=a;PAPERS=b;
  }catch(e){$('#figs').insertAdjacentHTML('afterend',`<p>数据没能载入（${esc(e.message)}），图表与论文库暂不可用。</p>`);return}
  PAPERS.forEach(p=>{p._h=norm([p.ti,p.v,p.fa,p.la,p.d,p.y].join(' '))});

@@ -1,0 +1,38 @@
+# 发布网站 · Deploy the website (site/) to GitHub Pages
+#
+# 一次性设置（仓库所有者）· One-time setup (repo owner):
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   然后 Actions → 发布网站 · Deploy site → Run workflow
+# 之后每次 site/ 有改动推到 main，网站自动更新。
+# After that, every push to main that changes site/ redeploys automatically.
+name: 发布网站 · Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
