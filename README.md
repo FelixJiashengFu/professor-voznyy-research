@@ -8,6 +8,27 @@
 
 ---
 
+## 网站 · Website
+
+本库自带一个可浏览的网站，放在 [`site/`](site/)，内容与下面的 Markdown 同源（由 `scripts/build_site.py` 生成）。
+The repo ships a browsable website in [`site/`](site/), generated from the same Markdown by `scripts/build_site.py`.
+
+| 打开方式 How to open | 做法 Steps |
+|---|---|
+| 在线 Online | <https://felixjiashengfu.github.io/professor-voznyy-research/>（开启 GitHub Pages 后生效，见下 · live once Pages is switched on, see below） |
+| 直接双击 From disk | 下载（Code → Download ZIP）或克隆本库，双击 `site/index.html`。正文离线可读，公式和字体需要联网。 Download or clone, then double-click `site/index.html`; text works offline, formulas and fonts need internet. |
+| 本地服务器 Local server | `python3 -m http.server -d site 8000`，然后打开 <http://localhost:8000> |
+
+**开启 GitHub Pages（仓库所有者，只需一次）· Switch on Pages (repo owner, once)**
+
+1. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+2. **Actions → 发布网站 · Deploy site → Run workflow**。之后每次 `site/` 有改动推到 `main`，网站会自动重新发布（见 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)）。
+
+> GitHub Free 账户只能从**公开**仓库发布 Pages；私有仓库需要 GitHub Pro 等付费方案。无论哪种，Pages 网站本身对所有人可见。
+> On GitHub Free, Pages publishes only from public repositories; a private repository needs GitHub Pro or another paid plan. Either way the Pages site itself is public. ([GitHub's plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans))
+
+**更新网站 · Rebuild:** 改 Markdown → `python3 scripts/build_site.py` → 提交 `site/` 并推到 `main`。
+
 ## 一页速览 · At a glance
 
 | 项目 Item | 内容 Detail | 来源 Source |
