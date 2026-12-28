@@ -73,7 +73,7 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 - Low-temperature (<150 °C), fully solution-based processing; certified efficiencies of **20.1% (0.049 cm²)** and **19.5% (1.1 cm²)**.
 - Devices with efficiencies >20%, operated continuously at the maximum power point under 1 sun, **retained 90% after 500 h** (97% after recovery in the dark).
 
-### 2.4 Other defect-engineering studies (co-authored by Voznyy)
+### 2.4 Other defect engineering and device processing (co-authored by Voznyy)
 
 | Strategy | Paper | Key points |
 |---|---|---|
@@ -84,6 +84,9 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 | Perovskite seeded growth | [Zhao, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-04029-7) ✅ | The seeds act as both the Cs source and nucleation centers; stabilized efficiency **21.5%**, Voc **1.13 V**, FF > 80%; retains 60% after 140 h under 1 sun |
 | In situ back-contact passivation | [Tan, *Adv. Mater.* 2019](https://doi.org/10.1002/adma.201807435) | Improves Voc and FF |
 | Ultrathin 2D layers capping tin–lead grains | [Wei, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.201907058) | Achieves both efficiency and stability |
+| Film growth by converting an ALD seed layer | [Sutherland, *Adv. Mater.* 2014](https://doi.org/10.1002/adma.201403965) ✅ | A PbS seed layer is first grown by atomic layer deposition (ALD), then converted step by step into PbI₂ and CH₃NH₃PbI₃, inheriting the thickness control and conformality of ALD; the films show a gain coefficient of 3200 ± 830 cm⁻¹ |
+| Crosslinked, remotely doped hole-extracting contact | [Xu, *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201505630) ✅ | A polymerizable monomer and a crosslinking process were developed that do not damage the underlying perovskite; the crosslinked layer is band-aligned with the perovskite, and the free carriers it needs are supplied by "remote doping" from a high-work-function metal oxide layer at the top of the device; stability improves and hysteresis shrinks |
+| Wide-bandgap mixed Br/Cl perovskites | [Comin, *J. Mater. Chem. C* 2015](https://doi.org/10.1039/c5tc01718a) ⚠️ | Structural, optical, and electronic properties of wide-bandgap lead halide perovskites; the OpenAlex abstract is a single sentence: the color of mixed Br/Cl lead-based perovskite films is tunable. See the original paper for details |
 
 ---
 
@@ -111,6 +114,7 @@ Ruddlesden–Popper quasi-2D perovskites $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}
 
 - **[Yuan et al., *Nat. Nanotechnol.* 2016 — Perovskite energy funnels for efficient light-emitting diodes](https://doi.org/10.1038/nnano.2016.110)** (~2400 citations): in quasi-2D films, domains with different $n$ form an energy gradient, and the excitation energy is funneled step by step to the smallest-bandgap domains, which emit light (⚠️ see the original paper for the specific EQE values).
 - **[Quan et al., *Nano Lett.* 2017 — Tailoring the Energy Landscape in Quasi-2D Halide Perovskites](https://doi.org/10.1021/acs.nanolett.7b00976)** ✅: the composition is tuned so that energy transfer **flows to the lowest-bandgap minority phase faster than it is lost to nonradiative centers**; the PLQY reaches **60%** under excitation of only **1.8 mW/cm²** (a ratio of 0.3 cm²/mW; the required excitation power is two orders of magnitude lower than in the previous best results); green LEDs reach an EQE of **7.4%** and a luminance of **8400 cd/m²**.
+- **[Proppe et al., *JPCL* 2019 — Spectrally Resolved Ultrafast Exciton Transfer in Mixed Perovskite Quantum Wells](https://doi.org/10.1021/acs.jpclett.9b00018)** (Voznyy: 3rd author) ✅: ultrafast transient absorption and two-dimensional electronic spectroscopy follow the first few hundred femtoseconds after excitation: excitons "leak" from strongly confined to weakly confined quantum wells within **150 fs**, thanks to the strong spectral overlap and oriented alignment of neighboring wells; this energy transfer is orders of magnitude faster than charge transfer (tens to hundreds of picoseconds). Simulations of both Förster-type exciton transfer between wells and free-carrier charge transfer agree with the experiment, giving theoretical exciton transfer times of a few hundred femtoseconds (for the derivation of Förster transfer, see [`math/derivations.md#fret`](../math/derivations.md#fret)).
 
 📘 Rate equation for the funnel efficiency: with an energy-transfer rate $k_{\text{ET}}$ and a nonradiative rate $k_{\text{nr}}$, the fraction of excitations that reach the emissive domains is
 
@@ -140,7 +144,8 @@ At low excitation $n$ is small, monomolecular trap recombination $A$ dominates, 
 - Spin control in chiral quasi-2D perovskites [Long, *Nat. Photon.* 2018](https://doi.org/10.1038/s41566-018-0220-6).
 - Quantum-confined Stark effect in layered perovskites mediated by the orientational polarizability of confined dipoles [Walters, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06746-5).
 - Linear electro-optic modulation [Sun, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.202006368) and electro-optic modulation in metal-free perovskites [Gao, *ACS AMI* 2021](https://doi.org/10.1021/acsami.1c03406).
-- Edge stabilization of reduced-dimensional perovskites [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2); control of the quantum-well width distribution in quasi-2D perovskites [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551).
+- Edge stabilization of reduced-dimensional perovskites [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2); control of the quantum-well width distribution in quasi-2D perovskites [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551);
+- ⚠️ A multifunctional molecular modulator for large-area perovskite LEDs [Wang, *Joule* 2020](https://doi.org/10.1016/j.joule.2020.07.002) (Voznyy: 10th author): OpenAlex has no abstract, so this summary rests on the title alone.
 
 ---
 
@@ -152,6 +157,8 @@ At low excitation $n$ is small, monomolecular trap recombination $A$ dominates, 
 - **[Pan et al., *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201600784)** ✅: a two-step ligand exchange replaces the long-chain ligands with **halide ion-pair ligands**, improving the EQE of green and blue LEDs.
 - **[Kim et al., *ACS AMI* 2015](https://doi.org/10.1021/acsami.5b09084)** ✅: solution chemistry was developed that enables one-step centrifugal casting of dense, uniform perovskite nanocrystal films that retain bright PL.
 - In situ inorganic ligand replenishment keeps the bandgap of mixed-halide QD solids stable [Wang, *Adv. Mater.* 2022](https://doi.org/10.1002/adma.202200854); bright, stable LEDs based on perovskite QDs embedded in a perovskite matrix [Liu, *JACS* 2021](https://doi.org/10.1021/jacs.1c02148).
+- **[Castañeda et al., *ACS Nano* 2016](https://doi.org/10.1021/acsnano.6b03908)** (Voznyy: 5th author) ✅: ultrafast spectroscopy shows unusually strong Coulomb interactions between multiple excitons in cesium lead halide perovskite QDs, so biexcitons and trions emit only weakly, which may explain the low efficiency of early perovskite QD LEDs; in strong confinement the biexciton Auger lifetime scales linearly with QD volume, and it becomes sublinear once the size exceeds the Bohr radius and the QDs enter weak confinement (compare $\tau_{XX}\propto V$ in [01 §3.6](01-colloidal-quantum-dots.md)); at equal volume, Auger recombination is faster than in CdSe, and the biexciton binding energy reaches about 100 meV, three times that of CdSe QDs. The authors propose core–shell structures, especially type-II ones, to weaken band-edge Coulomb interactions.
+- **[Kim et al., *Nano Energy* 2020](https://doi.org/10.1016/j.nanoen.2020.104985)** (Voznyy: 8th author) ✅ (OpenAlex has no abstract; the abstract comes from Semantic Scholar): the usual practice of replacing the long-chain ligands of CsPbI₃ QDs with formamidinium (FA) strips the hydrophobic protective layer and lets moisture in; with short, hydrophobic phenethylammonium (PEA) cations instead, infrared spectroscopy, ¹H NMR, and DFT calculations confirm that PEA binds only to the QD surface, leaving the QD size, all-inorganic composition, and dimensionality unchanged; the cells reach 14.1% efficiency and keep over 90% of their initial performance after 15 days in air.
 - Voznyy's own conference talk: a first-principles study of the exciton fine structure of CsPbBr₃ perovskite QDs [nanoGe 2021](https://doi.org/10.29363/nanoge.nfm.2021.168).
 
 ### 4.2 QD-in-perovskite heteroepitaxy

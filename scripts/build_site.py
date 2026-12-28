@@ -366,7 +366,7 @@ def build():
               "derivations": len(re.findall(r"^## \d+\.", (ROOT / "math/derivations.md").read_text(encoding="utf-8"), re.M)),
               "records": len(recs)}
     site = {"langs": list(LANGS), "chapters": meta, "anchors": anchors, "tags": tags, "repo": REPO, "counts": counts,
-            "snapshot": "2026-12-04", "openalex": "A5051815230"}
+            "snapshot": "2026-12-28", "openalex": "A5051815230"}
     (SITE / "site.json").write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # offline.js：直接双击 site/index.html（file://）时浏览器不许 fetch 本地文件，

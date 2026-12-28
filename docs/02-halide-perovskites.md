@@ -74,7 +74,7 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 - 低温（<150 °C）全溶液工艺，认证效率 **20.1%（0.049 cm²）** 和 **19.5%（1.1 cm²）**；
 - 效率 >20% 的器件在 1 sun、最大功率点连续工作 **500 h 保持 90%**（暗恢复后 97%）。
 
-### 2.4 其他缺陷工程（Voznyy 合著）
+### 2.4 其他缺陷工程与器件工艺（Voznyy 合著）
 
 | 策略 | 论文 | 要点 |
 |---|---|---|
@@ -85,6 +85,9 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 | 钙钛矿籽晶生长 | [Zhao, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-04029-7) ✅ | 籽晶既是 Cs 源又是成核中心；稳定效率 **21.5%**、Voc **1.13 V**、FF > 80%；1 sun 下 140 h 保持 60% |
 | 背接触原位钝化 | [Tan, *Adv. Mater.* 2019](https://doi.org/10.1002/adma.201807435) | 提升 Voc 与 FF |
 | 2D 超薄层封装锡铅晶粒 | [Wei, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.201907058) | 兼顾效率与稳定性 |
+| ALD 籽晶层置换成膜 | [Sutherland, *Adv. Mater.* 2014](https://doi.org/10.1002/adma.201403965) ✅ | 先用原子层沉积（ALD）长一层 PbS 籽晶，再依次置换成 PbI₂ 和 CH₃NH₃PbI₃，继承 ALD 的厚度控制与保形性；薄膜增益系数 3200 ± 830 cm⁻¹ |
+| 交联、远程掺杂的空穴提取接触 | [Xu, *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201505630) ✅ | 开发可聚合单体与交联工艺，避免交联时损伤下层钙钛矿；交联层与钙钛矿能带对齐，所需的自由载流子由器件顶部的高功函数金属氧化物层"远程掺杂"提供；同时提升稳定性、减小迟滞 |
+| 宽带隙 Br/Cl 混合钙钛矿 | [Comin, *J. Mater. Chem. C* 2015](https://doi.org/10.1039/c5tc01718a) ⚠️ | 宽带隙铅卤钙钛矿的结构、光学与电子性质；OpenAlex 的摘要只有一句：混合 Br/Cl 铅基钙钛矿薄膜的颜色可调。细节请以原文为准 |
 
 ---
 
@@ -112,6 +115,7 @@ Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n
 
 - **[Yuan et al., *Nat. Nanotechnol.* 2016 — Perovskite energy funnels for efficient light-emitting diodes](https://doi.org/10.1038/nnano.2016.110)**（引用 ~2400）：准二维薄膜中不同 $n$ 的域构成能量梯度，激发能逐级汇集到最小带隙的域发光（⚠️ 具体 EQE 数值见原文）。
 - **[Quan et al., *Nano Lett.* 2017 — Tailoring the Energy Landscape in Quasi-2D Halide Perovskites](https://doi.org/10.1021/acs.nanolett.7b00976)** ✅：调控组成，使能量转移**流向最低带隙的少数相，且快于被非辐射中心损失的速度**；在仅 **1.8 mW/cm²** 激发下 PLQY 达 **60%**（比值 0.3 cm²/mW，所需激发功率比先前最好结果低两个数量级）；绿光 LED EQE **7.4%**、亮度 **8400 cd/m²**。
+- **[Proppe et al., *JPCL* 2019 — Spectrally Resolved Ultrafast Exciton Transfer in Mixed Perovskite Quantum Wells](https://doi.org/10.1021/acs.jpclett.9b00018)**（Voznyy 第 3 作者）✅：用超快瞬态吸收和二维电子光谱追踪激发后最初几百飞秒：激子在 **150 fs** 内从强限域量子阱"漏"到弱限域量子阱，靠的是相邻量子阱之间强的光谱重叠和取向对齐；这种能量转移比电荷转移（数十至数百皮秒）快几个数量级。Förster 型阱间激子转移和自由载流子电荷转移的模拟都与实验一致，理论激子转移时间为数百飞秒（Förster 转移推导见 [`math/derivations.md#fret`](../math/derivations.md#fret)）。
 
 📘 漏斗效率的速率方程：设能量转移速率 $k_{\text{ET}}$，非辐射速率 $k_{\text{nr}}$，则到达发光域的比例
 
@@ -141,7 +145,8 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 - 手性准二维钙钛矿的自旋控制 [Long, *Nat. Photon.* 2018](https://doi.org/10.1038/s41566-018-0220-6)；
 - 层状钙钛矿中受限偶极取向极化率介导的量子限域 Stark 效应 [Walters, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06746-5)；
 - 线性电光调制 [Sun, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.202006368)、无金属钙钛矿电光调制 [Gao, *ACS AMI* 2021](https://doi.org/10.1021/acsami.1c03406)；
-- 降维钙钛矿边缘稳定 [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2)；准二维量子阱宽度分布控制 [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551)。
+- 降维钙钛矿边缘稳定 [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2)；准二维量子阱宽度分布控制 [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551)；
+- ⚠️ 大面积钙钛矿 LED 用的多功能分子修饰剂 [Wang, *Joule* 2020](https://doi.org/10.1016/j.joule.2020.07.002)（Voznyy 第 10 作者）：OpenAlex 没有摘要，这里只按标题概括。
 
 ---
 
@@ -153,6 +158,8 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 - **[Pan et al., *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201600784)** ✅：两步配体交换，用**卤素离子对配体**取代长链配体，提升绿/蓝 LED EQE。
 - **[Kim et al., *ACS AMI* 2015](https://doi.org/10.1021/acsami.5b09084)** ✅：发展溶液化学，实现钙钛矿纳米晶薄膜的一步离心浇铸，致密均匀并保持高亮度 PL。
 - 原位无机配体补充保持混合卤素 QD 固体带隙稳定 [Wang, *Adv. Mater.* 2022](https://doi.org/10.1002/adma.202200854)；钙钛矿 QD 嵌入钙钛矿基质的高亮稳定 LED [Liu, *JACS* 2021](https://doi.org/10.1021/jacs.1c02148)。
+- **[Castañeda et al., *ACS Nano* 2016](https://doi.org/10.1021/acsnano.6b03908)**（Voznyy 第 5 作者）✅：超快光谱显示铯铅卤钙钛矿 QD 中多激子之间的库仑作用异常强，双激子和三重子（trion）因此发光很弱，这可以解释早期钙钛矿 QD LED 效率低；强限域下双激子俄歇寿命与 QD 体积成线性关系，尺寸超过玻尔半径进入弱限域后变为亚线性（对照 [01 §3.6](01-colloidal-quantum-dots.md) 的 $\tau_{XX}\propto V$）；同体积下俄歇复合比 CdSe 快，双激子结合能最高约 100 meV，是 CdSe QD 的三倍。作者建议用核壳结构，特别是 II 型结构，削弱带边库仑作用。
+- **[Kim et al., *Nano Energy* 2020](https://doi.org/10.1016/j.nanoen.2020.104985)**（Voznyy 第 8 作者）✅（OpenAlex 无摘要，摘要取自 Semantic Scholar）：常规做法用甲脒（FA）取代 CsPbI₃ QD 的长链配体，会去掉疏水保护层，让水汽进入；改用短链且疏水的苯乙铵（PEA）阳离子，红外光谱、¹H NMR 和 DFT 计算证实 PEA 只结合在 QD 表面，QD 的尺寸、全无机组成和维度都不变；电池效率 14.1%，在大气中放置 15 天后仍保持 90% 以上的初始性能。
 - Voznyy 个人会议报告：CsPbBr₃ 钙钛矿 QD 激子精细结构的第一性原理研究 [nanoGe 2021](https://doi.org/10.29363/nanoge.nfm.2021.168)。
 
 ### 4.2 QD-in-perovskite 异质外延

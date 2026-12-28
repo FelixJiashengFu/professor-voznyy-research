@@ -274,6 +274,7 @@
   "bio-s5": "bio",
   "bio-s6": "bio",
   "bio-s7": "bio",
+  "bio-s8": "bio",
   "qd-s1": "qd",
   "qd-s2": "qd",
   "qd-s3": "qd",
@@ -479,8 +480,8 @@
  "counts": {
   "glossary": 79,
   "derivations": 14,
-  "records": 284
+  "records": 285
  },
- "snapshot": "2026-12-04",
+ "snapshot": "2026-12-28",
  "openalex": "A5051815230"
 }

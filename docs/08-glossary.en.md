@@ -70,7 +70,7 @@
 | 枝晶 | Dendrite | Needle-like structure formed by nonuniform deposition on a metal anode | 05 |
 | 带隙弯曲参数 | Bowing parameter | Deviation of an alloy's bandgap from linear interpolation | [06](06-early-work.md) |
 | 虚晶近似 | Virtual crystal approximation (VCA) | Represents an alloy by an averaged potential | 06 |
-| 自组装单层 | Self-assembled monolayer (SAM) | Ordered monolayer that molecules form spontaneously on a surface | 06 |
+| 自组装单层 | Self-assembled monolayer (SAM) | Ordered monolayer that molecules form spontaneously on a surface | 01, 06 |
 | 吸附原子 | Adatom | A single extra atom on a surface (e.g., an Au adatom) | 06 |
 | 锯齿边 | Zigzag edge | An edge configuration of graphene that hosts zero-energy edge states | 06 |
 | 密度泛函理论 | Density functional theory (DFT) | First-principles method that uses the electron density as its basic variable | [07](07-dft-and-methods.md) |
