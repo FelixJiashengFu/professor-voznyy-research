@@ -88,6 +88,14 @@ $$\mu_{\mathrm{MA}} + \mu_{\mathrm{Pb}} + 3\mu_{\mathrm{I}} = \Delta H_f(\mathrm
 | ALD 籽晶层置换成膜 | [Sutherland, *Adv. Mater.* 2014](https://doi.org/10.1002/adma.201403965) ✅ | 先用原子层沉积（ALD）长一层 PbS 籽晶，再依次置换成 PbI₂ 和 CH₃NH₃PbI₃，继承 ALD 的厚度控制与保形性；薄膜增益系数 3200 ± 830 cm⁻¹ |
 | 交联、远程掺杂的空穴提取接触 | [Xu, *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201505630) ✅ | 开发可聚合单体与交联工艺，避免交联时损伤下层钙钛矿；交联层与钙钛矿能带对齐，所需的自由载流子由器件顶部的高功函数金属氧化物层"远程掺杂"提供；同时提升稳定性、减小迟滞 |
 | 宽带隙 Br/Cl 混合钙钛矿 | [Comin, *J. Mater. Chem. C* 2015](https://doi.org/10.1039/c5tc01718a) ⚠️ | 宽带隙铅卤钙钛矿的结构、光学与电子性质；OpenAlex 的摘要只有一句：混合 Br/Cl 铅基钙钛矿薄膜的颜色可调。细节请以原文为准 |
+| 锚定配体实现 B 位掺杂 | [Yang, *JACS* 2019](https://doi.org/10.1021/jacs.9b02565) ✅ | B 位阳离子的空位扩散活化能远高于 A、X 位，掺杂慢、比例低；设计锚定在钙钛矿表面的金属羧酸盐溶液，室温下快速掺入同价和异价阳离子（Sn²⁺、Zn²⁺、Bi³⁺）；降维钙钛矿 1 min 内完成，三维结构中只发生表面吸附；作者用铵的抽出与表面离子对取代来解释 |
+
+无序与输运（均为 Voznyy 合著）：
+
+- [Ashhab et al., *Sci. Rep.* 2017](https://doi.org/10.1038/s41598-017-09442-4)（Voznyy 第 2 作者）✅：在铅卤钙钛矿的紧束缚模型中加入格点能量无序，用逆参与比衡量本征态的空间扩展：无序增强时本征态趋向局域化（可能存在相变），但钙钛矿实际的无序程度落在高度离域的区间，这与它尽管存在固有无序、输运性能仍然很好相符；混合卤素材料的电子态比纯卤素材料更局域，不容易形成扩展的成键态，因此对卤素混合不利。
+- [Gong et al., *Nat. Commun.* 2019](https://doi.org/10.1038/s41467-019-09538-7) ✅：文献中钙钛矿单晶的扩散长度从 3 μm 到 3 mm 不等。作者在单晶中外延掺入浓度不同的猝灭剂，测量激发态寿命随猝灭剂间距的变化，从而无接触地得到迁移率和扩散长度，避开了接触电阻和高电场的影响；不同猝灭剂浓度给出自洽的结果（相差在 ±6% 以内），扩散长度为 2.6 μm ± 0.1 μm。
+
+📘 逆参与比 $\mathrm{IPR} = \sum_i |\psi_i|^4$（波函数已归一化）：均匀离域在 $N$ 个格点上时 $\mathrm{IPR} = 1/N$，完全局域在一个格点上时等于 1。
 
 ---
 
@@ -116,6 +124,7 @@ Ruddlesden–Popper 准二维钙钛矿 $\mathrm{L}_2\mathrm{A}_{n-1}\mathrm{B}_n
 - **[Yuan et al., *Nat. Nanotechnol.* 2016 — Perovskite energy funnels for efficient light-emitting diodes](https://doi.org/10.1038/nnano.2016.110)**（引用 ~2400）：准二维薄膜中不同 $n$ 的域构成能量梯度，激发能逐级汇集到最小带隙的域发光（⚠️ 具体 EQE 数值见原文）。
 - **[Quan et al., *Nano Lett.* 2017 — Tailoring the Energy Landscape in Quasi-2D Halide Perovskites](https://doi.org/10.1021/acs.nanolett.7b00976)** ✅：调控组成，使能量转移**流向最低带隙的少数相，且快于被非辐射中心损失的速度**；在仅 **1.8 mW/cm²** 激发下 PLQY 达 **60%**（比值 0.3 cm²/mW，所需激发功率比先前最好结果低两个数量级）；绿光 LED EQE **7.4%**、亮度 **8400 cd/m²**。
 - **[Proppe et al., *JPCL* 2019 — Spectrally Resolved Ultrafast Exciton Transfer in Mixed Perovskite Quantum Wells](https://doi.org/10.1021/acs.jpclett.9b00018)**（Voznyy 第 3 作者）✅：用超快瞬态吸收和二维电子光谱追踪激发后最初几百飞秒：激子在 **150 fs** 内从强限域量子阱"漏"到弱限域量子阱，靠的是相邻量子阱之间强的光谱重叠和取向对齐；这种能量转移比电荷转移（数十至数百皮秒）快几个数量级。Förster 型阱间激子转移和自由载流子电荷转移的模拟都与实验一致，理论激子转移时间为数百飞秒（Förster 转移推导见 [`math/derivations.md#fret`](../math/derivations.md#fret)）。
+- **[Elkins et al., *JPCL* 2017 — Biexciton Resonances Reveal Exciton Localization in Stacked Perovskite Quantum Wells](https://doi.org/10.1021/acs.jpclett.7b01621)** ✅：用双量子相干光谱研究准二维 MAₙ₋₁PbₙX₃ₙ₊₁ 中多激子态的形成与局域：在限域最强的畴之间存在阱间的双激子激发态，说明尽管电子/空穴杂化很弱，四体库仑作用仍把相邻量子阱电子耦合起来；与无机半导体量子阱相反，阱越厚退相干时间下降越快，说明低维钙钛矿中激子的离域不受结构不均匀性限制。
 
 📘 漏斗效率的速率方程：设能量转移速率 $k_{\text{ET}}$，非辐射速率 $k_{\text{nr}}$，则到达发光域的比例
 
@@ -141,12 +150,15 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 
 📘 混合卤素（Br/Cl）蓝光材料在光照/电场下发生**卤素分相（Hoke 效应）**，富 Br 区带隙更小，发射红移。这是为什么上表很多工作改用**量子限域**而不是**组分**来调蓝。
 
+另一条加宽带隙的路线是**八面体畸变**：[Wang et al., *JPCL* 2020](https://doi.org/10.1021/acs.jpclett.0c02909) ✅ 合成 (4-Y-C₆H₄CH₂NH₃)₂PbI₄（Y = H、F、Cl、Br、I），再把卤素换成 –CF₃ 基团；CF₃ 取代的材料带隙比卤素取代的大约 0.16 eV，发蓝光。XRD 与 DFT 表明，蓝移来自 PbI₄²⁻ 八面体的角度畸变，根源是相对排列的间隔阳离子上三氟甲基之间的排斥。这条路线不依赖混合卤素，也就没有上面说的分相问题。
+
 ### 3.5 其他功能
 - 手性准二维钙钛矿的自旋控制 [Long, *Nat. Photon.* 2018](https://doi.org/10.1038/s41566-018-0220-6)；
 - 层状钙钛矿中受限偶极取向极化率介导的量子限域 Stark 效应 [Walters, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06746-5)；
 - 线性电光调制 [Sun, *Adv. Mater.* 2020](https://doi.org/10.1002/adma.202006368)、无金属钙钛矿电光调制 [Gao, *ACS AMI* 2021](https://doi.org/10.1021/acsami.1c03406)；
 - 降维钙钛矿边缘稳定 [Quan, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13944-2)；准二维量子阱宽度分布控制 [Proppe, *JACS* 2018](https://doi.org/10.1021/jacs.7b12551)；
-- ⚠️ 大面积钙钛矿 LED 用的多功能分子修饰剂 [Wang, *Joule* 2020](https://doi.org/10.1016/j.joule.2020.07.002)（Voznyy 第 10 作者）：OpenAlex 没有摘要，这里只按标题概括。
+- ⚠️ 大面积钙钛矿 LED 用的多功能分子修饰剂 [Wang, *Joule* 2020](https://doi.org/10.1016/j.joule.2020.07.002)（Voznyy 第 10 作者）：OpenAlex 没有摘要，这里只按标题概括；
+- ⚠️ 介绍准二维钙钛矿高效太阳能电池与 LED 的短文 [Quan, *SPIE Newsroom* 2016](https://doi.org/10.1117/2.1201608.006639)（Voznyy 第 4 作者）：没有可用摘要，只列标题。
 
 ---
 
@@ -167,6 +179,12 @@ $$\frac{dn}{dt} = G - An - Bn^2 - Cn^3,\qquad \text{PLQY}(n) = \frac{Bn}{A + Bn 
 **[Ning et al., *Nature* 2015 — Quantum-dot-in-perovskite solids](https://doi.org/10.1038/nature14563)**：PbS QD 与 MAPbI₃ 晶格匹配，可外延嵌入钙钛矿基质，结合了 QD 的红外吸收/发射与钙钛矿的优异输运（⚠️ 具体数据见原文）。后续：钙钛矿壳层 [Yang, *Nano Lett.* 2015](https://doi.org/10.1021/acs.nanolett.5b03271)、绿色钙钛矿纳米晶嵌入固态晶体基质 [Quan, *Adv. Mater.* 2017](https://doi.org/10.1002/adma.201605945)、层状钙钛矿中 QD 近红外 LED [Gao, *Nat. Photon.* 2020](https://doi.org/10.1038/s41566-019-0577-1)、QD-in-perovskite 场发射 [García de Arquer, *Nat. Commun.* 2017](https://doi.org/10.1038/ncomms14757)。
 
 📘 外延条件：晶格失配 $f = (a_{\text{QD}} - a_{\text{host}})/a_{\text{host}}$ 需足够小（PbS 岩盐 $a=5.94$ Å，与 MAPbI₃ 赝立方 $a\approx6.3$ Å 的 Pb–Pb 距离相近），并需晶面取向匹配。
+
+后续工作（均为 Voznyy 合著）：
+
+- [Yang et al., *ACS Photonics* 2017](https://doi.org/10.1021/acsphotonics.6b00865)（Voznyy 第 2 作者）✅：第一代 dot-in-perovskite LED 的三维钙钛矿基质在实际工作电压下不稳定；改用**二维钙钛矿**作基质，在 QD 配体交换时原位进行烷基铵/烷基胺取代，实现二维钙钛矿钝化。一步成膜即可得到 40 nm 厚的活性层（比多步法的第一代薄 7 倍以上），粗糙度从 31 nm 降到 3 nm；最佳器件 EQE 峰值 >2%，辐亮度约 1 W sr⁻¹ m⁻²，击穿电压提高到 7.5 V，材料用量减少 10 倍。
+- [Yang et al., *JACS* 2015](https://doi.org/10.1021/jacs.5b10641)（Voznyy 第 3 作者）✅：用钙钛矿表面配体调控 PbSe QD 的定向排列与熔合，在温和温度下形成 PbSe 纳米线：先做钙钛矿配体交换钝化，再用丁胺原位做铵/胺取代，使 QD 被丁基铵碘化铅包覆，进而在二维钙钛矿基质中形成 PbSe 纳米线超晶格；相邻纳米线的平均间距与单原子层二维钙钛矿的厚度吻合。
+- ⚠️ 2021 年 Yu-Hao Deng 在 *Nature* 发表 Matters Arising "Perovskite decomposition and missing crystal planes in HRTEM"，原作者的回复见 [Ning et al., *Nature* 2021](https://doi.org/10.1038/s41586-021-03424-3)（Voznyy 第 6 作者）。两篇都没有摘要；评论引用的唯一一篇 *Nature* 论文是上面的 Ning 2015，被质疑的应是这篇（这是推断），争论的具体内容请读原文。
 
 ### 4.3 黑相 CsPbI₃ 的稳定化（Voznyy 独立课题组）
 
