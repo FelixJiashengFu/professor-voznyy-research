@@ -20,6 +20,8 @@
 | 2008–2011 | 博士后 | 加拿大国家研究委员会 NRC 微结构科学研究所 Quantum Theory Group |
 | 2005–2008 | 博士后 | 舍布鲁克大学 ECE Quantum Semiconductors & Nanotechnology Group |
 
+注：2026 年的两个外部页面（McMaster 大学讲座页和 [OVIN 研究者页](https://www.ovinhub.ca/researchers/oleksandr-voznyy/)）仍称他为助理教授，可能沿用了旧简介；职称以 CV 为准。
+
 他同时是多伦多大学化学系研究生导师（[化学系个人页](https://chemistry.utoronto.ca/people/directories/all-faculty/oleksandr-voznyy)），领导 UTSC 的 **Clean Energy Lab**（[U of T News](https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently)）。
 
 ## CV 中的研究概述 · Research summary (as listed)
@@ -40,6 +42,12 @@
 - 2021– Wiley *Applied AI Letters* 副主编
 - 2022–2023 多伦多大学 Climate Positive Energy Initiative 学术副研究主任
 - 分会联合组织：NanoGe "AI for nanomaterials"（巴塞罗那，2024）；加拿大化学大会"理论指导的能源材料发现"（卡尔加里，2022）；NanoGe "钙钛矿量子点：合成、性质与应用"（线上，2020）
+
+## 公开报告 · Talks
+
+CV 没有列出邀请报告（见 [09 来源与方法](09-sources-and-methodology.md)），这里只收能在公开页面核实的：
+
+- 2026-03-06 McMaster 大学 Brockhouse 材料研究所研讨会：*What AI can and cannot do for materials discovery?*（现场 ABB 102，同时经 Echo360 线上播出；[活动页](https://brockhouse.mcmaster.ca/events/what-ai-can-and-cannot-do-for-materials-discovery/)）。内容概要见 [04 机器学习](04-machine-learning-materials.md) §10。
 
 ## 教学 · Teaching
 

@@ -20,6 +20,8 @@
 | 2008–2011 | Постдокторант | Національна дослідницька рада Канади (NRC), Інститут мікроструктурних наук, Quantum Theory Group |
 | 2005–2008 | Постдокторант | Університет Шербрука (Université de Sherbrooke), кафедра ECE, Quantum Semiconductors & Nanotechnology Group |
 
+Примітка: дві зовнішні сторінки 2026 року (сторінка доповіді в Університеті Макмастера та [сторінка дослідника на сайті OVIN](https://www.ovinhub.ca/researchers/oleksandr-voznyy/)) досі називають його асистент-професором — імовірно, за старою біографічною довідкою; посаду слід визначати за CV.
+
 Водночас він є науковим керівником аспірантів кафедри хімії Торонтського університету ([персональна сторінка на сайті кафедри хімії](https://chemistry.utoronto.ca/people/directories/all-faculty/oleksandr-voznyy)) і очолює в UTSC лабораторію **Clean Energy Lab** ([U of T News](https://www.utoronto.ca/news/ai-used-discover-clean-energy-materials-faster-and-more-efficiently)).
 
 ## Напрями досліджень (за CV)
@@ -40,6 +42,12 @@
 - 2021– асоційований редактор журналу *Applied AI Letters* (Wiley)
 - 2022–2023 заступник наукового директора з досліджень ініціативи Climate Positive Energy Initiative Торонтського університету
 - Співорганізатор секцій: NanoGe, «AI for nanomaterials» (Барселона, 2024); Канадська хімічна конференція, «Theory guided discovery of energy materials» (Калгарі, 2022); NanoGe, «Perovskite quantum dots: syntheses, properties and applications» (онлайн, 2020)
+
+## Доповіді
+
+CV не містить переліку запрошених доповідей (див. [09 Джерела та методологія](09-sources-and-methodology.md)), тому тут зібрано лише ті, які можна перевірити на загальнодоступних сторінках:
+
+- 2026-03-06, семінар Brockhouse Institute for Materials Research в Університеті Макмастера (McMaster University): *What AI can and cannot do for materials discovery?* (наживо в аудиторії ABB 102, з онлайн-трансляцією через Echo360; [сторінка події](https://brockhouse.mcmaster.ca/events/what-ai-can-and-cannot-do-for-materials-discovery/)). Стислий зміст див. у [04 Машинне навчання](04-machine-learning-materials.md), §10.
 
 ## Викладання
 

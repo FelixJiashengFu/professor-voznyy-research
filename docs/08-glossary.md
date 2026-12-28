@@ -70,7 +70,7 @@
 | 枝晶 | Dendrite | 金属负极不均匀沉积形成的针状结构 | 05 |
 | 带隙弯曲参数 | Bowing parameter | 合金带隙对线性插值的偏离 | [06](06-early-work.md) |
 | 虚晶近似 | Virtual crystal approximation (VCA) | 用平均势表示合金 | 06 |
-| 自组装单层 | Self-assembled monolayer (SAM) | 分子在表面自发形成的有序单层 | 06 |
+| 自组装单层 | Self-assembled monolayer (SAM) | 分子在表面自发形成的有序单层 | 01, 06 |
 | 吸附原子 | Adatom | 表面上额外的单个原子（如 Au adatom） | 06 |
 | 锯齿边 | Zigzag edge | 石墨烯的一种边缘构型，有零能边缘态 | 06 |
 | 密度泛函理论 | Density functional theory (DFT) | 以电子密度为基本变量的第一性原理方法 | [07](07-dft-and-methods.md) |

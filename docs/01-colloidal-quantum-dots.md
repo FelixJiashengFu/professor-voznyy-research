@@ -16,6 +16,8 @@ Voznyy 在 2011–2018 年任职于 Ted Sargent 的 Nanomaterials for Energy 组
 
 但纳米晶的比表面积巨大（3 nm PbS 中约 1/3 原子在表面），**表面决定一切**：未钝化的悬挂键或错误的表面化学计量会在带隙中产生"陷阱态"，导致非辐射复合、开路电压损失和迁移率下降。
 
+这一领域前 25 年的里程碑（合成与组装、光学与电学性质、材料加工、光电应用）见综述 [Kim, Voznyy, Zhitomirsky & Sargent, *Adv. Mater.* 2013](https://doi.org/10.1002/adma.201301947)（Voznyy 第 2 作者，引用 >500）✅。
+
 ---
 
 ## 2. 化学原理 · Chemistry principles
@@ -51,6 +53,10 @@ PbS、CdSe 纳米晶通常是**富金属**的（例如 Pb:S > 1），多出的�
 - 📘 卤素离子半径小，能钻进有机长链配体无法到达的表面位点（例如 PbS 的(111)/(100)晶面之间的沟槽），与 Pb 形成稳定 Pb–X 键。
 - ⚠️ 代表工作 [Ip et al., *Nat. Nanotechnol.* 2012](https://doi.org/10.1038/nnano.2012.127)（Voznyy 第 4 作者，引用 >1400）提出"混合钝化"：先用卤化物（Cl⁻）在溶液中钝化，再用短有机配体做固态交换，降低陷阱密度。具体效率数字请查原文。
 - 同期配套工作：溶液相卤素钝化的全无机 CQD 光伏 [Ning et al., *Adv. Mater.* 2012](https://doi.org/10.1002/adma.201202942)；空气稳定 n 型 CQD 固体 [Ning et al., *Nat. Mater.* 2014](https://doi.org/10.1038/nmat4007)；分子卤化物钝化 [Lan et al., *Adv. Mater.* 2015](https://doi.org/10.1002/adma.201503657)；溶剂极性调控卤素钝化获 10.6% 认证效率 [Lan et al., *Nano Lett.* 2016](https://doi.org/10.1021/acs.nanolett.6b01957)（✅ 效率数字取自标题）。
+- **卤化物同时钝化与 n 型掺杂** [Zhitomirsky et al., *Adv. Mater.* 2012](https://doi.org/10.1002/adma.201202825) ✅：在惰性气氛中做可控的卤化物处理，卤素离子既钝化表面，又**取代表面的硫族位点**使薄膜成为 n 型；迁移率 0.1 cm² V⁻¹ s⁻¹，多数电子浓度可在 $10^{16}$–$10^{18}$ cm⁻³ 之间系统调节。这正是 §3.2 "电荷-轨道平衡"模型要解释的现象。
+- **拟卤素** [Sun et al., *Adv. Mater.* 2017](https://doi.org/10.1002/adma.201700749)（Voznyy 第 2 作者）✅：拟卤素是卤素的多原子类似物，能像卤素一样与 QD 表面强结合并取代卤素原子；用硫氰酸根（SCN⁻）做混合钝化，场效应晶体管测得的陷阱态密度降到对照的四分之一，载流子输运距离变长，因而能做出当时最厚的 CQD 吸收层，激子峰处 EQE 达 80%。
+- **按晶面分别钝化** [Kim et al., *Adv. Mater.* 2019](https://doi.org/10.1002/adma.201805580) ✅：大尺寸（窄带隙、红外）CQD 会露出小尺寸 QD 上没有的非极性 (100) 晶面，小 QD 的表面化学因此不能照搬；用不同的阳离子和阴离子分别钝化 (100) 与 (111) 晶面，胶体稳定性和 PLQY 都提高，Stokes 位移降至约 47 meV、Urbach 尾约 29 meV（对照 §3.5），红外光伏效率比对照提高约 50%，激子峰处 EQE 约 70%。
+- **红外 CQD 的配体选择** [Ip et al., *ACS Nano* 2015](https://doi.org/10.1021/acsnano.5b02164)（Voznyy 第 4 作者）✅：先用细致平衡模型找出最适合给硅、薄膜和溶液加工电池"补吸红外"的 CQD 带隙（激子峰 1.3 μm）；计算研究表明，这种尺寸需要与 0.95 μm 带隙 PbS 不同的配体方案：只有在溶液相使用短链溴硫醇，才能防止后续固态处理中 QD 熔合，同时保留较高的价带边态密度以利空穴输运。所得电池是当时带隙低于 1 eV 的溶液加工材料中 AM1.5 效率最高的。
 
 ---
 
@@ -129,6 +135,7 @@ $$\Delta V_{oc} \approx \frac{\sigma^2}{2 k_B T\, q}$$
 - **[Voznyy et al., *J. Phys. Chem. C* 2016 — Magic-Size CdSe Clusters with Complementary Passivation](https://doi.org/10.1021/acs.jpcc.5b10908)** ✅：对约 1.5 nm 的四面体 CdSe 魔数团簇（羧基 + 胺配体）做 DFT：配体堆积极为致密，**每个悬挂键都被覆盖**；Z 型金属羧酸盐的结合强烈依赖过量胺；计算得到的 Cd₃₅Se₂₀ 吸收谱与实验吻合，并分辨出第一激子峰的 **0.2 eV 自旋–轨道劈裂**。
 - 亚纳米 Cd₁₄Se₁₃ 团簇结构 [Bootharaju et al., *Chem* 2022](https://doi.org/10.1016/j.chempr.2022.06.025)。
 - 抑制俄歇复合：原子尺度设计 CdSe/CdS 核壳 [Jain et al., *Nano Lett.* 2016](https://doi.org/10.1021/acs.nanolett.6b03059)；小带阶钙钛矿壳延长俄歇寿命 [Quintero-Bermudez et al., *ACS Nano* 2017](https://doi.org/10.1021/acsnano.7b06363)；梯度合金化 InAs/CdSe/CdS [Sagar et al., *Chem. Mater.* 2020](https://doi.org/10.1021/acs.chemmater.0c01788)。
+- ⚠️ 晶体结构层面：铅硫族化物胶体 QD 中的晶体对称性破缺与空位 [Bertolotti et al., *Nat. Mater.* 2016](https://doi.org/10.1038/nmat4661)（Voznyy 第 7 作者，引用约 150）。OpenAlex 没有这篇的摘要，核对时出版社页面也暂时无法访问，这里只按标题概括，方法与结论请以原文为准。
 
 📘 俄歇复合：体相速率 $R_{\text{Auger}} = C\,n^3$；在 QD 中双激子俄歇寿命近似与体积成正比 $\tau_{XX}\propto V$（"通用体积标度"）。软化限域势（梯度合金、小带阶壳）可降低动量守恒的弛豫，从而减慢俄歇过程。
 
@@ -163,6 +170,14 @@ Shockley–Queisser 极限（推导见 [`math/derivations.md#sq`](../math/deriva
 
 器件架构演进（均为 Voznyy 合著）：耗尽异质结 → 梯度掺杂 [Ning 2013](https://doi.org/10.1002/adma.201204502) → n 型墨水 [Ning, *ACS Nano* 2014](https://doi.org/10.1021/nn503569p) → 双面结 [Liu, *Adv. Mater.* 2016](https://doi.org/10.1002/adma.201506213) → 体同质结 [Choi, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-019-13437-2) → 正交墨水多层器件 [Lee, *Nat. Commun.* 2020](https://doi.org/10.1038/s41467-020-18655-7)；红外/串联：混合 QD 电池 [Yang, *Nat. Commun.* 2017](https://doi.org/10.1038/s41467-017-01362-1)、多带隙 QD 集合 [Sun, *Nat. Commun.* 2018](https://doi.org/10.1038/s41467-018-06342-7)、钙钛矿/CQD 串联 [Manekkathodi, *J. Mater. Chem. A* 2019](https://doi.org/10.1039/c9ta11462a)、热光伏 [Kiani, *ACS Energy Lett.* 2016](https://doi.org/10.1021/acsenergylett.6b00314)。
 
+界面、传输层与制造（均为 Voznyy 合著）：
+
+- **牢固的自组装单层** [Kim et al., *Nano Lett.* 2015](https://doi.org/10.1021/acs.nanolett.5b03677) ✅：自组装单层（SAM）可以局部改变界面能级，但必须经受住后续制备 CQD 固体所需的各种溶剂和配体处理。作者在无水环境中沉积并牢固锚定芳香族 SAM（R-SAM），再按 QD 量子限域电子能级调节整流界面的能级对齐，得到当时 CQD 光伏的纪录效率 10.7%，重复性也优于对照。
+- **氯钝化 ZnO 电子传输层** [Choi et al., *Adv. Mater.* 2017](https://doi.org/10.1002/adma.201702350)（OpenAlex 标注 Voznyy 为通讯作者之一）✅：最好的 CQD 电池用 ZnO 作电子传输层，但 ZnO 的表面缺陷和不利的能带对齐限制了器件；用可溶于有机溶剂的氯盐处理预先合成的 ZnO 纳米颗粒，表面陷阱密度下降、能带对齐改善，电荷提取更好，最佳效率 11.6%，平均 11.4 ± 0.2%。
+- **在潮湿空气中制造** [Kirmani et al., *Adv. Mater.* 2018](https://doi.org/10.1002/adma.201801661) ✅：潮湿环境会阻碍空穴传输层在大气制备中需要的氧掺杂，从而压低效率；加入一步简单的氧掺杂后，不受季节湿度影响，可在高湿度下以工业可行的速度印刷出 PCE > 10% 的电池，墨水用量只是常规的一小部分，器件在空气中稳定一年以上。
+- **一步涂布的 QD 墨水** [Fischer et al., *Adv. Mater.* 2013](https://doi.org/10.1002/adma.201302147) ✅：在溶液相把配体交换成与输运兼容的短链配体，得到分散在二甲亚砜中、1-硫代甘油封端的 PbS QD（PLQY 24%），可以无损失地单步大面积涂布；原理验证电池效率 2.1%。
+- ⚠️ **CQD/有机杂化电池** [Baek et al., *Nat. Energy* 2019](https://doi.org/10.1038/s41560-019-0492-1)（Voznyy 第 6 作者）：OpenAlex 没有摘要。按标题，近红外敏化小分子在 CQD 与有机材料组成的杂化电池中起中介作用；数据请以原文为准。
+
 ### 4.3 发光：LED 与激光 📘
 
 LED 外量子效率分解：
@@ -170,6 +185,9 @@ LED 外量子效率分解：
 $$\text{EQE} = \gamma_{\text{balance}} \times \eta_{\text{rad}} \times \chi_{\text{spin}} \times \eta_{\text{out}}$$
 
 激光：受激发射需要粒子数反转。对于 $g$ 重简并的带边态，阈值要求平均每个 QD 激子数 $\langle N\rangle > g/2$；PbS 带边 8 重简并（含自旋、4 个 L 谷）→ $\langle N\rangle > 4$，而俄歇复合会在 ~100 ps 内消耗多激子，这正是 CQD 激光难的原因。相关：微秒持续激光 [Adachi, *Nat. Commun.* 2015](https://doi.org/10.1038/ncomms9694)；**晶面选择外延实现 CQD 固体连续波激光** [Fan et al., *Nature* 2017](https://doi.org/10.1038/nature21424)；氯化实现高亮 CQD LED [Li, *Nat. Photon.* 2018](https://doi.org/10.1038/s41566-018-0105-8)；高效近红外 QD LED [Gong, *Nat. Photon.* 2016](https://doi.org/10.1038/nphoton.2016.11)；**偶极-偶极作用辅助 QD 自组装获高效 LED** [Xu et al., *Nat. Photon.* 2024](https://doi.org/10.1038/s41566-023-01344-4)。
+
+- **发射可连续调节的纳米片 LED** [Fan et al., *Nano Lett.* 2015](https://doi.org/10.1021/acs.nanolett.5b01233) ✅：胶体纳米片（准二维量子阱）的 PL 线宽约 10 nm，是已知最窄的，但发射波长只能随原子层厚度离散变化。把 CdSe 纳米片与 CdS 合金化，就能在保持原子级厚度控制的同时连续调节发射；LED 的开启电压低于带隙（发射 2.4 eV 的器件 2.1 V 开启），电致发光半高宽约 12.5 nm，是当时胶体半导体 LED 中最窄的。
+- **偏振可控的 QD-等离激元激光** [Guan et al., *ACS Nano* 2020](https://doi.org/10.1021/acsnano.9b09466) ✅：在 Ag 纳米颗粒晶格上共形涂覆 CdSe-CdS 核壳 QD 薄膜，形成波导-表面晶格共振（W-SLR）杂化模式；这些模式在非零波矢处的边带带来定向激光，偏振是径向还是角向由 QD 膜厚决定。
 
 ### 4.4 红外光电探测器（III–V 与无重金属 QD）📘
 
@@ -184,8 +202,20 @@ $$\mathcal{R} = \text{EQE}\frac{q\lambda}{hc},\qquad D^* = \frac{\mathcal{R}\sqr
 - 卤化锌实现高单分散 Ag₂Te QD [Yuan et al., *Nano Energy* 2025](https://doi.org/10.1016/j.nanoen.2025.111026)
 - 极性晶面正交钝化 InSb QD SWIR 探测器 [Hu et al., *Adv. Mater.* 2026](https://doi.org/10.1002/adma.75563)
 - Voznyy 个人会议报告：改善 In 基 III–V QD 单分散性与去氧化 [MATSUS 2025](https://doi.org/10.29363/nanoge.matsusspring.2025.523)
+- 可逆溶解得到单分散 InSb QD [Dinic et al., *JACS* 2026](https://doi.org/10.1021/jacs.6c18284)（详见下文）
 
 📘 III–V QD 的难点：共价性强（In–Sb/As 键），前驱体反应活性高、成核与生长难以分离；表面易氧化形成 In₂O₃ 等氧化层（陷阱）；极性晶面 (111)In 与 (111)Sb 需要不同的钝化策略（"正交钝化"）。
+
+**[Dinic et al., *JACS* 2026 — Reversible Dissolution of Covalent III–V Nanocrystals Enables Monodisperse InSb Quantum Dots](https://doi.org/10.1021/jacs.6c18284)**（2026-12-07 在线发表，Voznyy 第 5 作者）✅ 正面回应了上面"成核与生长难以分离"的难点：
+
+- 一般认为 III–V 的共价键很牢、生长不可逆，所以通常不考虑有"溶解"参与的成核-生长模型；本文发现，**过量的 In 基 Z 型配体会充当化学刻蚀剂**，增大临界核尺寸、减少成核数目；
+- 单体因此集中到更少的生长位点上，不必升高温度就能长出更大的 QD；
+- 以吸光度作为颗粒浓度的代理量，作者观察到单体耗尽；在存在溶解的情况下，单体耗尽会引发 **Ostwald 熟化**，这是持续成核和颗粒聚并之外导致多分散的另一种机制；
+- 提高前驱体溶液中 InCl₃ 的浓度，可以继续长大而不进入 Ostwald 熟化区，在 245 °C 的生长温度下得到带隙对应约 1400 nm 的高单分散 InSb CQD。
+
+📘 用 §4.5 的经典成核理论看，$r^* = 2\gamma V_m/(k_BT\ln S)$：刻蚀降低溶液的有效过饱和度 $S$，$r^*$ 变大、成核势垒升高，成核数目随之减少。这只是对上述机制的示意性解读（⚠️ 推断，摘要中没有这个公式）；推导见 [`math/derivations.md#nucleation`](../math/derivations.md#nucleation)。
+
+CQD 也能做气体传感器：[Liu et al., *Adv. Mater.* 2014](https://doi.org/10.1002/adma.201304366)（Voznyy 第 3 作者）✅ 在纸基底上用溶液法制备 PbS CQD 的柔性 NO₂ 传感器，室温下灵敏度高、响应快且可完全恢复；作者将其归因于去除表面配体后气体分子容易接触 QD 表面，以及 NO₂ 与 PbS CQD 之间合适的结合能。
 
 ### 4.5 机器学习指导合成 · ML-guided synthesis
 
