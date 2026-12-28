@@ -30,8 +30,13 @@
 </tr>
 <tr>
 <td data-l="来源"><span class="lab">来源</span>Semantic Scholar API</td>
-<td data-l="用途"><span class="lab">用途</span>OpenAlex 缺摘要时的补充来源（目前只用于 1 篇：Kim et al., <em>Nano Energy</em> 2020）</td>
+<td data-l="用途"><span class="lab">用途</span>OpenAlex 缺摘要时的补充来源（目前用于 2 篇：Kim et al., <em>Nano Energy</em> 2020；Zhao et al., <em>Nano Energy</em> 2019）</td>
 <td data-l="链接"><span class="lab">链接</span><code>https://api.semanticscholar.org/graph/v1/paper/DOI:…</code></td>
+</tr>
+<tr>
+<td data-l="来源"><span class="lab">来源</span>Crossref API</td>
+<td data-l="用途"><span class="lab">用途</span>核对记录类型（发现 1 条勘误）；补充 1 篇会议论文的摘要（Voznyy &amp; Dubowski, <em>MRS Proc.</em> 2006）</td>
+<td data-l="链接"><span class="lab">链接</span><code>https://api.crossref.org/works/DOI</code></td>
 </tr>
 <tr>
 <td data-l="来源"><span class="lab">来源</span>Lawson Climate Institute 项目页</td>
@@ -43,10 +48,10 @@
 <p>其他检索到但未深入使用的公开页面：<a href="https://utsc.utoronto.ca/physsci/node/700" target="_blank" rel="noopener">UTSC 个人页</a>、<a href="https://discover.research.utoronto.ca/24655-oleksandr-voznyy" target="_blank" rel="noopener">U of T Discover Research</a>、<a href="https://acceleration.utoronto.ca/researcher/oleksandr-voznyy" target="_blank" rel="noopener">Acceleration Consortium 研究者页</a>、<a href="https://lci.utoronto.ca/member/alex-voznyy/" target="_blank" rel="noopener">LCI 成员页</a>、<a href="https://www.ovinhub.ca/researchers/oleksandr-voznyy/" target="_blank" rel="noopener">OVIN（Ontario Vehicle Innovation Network）研究者页</a>。</p>
 <h2 id="sources-s2">2. 处理流程 · Pipeline</h2>
 <ol>
-<li>2026-12-04 从 OpenAlex 拉取该作者全部 293 条作品，去掉 erratum 与 paratext，得到 284 条。2026-12-28 更新：新增 1 篇期刊论文（<a href="https://doi.org/10.1021/jacs.6c18284" target="_blank" rel="noopener">Dinic et al., <em>JACS</em> 2026</a>），刷新全部引用数，共 <strong>285 条</strong>，保存为 <code>data/openalex_works.psv</code>（即本站<a href="#papers">论文库</a>的数据）。同期新出现的一条 2015 年机构库记录是已收录的 SPIE 报告的副本，没有加入；</li>
+<li>2026-12-04 从 OpenAlex 拉取该作者全部 293 条作品，去掉 erratum 与 paratext，得到 284 条。2026-12-28 更新：新增 1 篇期刊论文（<a href="https://doi.org/10.1021/jacs.6c18284" target="_blank" rel="noopener">Dinic et al., <em>JACS</em> 2026</a>），刷新全部引用数。同期新出现的一条 2015 年机构库记录是已收录的 SPIE 报告的副本，没有加入；OpenAlex 把一条 2024 年的 <em>Cell Rep. Phys. Sci.</em> 记录标为论文，但 Crossref 显示它是 <a href="https://doi.org/10.1016/j.xcrp.2023.101521" target="_blank" rel="noopener">2023 年尿素检测论文</a> 的勘误，因此删去。最终 <strong>284 条</strong>，保存为 <code>data/openalex_works.psv</code>（即本站<a href="#papers">论文库</a>的数据）；</li>
 <li><code>scripts/build_index.py</code> 去重（同题不同版本、Angewandte 德文版、预印本多版本），把 article/review/letter 作为期刊条目（<strong>235 篇</strong>），其余归入预印本/会议/数据集；</li>
 <li>按<strong>标题关键词规则</strong>多标签分类（QD、PVK、CAT、BAT、ML、SURF、THEORY、OTHER），规则可在脚本中查看和修改；</li>
-<li>对 Voznyy 一作/末位论文及引用 ≥400 的论文，读取 OpenAlex 的摘要（共 55 篇有摘要），据此撰写深度解析与 <a href="#key-papers">关键论文</a>。2026-12-28 又补读了 21 篇此前正文没有讨论、引用 ≥100 的论文和 1 篇新论文的摘要，写进 <a href="#qd">量子点</a> 和 <a href="#perovskite">钙钛矿</a>，其中 4 篇没有可用摘要，标为 <span class="ev wa" title="推断，或未能对照原文核实">待核实</span>；</li>
+<li>对 Voznyy 一作/末位论文及引用 ≥400 的论文，读取 OpenAlex 的摘要（共 55 篇有摘要），据此撰写深度解析与 <a href="#key-papers">关键论文</a>。2026-12-28 又补读了 21 篇此前正文没有讨论、引用 ≥100 的论文和 1 篇新论文的摘要，写进 <a href="#qd">量子点</a> 和 <a href="#perovskite">钙钛矿</a>，其中 4 篇没有可用摘要，标为 <span class="ev wa" title="推断，或未能对照原文核实">待核实</span>。同日第二轮补读了其余 48 篇（多为引用较少的论文和跨领域合作），写进 <a href="#qd">量子点</a>、<a href="#perovskite">钙钛矿</a>、<a href="#early">早期工作</a> 和 <a href="#methods">DFT 方法</a>，其中 3 篇没有摘要，标为 <span class="ev wa" title="推断，或未能对照原文核实">待核实</span>。至此列表中的 235 篇期刊论文在正文里都至少出现一次；</li>
 <li>原理与数学部分为教科书级背景（<span class="ev bg" title="教科书级背景知识，不是对该论文的断言">背景</span>），独立于具体论文。</li>
 </ol>
 <h2 id="sources-s3">3. 局限 · Limitations（务必阅读）</h2>

@@ -388,6 +388,7 @@
   "methods-s5": "methods",
   "methods-s6": "methods",
   "methods-s7": "methods",
+  "methods-s8": "methods",
   "methods-defect": "methods",
   "math-s1": "math",
   "math-s2": "math",
@@ -480,7 +481,7 @@
  "counts": {
   "glossary": 79,
   "derivations": 14,
-  "records": 285
+  "records": 284
  },
  "snapshot": "2026-12-28",
  "openalex": "A5051815230"

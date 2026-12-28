@@ -41,7 +41,7 @@ The site switches between **Chinese, English and Ukrainian** (the language of Pr
 | 学历 Education | 博士 半导体物理，切尔诺夫策国立大学（乌克兰），2004 | CV |
 | 博后/研究员 | 舍布鲁克大学（2005–08）→ 加拿大国家研究委员会 NRC（2008–11）→ 多伦多大学 ECE Sargent 组高级研究员（2011–18） | CV |
 | ORCID | [0000-0002-8656-5074](https://orcid.org/0000-0002-8656-5074) | OpenAlex |
-| 论文 Publications | 本库 285 条（OpenAlex 作品去除勘误、附文与重复记录，快照 2026-12-28）；去重期刊论文 **235 篇**，OpenAlex 引用 **≈53,200**，按此列表计算 h ≈ 106 | [`papers/statistics.md`](papers/statistics.md) |
+| 论文 Publications | 本库 284 条（OpenAlex 作品去除勘误、附文与重复记录，快照 2026-12-28）；去重期刊论文 **235 篇**，OpenAlex 引用 **≈53,200**，按此列表计算 h ≈ 106 | [`papers/statistics.md`](papers/statistics.md) |
 | 获奖 Awards | 2023 Strem Chemicals Award（CSC，无机化学）；2023 UTSC Pre-Tenure Research Award 等 | CV |
 
 ## 五大研究方向 · Five research threads
