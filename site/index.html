@@ -47,6 +47,9 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--panel);font-we
 .hero h1{font-size:clamp(52px,9vw,96px);line-height:1.02;margin:0;font-weight:700;letter-spacing:-.02em}
 .hero .en{font:400 clamp(20px,2.6vw,28px)/1.2 "Noto Sans SC",sans-serif;color:var(--mute);margin:6px 0 0}
 .hero p.lead{max-width:62ch;margin:18px 0 0;font-size:17px}
+.research-star{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:18px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
+.research-star span:first-child{color:var(--link)}
+.research-star:hover,.research-star:focus-visible{color:var(--link);border-color:currentColor}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0}
 .figs div{border-top:1px solid var(--rule);padding-top:8px}
@@ -188,6 +191,7 @@ footer p{margin:.3em 0}
     <h1 tabindex="-1" data-i="heroTitle">光与晶格</h1>
     <p class="en" data-i="heroSub">Lumen &amp; Lattice</p>
     <p class="lead" data-i="lead"><b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。</p>
+    <a class="research-star" href="https://github.com/FelixJiashengFu/professor-voznyy-research" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">★</span><span data-i="starProject">去 GitHub 点星</span></a>
    </div>
    <div class="figs" id="figs" aria-live="polite">
     <div><b>235</b><span>篇期刊论文（去重）</span></div>
@@ -280,6 +284,7 @@ zh:{
  skip:'跳到正文',navAria:'章节',navPapers:'论文库',
  brand:'光与晶格<small>Lumen &amp; Lattice</small>',crumb:'光与晶格',heroTitle:'光与晶格',heroSub:'Lumen &amp; Lattice',
  lead:'<b>Oleksandr (Alex) Voznyy</b> 教授的研究全景。他是多伦多大学士嘉堡校区 Clean Energy Lab 的负责人。从胶体量子点表面的陷阱态、钙钛矿的缺陷与相稳定，到电催化、机器学习材料发现与电池，二十余年的工作在这里按方向整理：论文结论都附 DOI，正文主要公式的推导集中在<a href="#math">数学推导</a>一章。',
+ starProject:'去 GitHub 点星',
  figPapers:'篇期刊论文（去重）',figCites:'次引用（OpenAlex）',figH:'h 指数（按本库列表）',figRole:s=>`第一作者 / 末位作者（均含 ${s} 篇独著）`,
  riverAria:'2003 至 2026 年每年发表的期刊论文数，按研究方向堆叠',careerAria:'职业经历时间轴',
  caption:'每年期刊论文数按研究方向堆叠，一篇只计入一个主方向：2011 年及以前带表面科学或电子结构理论标签的计入这两类，其余多标签论文按 机器学习 › 电催化 › 电池 › 钙钛矿 › 量子点 的顺序取一个。图上可点按或悬停查看当年数字。2026 年为不完整年份。下方是同一时间轴上的任职经历。数据：OpenAlex 快照 2026-12-28。',
@@ -329,6 +334,7 @@ en:{
  skip:'Skip to content',navAria:'Chapters',navPapers:'Papers',
  brand:'Lumen &amp; Lattice<small>光与晶格</small>',crumb:'Lumen &amp; Lattice',heroTitle:'Lumen &amp; Lattice',heroSub:'光与晶格',
  lead:'A panorama of the research of Prof. <b>Oleksandr (Alex) Voznyy</b>, who leads the Clean Energy Lab at the University of Toronto Scarborough. From trap states on colloidal quantum-dot surfaces and defects and phase stability in perovskites to electrocatalysis, machine-learning materials discovery, and batteries, more than twenty years of work is organized here by research thread. Every conclusion drawn from a paper carries its DOI, and the derivations of the main formulas used in the text are collected in the <a href="#math">Derivations</a> chapter.',
+ starProject:'Star on GitHub',
  figPapers:'journal papers (deduplicated)',figCites:'citations (OpenAlex)',figH:'h-index (based on this collection)',figRole:s=>`first / last author (both include ${s} sole-authored ${s===1?'paper':'papers'})`,
  riverAria:'Journal papers published each year from 2003 to 2026, stacked by research thread',careerAria:'Career timeline',
  caption:'Journal papers per year, stacked by research thread. Each paper counts once, under one main thread: papers from 2011 or earlier tagged surface science or electronic-structure theory go to those two; other multi-tag papers take the first match in the order machine learning › electrocatalysis › batteries › perovskites › quantum dots. Tap or hover over the chart to see the numbers for a year. 2026 is incomplete. Below the chart: career positions on the same time axis. Data: OpenAlex snapshot of 2026-12-28.',
@@ -378,6 +384,7 @@ uk:{
  skip:'Перейти до вмісту',navAria:'Розділи',navPapers:'Публікації',
  brand:'Lumen &amp; Lattice<small>光与晶格</small>',crumb:'Lumen &amp; Lattice',heroTitle:'Lumen &amp; Lattice',heroSub:'光与晶格',
  lead:'Панорама досліджень професора <b>Oleksandr (Alex) Voznyy</b>, керівника лабораторії Clean Energy Lab у Торонтському університеті в Скарборо. Від пасткових станів на поверхні колоїдних квантових точок, дефектів і фазової стабільності перовскітів до електрокаталізу, пошуку матеріалів за допомогою машинного навчання та акумуляторів — понад двадцять років роботи впорядковано тут за напрямами. Кожен висновок зі статті супроводжено DOI, а виведення основних формул, використаних у тексті, зібрано в розділі <a href="#math">«Виведення формул»</a>.',
+ starProject:'Поставити зірку на GitHub',
  figPapers:'журнальні статті (без дублікатів)',figCites:'цитування (OpenAlex)',figH:'h-індекс (за списком цієї збірки)',figRole:s=>`перший / останній автор (обидва числа включають ${s} ${plUk(s,['одноосібну статтю','одноосібні статті','одноосібних статей'])})`,
  riverAria:'Кількість журнальних статей, опублікованих щороку з 2003 до 2026 року, з накопиченням за напрямами досліджень',careerAria:'Хронологія кар’єри',
  caption:'Кількість журнальних статей за рік з накопиченням за напрямами досліджень. Кожна стаття враховується один раз, в одному основному напрямі: статті 2011 року й раніше з мітками науки про поверхню або теорії електронної структури належать до цих двох напрямів, а інші статті з кількома мітками — до першого відповідного напряму в порядку: машинне навчання › електрокаталіз › акумулятори › перовскіти › квантові точки. Торкніться графіка або наведіть на нього курсор, щоб побачити дані за рік. 2026 рік неповний. Під графіком — посади на тій самій часовій осі. Дані: знімок OpenAlex від 2026-12-28.',
